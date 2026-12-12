@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "contextsieve": {
+      "command": "/workspace/contextsieve/scripts/mcp_stdio.sh",
+      "env": {
+        "CONTEXTSIEVE_DB": "/workspace/contextsieve/data/contextsieve.db"
+      }
+    }
+  }
+}
