@@ -18,6 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 INK = "#18181b"      # zinc-900
 MUTED = "#71717a"    # zinc-500
 GRID = "#e4e4e7"     # zinc-200
+BG = "#fafaf9"      # stone-50 light background for PNG and SVG
 PALETTE = ["#27272a", "#57534e", "#64748b", "#a8a29e", "#94a3b8", "#3f3f46", "#d6d3d1"]  # zinc/stone/slate
 ACCENT = "#334155"   # slate-700 for ContextSieve
 
@@ -26,7 +27,17 @@ plt.rcParams.update({
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
     "axes.spines.top": False, "axes.axisbelow": True, "axes.spines.right": False, "figure.dpi": 200, "savefig.bbox": "tight",
     "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlecolor": INK, "legend.frameon": False,
+    # Explicit light background so the charts stay legible in GitHub dark mode too.
+    "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG,
+    "svg.fonttype": "none",  # keep text as text: small, crisp, selectable SVGs
+    "svg.hashsalt": "contextsieve",  # deterministic SVG ids
 })
+
+
+def save(fig, stem: str) -> None:
+    """Write both the PNG (PDF build) and the SVG (GitHub Markdown) version of a figure."""
+    fig.savefig(OUT / f"{stem}.png", facecolor=BG)
+    fig.savefig(OUT / f"{stem}.svg", facecolor=BG, metadata={"Date": None})
 
 SHORT = {"full_file": "Full file", "bm25_section": "BM25 top-3", "hachi_top1": "Hachi top-1", "hachi_top3": "Hachi top-3",
          "pageindex_structural": "PageIndex (struct.)", "cs_full": "ContextSieve", "cs_section": "ContextSieve (section)"}
@@ -51,7 +62,7 @@ def fig1():
     ax.set_ylabel("Evidence-span accuracy (%)")
     ax.set_title("Track B: accuracy vs. tokens delivered (" + str(DATA["track_b"]["dataset"]["queries"]) + " queries)")
     ax.set_ylim(40, 104)
-    fig.savefig(OUT / "fig1_accuracy_vs_tokens.png")
+    save(fig, "fig1_accuracy_vs_tokens")
     plt.close(fig)
 
 
@@ -67,7 +78,7 @@ def fig2():
     ax.set_ylabel("Cumulative billed input tokens")
     ax.set_title("Multi-turn sessions (" + str(DATA["multi_turn"]["sessions"]) + " sessions x 5 turns, mean)")
     ax.legend(fontsize=7.5, loc="upper left")
-    fig.savefig(OUT / "fig2_multiturn_cumulative.png")
+    save(fig, "fig2_multiturn_cumulative")
     plt.close(fig)
 
 
@@ -84,7 +95,7 @@ def fig3():
     ax.set_ylabel("Warm in-process latency (ms, log scale)")
     ax.set_title("Track B retrieval latency (engine only, no LLM)")
     ax.legend(fontsize=8)
-    fig.savefig(OUT / "fig3_latency_p50_p95.png")
+    save(fig, "fig3_latency_p50_p95")
     plt.close(fig)
 
 
@@ -107,10 +118,10 @@ def fig4():
     ax.set_ylim(0, 105)
     ax.set_title("Ablations on Track B (mean tokens shown at bar base)")
     ax.legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
-    fig.savefig(OUT / "fig4_ablations.png")
+    save(fig, "fig4_ablations")
     plt.close(fig)
 
 
 if __name__ == "__main__":
     fig1(); fig2(); fig3(); fig4()
-    print("figures:", sorted(p.name for p in OUT.glob("*.png")))
+    print("figures:", sorted(p.name for p in OUT.iterdir() if p.suffix in {".png", ".svg"}))

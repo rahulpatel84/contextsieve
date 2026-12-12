@@ -84,7 +84,7 @@ ContextSieve's passage ranking puts the expected skill first for 93.5% of positi
 
 ## 6 Results: Track B (multi-format, long documents)
 
-![Figure 1. Evidence accuracy vs. mean tokens delivered.](figures/fig1_accuracy_vs_tokens.png)
+![Figure 1. Evidence accuracy vs. mean tokens delivered.](figures/fig1_accuracy_vs_tokens.svg)
 
 | Method | Evidence acc. | All spans | Multi-section | Mean tokens | Reduction | p50 ms | p95 ms | Cost / query |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -164,7 +164,7 @@ For short documents ContextSieve returns the whole file by design, so it deliver
 
 ### 6.2 Multi-turn sessions
 
-![Figure 2. Cumulative billed input tokens over five turns.](figures/fig2_multiturn_cumulative.png)
+![Figure 2. Cumulative billed input tokens over five turns.](figures/fig2_multiturn_cumulative.svg)
 
 | Method | Turn 1 | Turn 2 | Turn 3 | Turn 4 | Turn 5 | vs full file | Session cost, uncached | Session cost, cached | Turn evidence acc. |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -181,13 +181,13 @@ Keeping the full file in the conversation costs 82,310 cumulative input tokens o
 
 ### 6.3 Latency
 
-![Figure 3. Warm engine latency, p50 and p95.](figures/fig3_latency_p50_p95.png)
+![Figure 3. Warm engine latency, p50 and p95.](figures/fig3_latency_p50_p95.svg)
 
 ContextSieve's p50 is 3.40 ms and p95 4.78 ms per query, almost all of it query embedding; the BM25-only configuration runs at 0.424 ms p50. The lexical baselines run in well under a millisecond. All of these are small next to a model call.
 
 ## 7 Ablations and security
 
-![Figure 4. Ablations on Track B.](figures/fig4_ablations.png)
+![Figure 4. Ablations on Track B.](figures/fig4_ablations.svg)
 
 | Method | Evidence acc. | All spans | Multi-section | Mean tokens | Reduction | p50 ms | p95 ms | Cost / query |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
