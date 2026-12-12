@@ -1,0 +1,2013 @@
+{
+ "name": "multiformat_qa",
+ "version": 1,
+ "description": "Curated factual and multi-section questions over a 14-document, 4-format corpus. Gold spans are verbatim substrings of the canonical ingested text (verified by build_dataset.py).",
+ "tokenizer": "tiktoken cl100k_base",
+ "buckets": {
+  "short": "<1200 tokens",
+  "medium": "2000-6000 tokens",
+  "long": ">=8000 tokens"
+ },
+ "documents": {
+  "adr-0006-tech-stack": {
+   "tokens": 1104,
+   "bucket": "short",
+   "format": "markdown",
+   "nodes": 5
+  },
+  "trademark-policy": {
+   "tokens": 399,
+   "bucket": "short",
+   "format": "markdown",
+   "nodes": 6
+  },
+  "adr-0009-sqlite-memory": {
+   "tokens": 1085,
+   "bucket": "short",
+   "format": "html",
+   "nodes": 5
+  },
+  "engineering-testing": {
+   "tokens": 1101,
+   "bucket": "short",
+   "format": "docx",
+   "nodes": 7
+  },
+  "engineering-api": {
+   "tokens": 1016,
+   "bucket": "short",
+   "format": "pdf",
+   "nodes": 7
+  },
+  "hachi-readme": {
+   "tokens": 2982,
+   "bucket": "medium",
+   "format": "markdown",
+   "nodes": 22
+  },
+  "style-guide": {
+   "tokens": 2553,
+   "bucket": "medium",
+   "format": "markdown",
+   "nodes": 11
+  },
+  "architecture-overview": {
+   "tokens": 3049,
+   "bucket": "medium",
+   "format": "html",
+   "nodes": 15
+  },
+  "engineering-structure": {
+   "tokens": 3382,
+   "bucket": "medium",
+   "format": "docx",
+   "nodes": 11
+  },
+  "benchmark-reference": {
+   "tokens": 2360,
+   "bucket": "medium",
+   "format": "pdf",
+   "nodes": 16
+  },
+  "og-spec-reference": {
+   "tokens": 17690,
+   "bucket": "long",
+   "format": "markdown",
+   "nodes": 81
+  },
+  "tui-spec": {
+   "tokens": 14322,
+   "bucket": "long",
+   "format": "pdf",
+   "nodes": 57
+  },
+  "decisions-log": {
+   "tokens": 47378,
+   "bucket": "long",
+   "format": "docx",
+   "nodes": 178
+  },
+  "og-paper-v2": {
+   "tokens": 52836,
+   "bucket": "long",
+   "format": "html",
+   "nodes": 140
+  }
+ },
+ "queries": [
+  {
+   "id": "q01",
+   "doc_id": "adr-0006-tech-stack",
+   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 1104,
+   "type": "factual",
+   "question": "How many modules import httpx, and how many use urllib.request?",
+   "gold_evidence_spans": [
+    {
+     "text": "23 modules import `httpx` for HTTP and 8 import `urllib.request`",
+     "char_start": 511,
+     "node_id": "context",
+     "heading": "Context"
+    }
+   ],
+   "required_sections": [
+    "context"
+   ],
+   "expected_fact": "23 modules import httpx and 8 import urllib.request"
+  },
+  {
+   "id": "q02",
+   "doc_id": "adr-0006-tech-stack",
+   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 1104,
+   "type": "factual",
+   "question": "What does a pull request that adds a second tool for a listed job require?",
+   "gold_evidence_spans": [
+    {
+     "text": "needs a new ADR that supersedes this one",
+     "char_start": 849,
+     "node_id": "decision",
+     "heading": "Decision"
+    }
+   ],
+   "required_sections": [
+    "decision"
+   ],
+   "expected_fact": "A new ADR that supersedes ADR-0006"
+  },
+  {
+   "id": "q03",
+   "doc_id": "adr-0006-tech-stack",
+   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 1104,
+   "type": "factual",
+   "question": "Why was allowing alternatives with a reason in the pull request rejected?",
+   "gold_evidence_spans": [
+    {
+     "text": "a reason in one pull request isn't visible to the next contributor",
+     "char_start": 3698,
+     "node_id": "alternatives-considered",
+     "heading": "Alternatives considered"
+    }
+   ],
+   "required_sections": [
+    "alternatives-considered"
+   ],
+   "expected_fact": "The reason is not visible to the next contributor and the second tool stays"
+  },
+  {
+   "id": "q04",
+   "doc_id": "adr-0006-tech-stack",
+   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 1104,
+   "type": "multi_section",
+   "question": "What was decided about tooling, and what happens to the second tools already in the codebase?",
+   "gold_evidence_spans": [
+    {
+     "text": "We will keep one approved tool for each job",
+     "char_start": 713,
+     "node_id": "decision",
+     "heading": "Decision"
+    },
+    {
+     "text": "become cleanup work under #238",
+     "char_start": 4225,
+     "node_id": "consequences",
+     "heading": "Consequences"
+    }
+   ],
+   "required_sections": [
+    "decision",
+    "consequences"
+   ],
+   "expected_fact": "One approved tool per job; existing second tools become cleanup work under #238"
+  },
+  {
+   "id": "q05",
+   "doc_id": "trademark-policy",
+   "cs_doc_id": "doc_f71678e2dadfe711",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 399,
+   "type": "factual",
+   "question": "Where should trademark questions be sent?",
+   "gold_evidence_spans": [
+    {
+     "text": "Email trademark questions to <legal@opengigantic.com>",
+     "char_start": 1514,
+     "node_id": "questions",
+     "heading": "Questions"
+    }
+   ],
+   "required_sections": [
+    "questions"
+   ],
+   "expected_fact": "legal@opengigantic.com"
+  },
+  {
+   "id": "q06",
+   "doc_id": "trademark-policy",
+   "cs_doc_id": "doc_f71678e2dadfe711",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 399,
+   "type": "factual",
+   "question": "Can I redistribute the project commercially without asking?",
+   "gold_evidence_spans": [
+    {
+     "text": "Use, modify, and redistribute Hachi under the [LICENSE](LICENSE), including commercially",
+     "char_start": 353,
+     "node_id": "what-you-may-do-without-asking",
+     "heading": "What you may do without asking"
+    }
+   ],
+   "required_sections": [
+    "what-you-may-do-without-asking"
+   ],
+   "expected_fact": "Yes, under the licence, including commercially"
+  },
+  {
+   "id": "q07",
+   "doc_id": "trademark-policy",
+   "cs_doc_id": "doc_f71678e2dadfe711",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 399,
+   "type": "factual",
+   "question": "What should someone publishing their own fork do about the package name?",
+   "gold_evidence_spans": [
+    {
+     "text": "use a different package name and command name",
+     "char_start": 1208,
+     "node_id": "the-hachi-og-package-name",
+     "heading": "The hachi-og package name"
+    }
+   ],
+   "required_sections": [
+    "the-hachi-og-package-name"
+   ],
+   "expected_fact": "Use a different package name and command name"
+  },
+  {
+   "id": "q08",
+   "doc_id": "trademark-policy",
+   "cs_doc_id": "doc_f71678e2dadfe711",
+   "format": "markdown",
+   "length_bucket": "short",
+   "doc_tokens": 399,
+   "type": "multi_section",
+   "question": "What may I say about building on the project, and what naming use needs written permission?",
+   "gold_evidence_spans": [
+    {
+     "text": "Say, as a fact, that your product is built on Hachi or uses Hachi",
+     "char_start": 445,
+     "node_id": "what-you-may-do-without-asking",
+     "heading": "What you may do without asking"
+    },
+    {
+     "text": "as the name of your product, company, or service",
+     "char_start": 784,
+     "node_id": "what-needs-written-permission",
+     "heading": "What needs written permission"
+    }
+   ],
+   "required_sections": [
+    "what-you-may-do-without-asking",
+    "what-needs-written-permission"
+   ],
+   "expected_fact": "Stating it is built on the project is fine; using the name or logo as a product name needs permission"
+  },
+  {
+   "id": "q09",
+   "doc_id": "adr-0009-sqlite-memory",
+   "cs_doc_id": "doc_2b074f8e0251d9c8",
+   "format": "html",
+   "length_bucket": "short",
+   "doc_tokens": 1085,
+   "type": "factual",
+   "question": "How many extra packages does ChromaDB bring in?",
+   "gold_evidence_spans": [
+    {
+     "text": "It brings in 54 packages that Hachi doesn't otherwise need",
+     "char_start": 970,
+     "node_id": "context",
+     "heading": "Context"
+    }
+   ],
+   "required_sections": [
+    "context"
+   ],
+   "expected_fact": "54 packages"
+  },
+  {
+   "id": "q10",
+   "doc_id": "adr-0009-sqlite-memory",
+   "cs_doc_id": "doc_2b074f8e0251d9c8",
+   "format": "html",
+   "length_bucket": "short",
+   "doc_tokens": 1085,
+   "type": "factual",
+   "question": "Which embedding model is the default for memory?",
+   "gold_evidence_spans": [
+    {
+     "text": "the same `all-MiniLM-L6-v2` that ChromaDB uses today",
+     "char_start": 2018,
+     "node_id": "decision",
+     "heading": "Decision"
+    }
+   ],
+   "required_sections": [
+    "decision"
+   ],
+   "expected_fact": "all-MiniLM-L6-v2"
+  },
+  {
+   "id": "q11",
+   "doc_id": "adr-0009-sqlite-memory",
+   "cs_doc_id": "doc_2b074f8e0251d9c8",
+   "format": "html",
+   "length_bucket": "short",
+   "doc_tokens": 1085,
+   "type": "factual",
+   "question": "Which SQLite structures are used for keyword and vector search?",
+   "gold_evidence_spans": [
+    {
+     "text": "FTS5 for keywords, which exists, and `sqlite-vec` for vectors",
+     "char_start": 1742,
+     "node_id": "decision",
+     "heading": "Decision"
+    }
+   ],
+   "required_sections": [
+    "decision"
+   ],
+   "expected_fact": "FTS5 for keywords and sqlite-vec for vectors"
+  },
+  {
+   "id": "q12",
+   "doc_id": "adr-0009-sqlite-memory",
+   "cs_doc_id": "doc_2b074f8e0251d9c8",
+   "format": "html",
+   "length_bucket": "short",
+   "doc_tokens": 1085,
+   "type": "multi_section",
+   "question": "What security advisories affect ChromaDB 1.5.9, and what is the negative consequence of the decision?",
+   "gold_evidence_spans": [
+    {
+     "text": "two critical and two high advisories with no fix",
+     "char_start": 1136,
+     "node_id": "context",
+     "heading": "Context"
+    },
+    {
+     "text": "has keyword-only recall",
+     "char_start": 4253,
+     "node_id": "consequences",
+     "heading": "Consequences"
+    }
+   ],
+   "required_sections": [
+    "context",
+    "consequences"
+   ],
+   "expected_fact": "Two critical and two high advisories; installs without the memory extra get keyword-only recall"
+  },
+  {
+   "id": "q13",
+   "doc_id": "engineering-testing",
+   "cs_doc_id": "doc_26281cd3ea0e8856",
+   "format": "docx",
+   "length_bucket": "short",
+   "doc_tokens": 1101,
+   "type": "factual",
+   "question": "How many test files are in tests/ today?",
+   "gold_evidence_spans": [
+    {
+     "text": "Today the 332 test files sit side by side in tests/",
+     "char_start": 1378,
+     "node_id": "layout",
+     "heading": "Layout"
+    }
+   ],
+   "required_sections": [
+    "layout"
+   ],
+   "expected_fact": "332 test files"
+  },
+  {
+   "id": "q14",
+   "doc_id": "engineering-testing",
+   "cs_doc_id": "doc_26281cd3ea0e8856",
+   "format": "docx",
+   "length_bucket": "short",
+   "doc_tokens": 1101,
+   "type": "factual",
+   "question": "What must never be patched over a package with a compiled extension?",
+   "gold_evidence_spans": [
+    {
+     "text": "over a package with a compiled extension, such as tokenizers",
+     "char_start": 3775,
+     "node_id": "fakes-and-mocks",
+     "heading": "Fakes and mocks"
+    }
+   ],
+   "required_sections": [
+    "fakes-and-mocks"
+   ],
+   "expected_fact": "sys.modules via patch.dict"
+  },
+  {
+   "id": "q15",
+   "doc_id": "engineering-testing",
+   "cs_doc_id": "doc_26281cd3ea0e8856",
+   "format": "docx",
+   "length_bucket": "short",
+   "doc_tokens": 1101,
+   "type": "factual",
+   "question": "When does the coverage run fail?",
+   "gold_evidence_spans": [
+    {
+     "text": "fails when the total is below the floor in [tool.coverage.report] in pyproject.toml",
+     "char_start": 3914,
+     "node_id": "coverage",
+     "heading": "Coverage"
+    }
+   ],
+   "required_sections": [
+    "coverage"
+   ],
+   "expected_fact": "When total line coverage is below the floor in pyproject.toml"
+  },
+  {
+   "id": "q16",
+   "doc_id": "engineering-testing",
+   "cs_doc_id": "doc_26281cd3ea0e8856",
+   "format": "docx",
+   "length_bucket": "short",
+   "doc_tokens": 1101,
+   "type": "multi_section",
+   "question": "What do the AGENTS.md rules say about tests, and what should a test assert?",
+   "gold_evidence_spans": [
+    {
+     "text": "never weaken a test to get to green",
+     "char_start": 104,
+     "node_id": "tests",
+     "heading": "Tests"
+    },
+    {
+     "text": "assert what a caller can observe",
+     "char_start": 2274,
+     "node_id": "writing-a-test",
+     "heading": "Writing a test"
+    }
+   ],
+   "required_sections": [
+    "tests",
+    "writing-a-test"
+   ],
+   "expected_fact": "Never weaken a test to get green; assert caller-observable behaviour"
+  },
+  {
+   "id": "q17",
+   "doc_id": "engineering-api",
+   "cs_doc_id": "doc_980d109445ea3cd7",
+   "format": "pdf",
+   "length_bucket": "short",
+   "doc_tokens": 1016,
+   "type": "factual",
+   "question": "How many places raise HTTPException today?",
+   "gold_evidence_spans": [
+    {
+     "text": "Today 46 places raise HTTPException",
+     "char_start": 2921,
+     "node_id": "errors",
+     "heading": "Errors"
+    }
+   ],
+   "required_sections": [
+    "errors"
+   ],
+   "expected_fact": "46 places"
+  },
+  {
+   "id": "q18",
+   "doc_id": "engineering-api",
+   "cs_doc_id": "doc_980d109445ea3cd7",
+   "format": "pdf",
+   "length_bucket": "short",
+   "doc_tokens": 1016,
+   "type": "factual",
+   "question": "How are blocking engine calls run in handlers?",
+   "gold_evidence_spans": [
+    {
+     "text": "Blocking engine calls run through anyio.to_thread.run_sync",
+     "char_start": 2163,
+     "node_id": "handlers-stay-thin",
+     "heading": "Handlers stay thin"
+    }
+   ],
+   "required_sections": [
+    "handlers-stay-thin"
+   ],
+   "expected_fact": "Through anyio.to_thread.run_sync"
+  },
+  {
+   "id": "q19",
+   "doc_id": "engineering-api",
+   "cs_doc_id": "doc_980d109445ea3cd7",
+   "format": "pdf",
+   "length_bucket": "short",
+   "doc_tokens": 1016,
+   "type": "factual",
+   "question": "Which file is the contract between the gateway and its callers?",
+   "gold_evidence_spans": [
+    {
+     "text": "The OpenAPI file in openapi/hachi-openapi.json is the contract",
+     "char_start": 269,
+     "node_id": "the-contract",
+     "heading": "The contract"
+    }
+   ],
+   "required_sections": [
+    "the-contract"
+   ],
+   "expected_fact": "openapi/hachi-openapi.json"
+  },
+  {
+   "id": "q20",
+   "doc_id": "engineering-api",
+   "cs_doc_id": "doc_980d109445ea3cd7",
+   "format": "pdf",
+   "length_bucket": "short",
+   "doc_tokens": 1016,
+   "type": "multi_section",
+   "question": "How are breaking changes versioned, and how are paths named?",
+   "gold_evidence_spans": [
+    {
+     "text": "A breaking change to a /api/v1 route goes in a new version",
+     "char_start": 3360,
+     "node_id": "versions",
+     "heading": "Versions"
+    },
+    {
+     "text": "Paths are plural nouns in lowercase",
+     "char_start": 4020,
+     "node_id": "naming",
+     "heading": "Naming"
+    }
+   ],
+   "required_sections": [
+    "versions",
+    "naming"
+   ],
+   "expected_fact": "Breaking changes go in a new version; paths are lowercase plural nouns"
+  },
+  {
+   "id": "q21",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "factual",
+   "question": "Which Python version is needed to install from source?",
+   "gold_evidence_spans": [
+    {
+     "text": "You need Python 3.11 or newer",
+     "char_start": 2581,
+     "node_id": "from-source",
+     "heading": "From source"
+    }
+   ],
+   "required_sections": [
+    "from-source"
+   ],
+   "expected_fact": "Python 3.11 or newer"
+  },
+  {
+   "id": "q22",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "factual",
+   "question": "What permission tiers exist?",
+   "gold_evidence_spans": [
+    {
+     "text": "Permission tiers: `sandbox`, `guided`, and `unrestricted`",
+     "char_start": 7922,
+     "node_id": "safety",
+     "heading": "Safety"
+    }
+   ],
+   "required_sections": [
+    "safety"
+   ],
+   "expected_fact": "sandbox, guided and unrestricted"
+  },
+  {
+   "id": "q23",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "factual",
+   "question": "Which gateway paths skip authentication?",
+   "gold_evidence_spans": [
+    {
+     "text": "and the OAuth callback skip auth",
+     "char_start": 9606,
+     "node_id": "security",
+     "heading": "Security"
+    }
+   ],
+   "required_sections": [
+    "security"
+   ],
+   "expected_fact": "/, /health, /readiness and the OAuth callback"
+  },
+  {
+   "id": "q24",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "factual",
+   "question": "Why was Apache-2.0 chosen over MIT?",
+   "gold_evidence_spans": [
+    {
+     "text": "We chose it over MIT for its patent grant (section 3)",
+     "char_start": 11750,
+     "node_id": "license",
+     "heading": "License"
+    }
+   ],
+   "required_sections": [
+    "license"
+   ],
+   "expected_fact": "Patent grant and withheld trademark rights"
+  },
+  {
+   "id": "q25",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "factual",
+   "question": "What is the easiest first contribution?",
+   "gold_evidence_spans": [
+    {
+     "text": "is the easiest first contribution: about 30 lines, no Python",
+     "char_start": 11213,
+     "node_id": "contributing",
+     "heading": "Contributing"
+    }
+   ],
+   "required_sections": [
+    "contributing"
+   ],
+   "expected_fact": "A new .og skill, about 30 lines"
+  },
+  {
+   "id": "q26",
+   "doc_id": "hachi-readme",
+   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2982,
+   "type": "multi_section",
+   "question": "How many tokens does the routing index cost, and below what library size is a cached prompt just as cheap?",
+   "gold_evidence_spans": [
+    {
+     "text": "a routing index the agent can read for about 30 tokens",
+     "char_start": 4061,
+     "node_id": "the-og-format",
+     "heading": "The .og format"
+    },
+    {
+     "text": "Below about 30,000 tokens of skills, a cached prompt that holds every skill costs about the same",
+     "char_start": 5591,
+     "node_id": "token-use",
+     "heading": "Token use"
+    }
+   ],
+   "required_sections": [
+    "the-og-format",
+    "token-use"
+   ],
+   "expected_fact": "About 30 tokens; below about 30,000 tokens of skills"
+  },
+  {
+   "id": "q27",
+   "doc_id": "style-guide",
+   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2553,
+   "type": "factual",
+   "question": "How long may a commit header be?",
+   "gold_evidence_spans": [
+    {
+     "text": "Keep the header to 72 characters, in the imperative mood, with no period at the end",
+     "char_start": 7712,
+     "node_id": "commit-messages-and-pull-requests",
+     "heading": "Commit messages and pull requests"
+    }
+   ],
+   "required_sections": [
+    "commit-messages-and-pull-requests"
+   ],
+   "expected_fact": "72 characters"
+  },
+  {
+   "id": "q28",
+   "doc_id": "style-guide",
+   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2553,
+   "type": "factual",
+   "question": "What case should headings use?",
+   "gold_evidence_spans": [
+    {
+     "text": "Use sentence case for headings: capitalize the first word and proper nouns only",
+     "char_start": 5197,
+     "node_id": "markdown",
+     "heading": "Markdown"
+    }
+   ],
+   "required_sections": [
+    "markdown"
+   ],
+   "expected_fact": "Sentence case"
+  },
+  {
+   "id": "q29",
+   "doc_id": "style-guide",
+   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2553,
+   "type": "factual",
+   "question": "Is a hyphen acceptable in a number range?",
+   "gold_evidence_spans": [
+    {
+     "text": "An unspaced en dash or a hyphen in a number range, such as 2-3, is fine",
+     "char_start": 4996,
+     "node_id": "punctuation",
+     "heading": "Punctuation"
+    }
+   ],
+   "required_sections": [
+    "punctuation"
+   ],
+   "expected_fact": "Yes, e.g. 2-3"
+  },
+  {
+   "id": "q30",
+   "doc_id": "style-guide",
+   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2553,
+   "type": "factual",
+   "question": "Which script checks prose style?",
+   "gold_evidence_spans": [
+    {
+     "text": "uv run python scripts/check_prose.py",
+     "char_start": 8770,
+     "node_id": "the-check",
+     "heading": "The check"
+    }
+   ],
+   "required_sections": [
+    "the-check"
+   ],
+   "expected_fact": "scripts/check_prose.py"
+  },
+  {
+   "id": "q31",
+   "doc_id": "style-guide",
+   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 2553,
+   "type": "multi_section",
+   "question": "Where does history belong instead of comments, and what format do commit headers follow?",
+   "gold_evidence_spans": [
+    {
+     "text": "History belongs in git, in the bug bank, and in ADRs",
+     "char_start": 7062,
+     "node_id": "docstrings-and-comments",
+     "heading": "Docstrings and comments"
+    },
+    {
+     "text": "Commit headers follow Conventional Commits",
+     "char_start": 7528,
+     "node_id": "commit-messages-and-pull-requests",
+     "heading": "Commit messages and pull requests"
+    }
+   ],
+   "required_sections": [
+    "docstrings-and-comments",
+    "commit-messages-and-pull-requests"
+   ],
+   "expected_fact": "Git, bug bank and ADRs; Conventional Commits"
+  },
+  {
+   "id": "q32",
+   "doc_id": "architecture-overview",
+   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3049,
+   "type": "factual",
+   "question": "How are memory writes performed?",
+   "gold_evidence_spans": [
+    {
+     "text": "Memory writes go through the jobs queue",
+     "char_start": 4899,
+     "node_id": "memory-src-hachi-core",
+     "heading": "Memory (src/hachi/core/)"
+    }
+   ],
+   "required_sections": [
+    "memory-src-hachi-core"
+   ],
+   "expected_fact": "Through the jobs queue, never inline"
+  },
+  {
+   "id": "q33",
+   "doc_id": "architecture-overview",
+   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3049,
+   "type": "factual",
+   "question": "What naming pattern do runtime events follow?",
+   "gold_evidence_spans": [
+    {
+     "text": "tool.call.started",
+     "char_start": 6252,
+     "node_id": "runtime-events-src-hachi-core-events-taxonomy-py",
+     "heading": "Runtime events (src/hachi/core/events/taxonomy.py)"
+    }
+   ],
+   "required_sections": [
+    "runtime-events-src-hachi-core-events-taxonomy-py"
+   ],
+   "expected_fact": "<domain>.<noun>.<verb>, e.g. tool.call.started"
+  },
+  {
+   "id": "q34",
+   "doc_id": "architecture-overview",
+   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3049,
+   "type": "factual",
+   "question": "Which command starts the gateway standalone and on what port?",
+   "gold_evidence_spans": [
+    {
+     "text": "--host 127.0.0.1 --port 8787 --runtime",
+     "char_start": 7139,
+     "node_id": "gateway-rest-api-src-hachi-gateway-fastapiapp-py",
+     "heading": "Gateway / REST API (src/hachi/gateway/fastapiapp.py)"
+    }
+   ],
+   "required_sections": [
+    "gateway-rest-api-src-hachi-gateway-fastapiapp-py"
+   ],
+   "expected_fact": "Port 8787"
+  },
+  {
+   "id": "q35",
+   "doc_id": "architecture-overview",
+   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3049,
+   "type": "factual",
+   "question": "Where are the frontend TypeScript API types generated?",
+   "gold_evidence_spans": [
+    {
+     "text": "frontend/src/lib/data/schema.d.ts",
+     "char_start": 7259,
+     "node_id": "frontend-contract",
+     "heading": "Frontend contract"
+    }
+   ],
+   "required_sections": [
+    "frontend-contract"
+   ],
+   "expected_fact": "frontend/src/lib/data/schema.d.ts"
+  },
+  {
+   "id": "q36",
+   "doc_id": "architecture-overview",
+   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3049,
+   "type": "multi_section",
+   "question": "How does the TUI consume events, and where do sub-agent results return?",
+   "gold_evidence_spans": [
+    {
+     "text": "The TUI and gateway consume these via `RuntimeReadModels`",
+     "char_start": 6320,
+     "node_id": "runtime-events-src-hachi-core-events-taxonomy-py",
+     "heading": "Runtime events (src/hachi/core/events/taxonomy.py)"
+    },
+    {
+     "text": "Results return via `delegation_log` in `MemoryVault`",
+     "char_start": 5786,
+     "node_id": "sub-agent-delegation-src-hachi-core-agent-subage",
+     "heading": "Sub-agent delegation (src/hachi/core/agent/subagent.py)"
+    }
+   ],
+   "required_sections": [
+    "runtime-events-src-hachi-core-events-taxonomy-py",
+    "sub-agent-delegation-src-hachi-core-agent-subage"
+   ],
+   "expected_fact": "Via RuntimeReadModels; results return via delegation_log in MemoryVault"
+  },
+  {
+   "id": "q37",
+   "doc_id": "engineering-structure",
+   "cs_doc_id": "doc_5f8e501fa7da1602",
+   "format": "docx",
+   "length_bucket": "medium",
+   "doc_tokens": 3382,
+   "type": "factual",
+   "question": "What is the maximum length of a source file?",
+   "gold_evidence_spans": [
+    {
+     "text": "A source file has at most 600 lines, including comments and docstrings",
+     "char_start": 10392,
+     "node_id": "file-and-function-size",
+     "heading": "File and function size"
+    }
+   ],
+   "required_sections": [
+    "file-and-function-size"
+   ],
+   "expected_fact": "600 lines"
+  },
+  {
+   "id": "q38",
+   "doc_id": "engineering-structure",
+   "cs_doc_id": "doc_5f8e501fa7da1602",
+   "format": "docx",
+   "length_bucket": "medium",
+   "doc_tokens": 3382,
+   "type": "factual",
+   "question": "How long should a frontend component file be?",
+   "gold_evidence_spans": [
+    {
+     "text": "A frontend component file should stay under 250 lines",
+     "char_start": 10464,
+     "node_id": "file-and-function-size",
+     "heading": "File and function size"
+    }
+   ],
+   "required_sections": [
+    "file-and-function-size"
+   ],
+   "expected_fact": "Under 250 lines"
+  },
+  {
+   "id": "q39",
+   "doc_id": "engineering-structure",
+   "cs_doc_id": "doc_5f8e501fa7da1602",
+   "format": "docx",
+   "length_bucket": "medium",
+   "doc_tokens": 3382,
+   "type": "factual",
+   "question": "Which layers may a layer import?",
+   "gold_evidence_spans": [
+    {
+     "text": "A layer may import the layers below it, never the ones above",
+     "char_start": 2221,
+     "node_id": "layers",
+     "heading": "Layers"
+    }
+   ],
+   "required_sections": [
+    "layers"
+   ],
+   "expected_fact": "Only the layers below it"
+  },
+  {
+   "id": "q40",
+   "doc_id": "engineering-structure",
+   "cs_doc_id": "doc_5f8e501fa7da1602",
+   "format": "docx",
+   "length_bucket": "medium",
+   "doc_tokens": 3382,
+   "type": "factual",
+   "question": "What enforces subpackage public APIs?",
+   "gold_evidence_spans": [
+    {
+     "text": "an import-linter contract in pyproject.toml enforces it",
+     "char_start": 7997,
+     "node_id": "public-apis",
+     "heading": "Public APIs"
+    }
+   ],
+   "required_sections": [
+    "public-apis"
+   ],
+   "expected_fact": "An import-linter contract in pyproject.toml"
+  },
+  {
+   "id": "q41",
+   "doc_id": "engineering-structure",
+   "cs_doc_id": "doc_5f8e501fa7da1602",
+   "format": "docx",
+   "length_bucket": "medium",
+   "doc_tokens": 3382,
+   "type": "multi_section",
+   "question": "What form do registry tables take, and how are functions named?",
+   "gold_evidence_spans": [
+    {
+     "text": "Registry tables are tuples or frozen mappings",
+     "char_start": 12728,
+     "node_id": "extension-points",
+     "heading": "Extension points"
+    },
+    {
+     "text": "Functions and methods are verbs",
+     "char_start": 11697,
+     "node_id": "naming",
+     "heading": "Naming"
+    }
+   ],
+   "required_sections": [
+    "extension-points",
+    "naming"
+   ],
+   "expected_fact": "Tuples or frozen mappings; functions are verbs"
+  },
+  {
+   "id": "q42",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "factual",
+   "question": "What savings did the earlier 2026-07-05 run measure?",
+   "gold_evidence_spans": [
+    {
+     "text": "which measured 98.0% savings",
+     "char_start": 563,
+     "node_id": "preamble",
+     "heading": "ObjectGraph (.og) token-efficiency benchmark"
+    }
+   ],
+   "required_sections": [
+    "preamble"
+   ],
+   "expected_fact": "98.0%"
+  },
+  {
+   "id": "q43",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "factual",
+   "question": "Until when did CI run the benchmark as a blocking job?",
+   "gold_evidence_spans": [
+    {
+     "text": "CI ran it as a blocking benchmark job until 2026-11-23",
+     "char_start": 7816,
+     "node_id": "enforcement",
+     "heading": "Enforcement"
+    }
+   ],
+   "required_sections": [
+    "enforcement"
+   ],
+   "expected_fact": "2026-11-23"
+  },
+  {
+   "id": "q44",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "factual",
+   "question": "How often is pass 1 sufficient?",
+   "gold_evidence_spans": [
+    {
+     "text": "Pass 1 sufficient (rank-1 hit) 87.1%",
+     "char_start": 4634,
+     "node_id": "pass-depth-distribution-m7",
+     "heading": "Pass-depth distribution (M7)"
+    }
+   ],
+   "required_sections": [
+    "pass-depth-distribution-m7"
+   ],
+   "expected_fact": "87.1%"
+  },
+  {
+   "id": "q45",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "factual",
+   "question": "How does the token estimator approximate tokens?",
+   "gold_evidence_spans": [
+    {
+     "text": "is a lightweight approximation (chars / 4",
+     "char_start": 5832,
+     "node_id": "token-estimator",
+     "heading": "Token estimator"
+    }
+   ],
+   "required_sections": [
+    "token-estimator"
+   ],
+   "expected_fact": "chars / 4"
+  },
+  {
+   "id": "q46",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "factual",
+   "question": "Below what savings ratio does the benchmark test fail?",
+   "gold_evidence_spans": [
+    {
+     "text": "fails if this savings ratio drops below 80%",
+     "char_start": 4129,
+     "node_id": "token-efficiency-m0",
+     "heading": "Token efficiency (M0)"
+    }
+   ],
+   "required_sections": [
+    "token-efficiency-m0"
+   ],
+   "expected_fact": "80%"
+  },
+  {
+   "id": "q47",
+   "doc_id": "benchmark-reference",
+   "cs_doc_id": "doc_1172a987310239c3",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 2360,
+   "type": "multi_section",
+   "question": "Below what library size is cached dump-all competitive, and what RTT baseline is assumed?",
+   "gold_evidence_spans": [
+    {
+     "text": "a cached dump-all approach is competitive on cost",
+     "char_start": 653,
+     "node_id": "preamble",
+     "heading": "ObjectGraph (.og) token-efficiency benchmark"
+    },
+    {
+     "text": "The 800 ms/pass RTT is a conservative baseline",
+     "char_start": 5592,
+     "node_id": "engine-latency-m4",
+     "heading": "Engine latency (M4)"
+    }
+   ],
+   "required_sections": [
+    "preamble",
+    "engine-latency-m4"
+   ],
+   "expected_fact": "Below ~30k tokens; 800 ms per pass"
+  },
+  {
+   "id": "q48",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How many tokens are wasted reading a 2,000-token file for a 40-token question?",
+   "gold_evidence_spans": [
+    {
+     "text": "A 2,000 token file read to answer a 40-token question wastes 1,960 tokens",
+     "char_start": 24280,
+     "node_id": "gap-1-no-query-aware-partial-loading",
+     "heading": "Gap 1: No query-aware partial loading"
+    }
+   ],
+   "required_sections": [
+    "gap-1-no-query-aware-partial-loading"
+   ],
+   "expected_fact": "1,960 tokens"
+  },
+  {
+   "id": "q49",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How many LLM calls per node does transpiler stage 2 use?",
+   "gold_evidence_spans": [
+    {
+     "text": "Stage 2 uses exactly one LLM API call per node",
+     "char_start": 42949,
+     "node_id": "stage-2-llm-metadata-generation",
+     "heading": "Stage 2: LLM metadata generation"
+    }
+   ],
+   "required_sections": [
+    "stage-2-llm-metadata-generation"
+   ],
+   "expected_fact": "Exactly one per node"
+  },
+  {
+   "id": "q50",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "What is the 3-pass total cost formula?",
+   "gold_evidence_spans": [
+    {
+     "text": "Total Cost = C_index + (N_dense × C_dense) + (N_full × C_full)",
+     "char_start": 34702,
+     "node_id": "the-3-pass-cost-model",
+     "heading": "The 3-pass cost model"
+    }
+   ],
+   "required_sections": [
+    "the-3-pass-cost-model"
+   ],
+   "expected_fact": "C_index + N_dense*C_dense + N_full*C_full"
+  },
+  {
+   "id": "q51",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "What must an agent always do for warning nodes?",
+   "gold_evidence_spans": [
+    {
+     "text": "Agent should always read `::full` for warning nodes",
+     "char_start": 19248,
+     "node_id": "warning",
+     "heading": "::warning"
+    }
+   ],
+   "required_sections": [
+    "warning"
+   ],
+   "expected_fact": "Always read ::full"
+  },
+  {
+   "id": "q52",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How many tokens does reading only the changelog cost?",
+   "gold_evidence_spans": [
+    {
+     "text": "read only the changelog (30 tokens)",
+     "char_start": 29006,
+     "node_id": "gap-5-no-diff-loading-for-updated-files",
+     "heading": "Gap 5: No diff-loading for updated files"
+    }
+   ],
+   "required_sections": [
+    "gap-5-no-diff-loading-for-updated-files"
+   ],
+   "expected_fact": "30 tokens"
+  },
+  {
+   "id": "q53",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "multi_section",
+   "question": "How many gaps were identified, and what does an example assertion check?",
+   "gold_evidence_spans": [
+    {
+     "text": "we identified 8 fundamental gaps",
+     "char_start": 9025,
+     "node_id": "the-8-critical-gaps",
+     "heading": "The 8 critical gaps"
+    },
+    {
+     "text": "check: command 'python --version' matches",
+     "char_start": 22204,
+     "node_id": "assertion-executable-validation",
+     "heading": "::assertion: executable validation"
+    }
+   ],
+   "required_sections": [
+    "the-8-critical-gaps",
+    "assertion-executable-validation"
+   ],
+   "expected_fact": "8 gaps; python --version matches Python 3.1x"
+  },
+  {
+   "id": "q54",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "What bounds the parser's I/O cost?",
+   "gold_evidence_spans": [
+    {
+     "text": "the I/O cost is identically bounded to a single sequential read",
+     "char_start": 53804,
+     "node_id": "the-lexical-parser-parser-py",
+     "heading": "The lexical parser (parser.py)"
+    }
+   ],
+   "required_sections": [
+    "the-lexical-parser-parser-py"
+   ],
+   "expected_fact": "A single sequential read"
+  },
+  {
+   "id": "q55",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "factual",
+   "question": "Below what width does the inspector auto-hide?",
+   "gold_evidence_spans": [
+    {
+     "text": "It auto-hides below 90 cols",
+     "char_start": 5657,
+     "node_id": "frame-anatomy",
+     "heading": "Frame anatomy"
+    }
+   ],
+   "required_sections": [
+    "frame-anatomy"
+   ],
+   "expected_fact": "90 columns"
+  },
+  {
+   "id": "q56",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "factual",
+   "question": "How does the Tasks view show a job that failed at max retries?",
+   "gold_evidence_spans": [
+    {
+     "text": "a failed job at max retries (3/3) shows the error inline",
+     "char_start": 21433,
+     "node_id": "tasks-gt-work-queue",
+     "heading": "Tasks (gt): Work queue"
+    }
+   ],
+   "required_sections": [
+    "tasks-gt-work-queue"
+   ],
+   "expected_fact": "Shows the error inline at 3/3 with one-key R to re-enqueue"
+  },
+  {
+   "id": "q57",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "factual",
+   "question": "What stale badges drive the prune-unused-skills workflow?",
+   "gold_evidence_spans": [
+    {
+     "text": "Stale badges (30d/90d/never)",
+     "char_start": 33437,
+     "node_id": "skills-gk-capabilities-og-inspector",
+     "heading": "Skills (gk): capabilities + OG inspector"
+    }
+   ],
+   "required_sections": [
+    "skills-gk-capabilities-og-inspector"
+   ],
+   "expected_fact": "30d/90d/never"
+  },
+  {
+   "id": "q58",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "factual",
+   "question": "What events fire notification toasts?",
+   "gold_evidence_spans": [
+    {
+     "text": "Toasts fire on: approval requested, budget threshold crossed",
+     "char_start": 41944,
+     "node_id": "notification-toasts-bottom-right-transient-stack",
+     "heading": "Notification toasts (bottom-right, transient, stacking)"
+    }
+   ],
+   "required_sections": [
+    "notification-toasts-bottom-right-transient-stack"
+   ],
+   "expected_fact": "Approval requested, budget threshold crossed, ..."
+  },
+  {
+   "id": "q59",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "factual",
+   "question": "What does the command palette show next to each item?",
+   "gold_evidence_spans": [
+    {
+     "text": "shows the keybind next to each item",
+     "char_start": 41331,
+     "node_id": "command-palette-k",
+     "heading": "Command palette (⌃K / :)"
+    }
+   ],
+   "required_sections": [
+    "command-palette-k"
+   ],
+   "expected_fact": "The keybind"
+  },
+  {
+   "id": "q60",
+   "doc_id": "tui-spec",
+   "cs_doc_id": "doc_5b8aed3460e0c2ac",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 14322,
+   "type": "multi_section",
+   "question": "What is band D, and at what widths must the trust bar be legible?",
+   "gold_evidence_spans": [
+    {
+     "text": "Band D is the Footer",
+     "char_start": 5739,
+     "node_id": "frame-anatomy",
+     "heading": "Frame anatomy"
+    },
+    {
+     "text": "It must be legible at 80 cols and richer at 120+",
+     "char_start": 6230,
+     "node_id": "the-trust-bar-specification",
+     "heading": "The trust bar (specification)"
+    }
+   ],
+   "required_sections": [
+    "frame-anatomy",
+    "the-trust-bar-specification"
+   ],
+   "expected_fact": "Band D is the footer; legible at 80 cols, richer at 120+"
+  },
+  {
+   "id": "q61",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "What caused duplicate recurring scheduled jobs?",
+   "gold_evidence_spans": [
+    {
+     "text": "minted a fresh uuid4 every call",
+     "char_start": 35426,
+     "node_id": "scheduler-dedup-jobs-scheduler-py",
+     "heading": "Scheduler dedup (jobs/scheduler.py)"
+    }
+   ],
+   "required_sections": [
+    "scheduler-dedup-jobs-scheduler-py"
+   ],
+   "expected_fact": "Scheduler.add() minted a fresh uuid4 every call"
+  },
+  {
+   "id": "q62",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "How many files are over 3,000 lines?",
+   "gold_evidence_spans": [
+    {
+     "text": "Three files are over 3,000 lines",
+     "char_start": 190658,
+     "node_id": "adopt-a-code-standard-and-apply-it-with-a-ratche",
+     "heading": "Adopt a code standard and apply it with a ratchet (2026-12-04) (ADR)"
+    }
+   ],
+   "required_sections": [
+    "adopt-a-code-standard-and-apply-it-with-a-ratche"
+   ],
+   "expected_fact": "Three files"
+  },
+  {
+   "id": "q63",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "How long does the weekly failure-report loop sleep per tick?",
+   "gold_evidence_spans": [
+    {
+     "text": "per tick (caps at 1 h",
+     "char_start": 128479,
+     "node_id": "weekly-failure-report-automation-2026-06-24",
+     "heading": "Weekly failure-report automation (2026-06-24)"
+    }
+   ],
+   "required_sections": [
+    "weekly-failure-report-automation-2026-06-24"
+   ],
+   "expected_fact": "min(interval_seconds, 3600)"
+  },
+  {
+   "id": "q64",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "What is the default sandbox backend?",
+   "gold_evidence_spans": [
+    {
+     "text": "(default \"process\")",
+     "char_start": 152131,
+     "node_id": "fail-fast-factory",
+     "heading": "Fail-fast factory"
+    }
+   ],
+   "required_sections": [
+    "fail-fast-factory"
+   ],
+   "expected_fact": "process"
+  },
+  {
+   "id": "q65",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "How many EventBus tests passed at the feature-tier gate?",
+   "gold_evidence_spans": [
+    {
+     "text": "EventBus 3887 pass",
+     "char_start": 163858,
+     "node_id": "gate-results",
+     "heading": "Gate results"
+    }
+   ],
+   "required_sections": [
+    "gate-results"
+   ],
+   "expected_fact": "3887"
+  },
+  {
+   "id": "q66",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "factual",
+   "question": "What did OpenAI-compatible turns show in the interaction log before the fix?",
+   "gold_evidence_spans": [
+    {
+     "text": "with tokens=0 and tokencost=0.0",
+     "char_start": 132238,
+     "node_id": "openai-compatible-streaming-usage-eval-flywheel",
+     "heading": "OpenAI-compatible streaming usage (eval-flywheel finding) (2026-06-24)"
+    }
+   ],
+   "required_sections": [
+    "openai-compatible-streaming-usage-eval-flywheel"
+   ],
+   "expected_fact": "tokens=0 and token cost 0.0"
+  },
+  {
+   "id": "q67",
+   "doc_id": "decisions-log",
+   "cs_doc_id": "doc_c4af4b0a2b42e025",
+   "format": "docx",
+   "length_bucket": "long",
+   "doc_tokens": 47378,
+   "type": "multi_section",
+   "question": "How many packages does chromadb pull in, and what does ADR-0009 make the memory store?",
+   "gold_evidence_spans": [
+    {
+     "text": "It brings in 54 packages Hachi doesn't otherwise need",
+     "char_start": 197118,
+     "node_id": "make-chromadb-optional-on-the-way-to-sqlite-memo",
+     "heading": "Make chromadb optional, on the way to SQLite memory (2026-12-05) (ADR)"
+    },
+    {
+     "text": "ADR-0009 makes SQLite the memory store once its backend matches ChromaDB",
+     "char_start": 202084,
+     "node_id": "make-sqlite-the-default-memory-backend-and-copy",
+     "heading": "Make sqlite the default memory backend, and copy a vault once at start (2026-12-05)"
+    }
+   ],
+   "required_sections": [
+    "make-chromadb-optional-on-the-way-to-sqlite-memo",
+    "make-sqlite-the-default-memory-backend-and-copy"
+   ],
+   "expected_fact": "54 packages; SQLite"
+  },
+  {
+   "id": "q68",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "factual",
+   "question": "How large is the plain index on average?",
+   "gold_evidence_spans": [
+    {
+     "text": "The plain index averages 357 tokens",
+     "char_start": 66499,
+     "node_id": "index-size",
+     "heading": "Index size."
+    }
+   ],
+   "required_sections": [
+    "index-size"
+   ],
+   "expected_fact": "357 tokens (14.9%)"
+  },
+  {
+   "id": "q69",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "factual",
+   "question": "How much accuracy do model-written keywords add?",
+   "gold_evidence_spans": [
+    {
+     "text": "adds 1.2 points of accuracy",
+     "char_start": 76714,
+     "node_id": "model-written-keywords",
+     "heading": "Model-written keywords."
+    }
+   ],
+   "required_sections": [
+    "model-written-keywords"
+   ],
+   "expected_fact": "1.2 points"
+  },
+  {
+   "id": "q70",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "factual",
+   "question": "Across how many documents is read share correlated?",
+   "gold_evidence_spans": [
+    {
+     "text": "Across the 272 documents",
+     "char_start": 122956,
+     "node_id": "whole-or-partial-reading",
+     "heading": "Whole or partial reading."
+    }
+   ],
+   "required_sections": [
+    "whole-or-partial-reading"
+   ],
+   "expected_fact": "272 documents"
+  },
+  {
+   "id": "q71",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "factual",
+   "question": "What does a write hold on the file?",
+   "gold_evidence_spans": [
+    {
+     "text": "A write holds an exclusive lock on the file",
+     "char_start": 112987,
+     "node_id": "proof-12",
+     "heading": "Proof."
+    }
+   ],
+   "required_sections": [
+    "proof-12"
+   ],
+   "expected_fact": "An exclusive lock"
+  },
+  {
+   "id": "q72",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "factual",
+   "question": "What does the second stage of routing metadata add?",
+   "gold_evidence_spans": [
+    {
+     "text": "The second stage adds a ::dense keyword line to every node",
+     "char_start": 43089,
+     "node_id": "4-2-routing-metadata",
+     "heading": "4.2 Routing metadata"
+    }
+   ],
+   "required_sections": [
+    "4-2-routing-metadata"
+   ],
+   "expected_fact": "A ::dense keyword line per node"
+  },
+  {
+   "id": "q73",
+   "doc_id": "og-paper-v2",
+   "cs_doc_id": "doc_828c6ef9c609abe6",
+   "format": "html",
+   "length_bucket": "long",
+   "doc_tokens": 52836,
+   "type": "multi_section",
+   "question": "What is the authors' affiliation, and how many models answered the questions?",
+   "gold_evidence_spans": [
+    {
+     "text": "Affiliation: [Open Gigantic]",
+     "char_start": 61,
+     "node_id": "og-a-native-file-format-for-the-agentic-era",
+     "heading": ".OG: A Native File Format for the Agentic Era"
+    },
+    {
+     "text": "A single model answered the questions",
+     "char_start": 140478,
+     "node_id": "models-2",
+     "heading": "Models."
+    }
+   ],
+   "required_sections": [
+    "og-a-native-file-format-for-the-agentic-era",
+    "models-2"
+   ],
+   "expected_fact": "Open Gigantic; a single model"
+  },
+  {
+   "id": "q74",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How large is the enterprise runbook example in the executive summary?",
+   "gold_evidence_spans": [
+    {
+     "text": "For a 100,000-token enterprise runbook",
+     "char_start": 4209,
+     "node_id": "executive-summary",
+     "heading": "Executive summary"
+    }
+   ],
+   "required_sections": [
+    "executive-summary"
+   ],
+   "expected_fact": "100,000 tokens"
+  },
+  {
+   "id": "q75",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How large is the mono-repo standards document in the waste example?",
+   "gold_evidence_spans": [
+    {
+     "text": "a 50,000-token mono-repo standards document",
+     "char_start": 6924,
+     "node_id": "the-token-waste-problem-at-scale",
+     "heading": "The token waste problem at scale"
+    }
+   ],
+   "required_sections": [
+    "the-token-waste-problem-at-scale"
+   ],
+   "expected_fact": "50,000 tokens"
+  },
+  {
+   "id": "q76",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "How many stages does the transpiler pipeline have?",
+   "gold_evidence_spans": [
+    {
+     "text": "through a 3-stage hybrid pipeline",
+     "char_start": 36123,
+     "node_id": "architecture-overview",
+     "heading": "Architecture overview"
+    }
+   ],
+   "required_sections": [
+    "architecture-overview"
+   ],
+   "expected_fact": "3 stages"
+  },
+  {
+   "id": "q77",
+   "doc_id": "og-spec-reference",
+   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "format": "markdown",
+   "length_bucket": "long",
+   "doc_tokens": 17690,
+   "type": "factual",
+   "question": "What is the problem with staleness in Markdown guides?",
+   "gold_evidence_spans": [
+    {
+     "text": "A guide written in 2022 looks identical to one written yesterday",
+     "char_start": 26435,
+     "node_id": "gap-3-no-confidence-or-staleness-signals",
+     "heading": "Gap 3: No confidence or staleness signals"
+    }
+   ],
+   "required_sections": [
+    "gap-3-no-confidence-or-staleness-signals"
+   ],
+   "expected_fact": "Old and new guides look identical"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s01",
+   "doc_id": "hachi-readme",
+   "length_bucket": "medium",
+   "turns": [
+    "q21",
+    "q22",
+    "q23",
+    "q24",
+    "q26"
+   ]
+  },
+  {
+   "id": "s02",
+   "doc_id": "style-guide",
+   "length_bucket": "medium",
+   "turns": [
+    "q28",
+    "q27",
+    "q29",
+    "q30",
+    "q31"
+   ]
+  },
+  {
+   "id": "s03",
+   "doc_id": "architecture-overview",
+   "length_bucket": "medium",
+   "turns": [
+    "q32",
+    "q33",
+    "q34",
+    "q35",
+    "q36"
+   ]
+  },
+  {
+   "id": "s04",
+   "doc_id": "engineering-structure",
+   "length_bucket": "medium",
+   "turns": [
+    "q39",
+    "q37",
+    "q38",
+    "q40",
+    "q41"
+   ]
+  },
+  {
+   "id": "s05",
+   "doc_id": "benchmark-reference",
+   "length_bucket": "medium",
+   "turns": [
+    "q42",
+    "q44",
+    "q45",
+    "q46",
+    "q47"
+   ]
+  },
+  {
+   "id": "s06",
+   "doc_id": "og-spec-reference",
+   "length_bucket": "long",
+   "turns": [
+    "q48",
+    "q50",
+    "q51",
+    "q52",
+    "q53"
+   ]
+  },
+  {
+   "id": "s07",
+   "doc_id": "og-spec-reference",
+   "length_bucket": "long",
+   "turns": [
+    "q74",
+    "q75",
+    "q76",
+    "q77",
+    "q49"
+   ]
+  },
+  {
+   "id": "s08",
+   "doc_id": "tui-spec",
+   "length_bucket": "long",
+   "turns": [
+    "q55",
+    "q56",
+    "q57",
+    "q58",
+    "q60"
+   ]
+  },
+  {
+   "id": "s09",
+   "doc_id": "decisions-log",
+   "length_bucket": "long",
+   "turns": [
+    "q61",
+    "q62",
+    "q63",
+    "q65",
+    "q67"
+   ]
+  },
+  {
+   "id": "s10",
+   "doc_id": "og-paper-v2",
+   "length_bucket": "long",
+   "turns": [
+    "q68",
+    "q69",
+    "q70",
+    "q71",
+    "q72"
+   ]
+  }
+ ]
+}
