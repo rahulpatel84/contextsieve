@@ -254,112 +254,112 @@ L 412.65875 29.774437
    <g id="patch_3">
     <path d="M 61.11875 209.294437 
 L 79.938868 209.294437 
-L 79.938868 36.775717 
-L 61.11875 36.775717 
+L 79.938868 36.344869 
+L 61.11875 36.344869 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_4">
     <path d="M 110.645377 209.294437 
 L 129.465496 209.294437 
-L 129.465496 36.775717 
-L 110.645377 36.775717 
+L 129.465496 38.535013 
+L 110.645377 38.535013 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_5">
     <path d="M 160.172004 209.294437 
 L 178.992123 209.294437 
-L 178.992123 39.091525 
-L 160.172004 39.091525 
+L 178.992123 38.535013 
+L 160.172004 38.535013 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_6">
     <path d="M 209.698632 209.294437 
 L 228.51875 209.294437 
-L 228.51875 46.092805 
-L 209.698632 46.092805 
+L 228.51875 34.154725 
+L 209.698632 34.154725 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_7">
     <path d="M 259.225259 209.294437 
 L 278.045377 209.294437 
-L 278.045377 36.775717 
-L 259.225259 36.775717 
+L 278.045377 36.344869 
+L 259.225259 36.344869 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_8">
     <path d="M 308.751886 209.294437 
 L 327.572004 209.294437 
-L 327.572004 48.426565 
-L 308.751886 48.426565 
+L 327.572004 36.344869 
+L 308.751886 36.344869 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_9">
     <path d="M 358.278513 209.294437 
 L 377.098632 209.294437 
-L 377.098632 36.775717 
-L 358.278513 36.775717 
+L 377.098632 36.344869 
+L 358.278513 36.344869 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #3f3f46"/>
    </g>
    <g id="patch_10">
     <path d="M 79.938868 209.294437 
 L 98.758987 209.294437 
-L 98.758987 55.427845 
-L 79.938868 55.427845 
+L 98.758987 42.592165 
+L 79.938868 42.592165 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_11">
     <path d="M 129.465496 209.294437 
 L 148.285614 209.294437 
-L 148.285614 42.592165 
-L 129.465496 42.592165 
+L 148.285614 55.427845 
+L 129.465496 55.427845 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_12">
     <path d="M 178.992123 209.294437 
 L 197.812241 209.294437 
-L 197.812241 81.063301 
-L 178.992123 81.063301 
+L 197.812241 68.245573 
+L 178.992123 68.245573 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_13">
     <path d="M 228.51875 209.294437 
 L 247.338868 209.294437 
-L 247.338868 93.881029 
-L 228.51875 93.881029 
+L 247.338868 55.427845 
+L 228.51875 55.427845 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_14">
     <path d="M 278.045377 209.294437 
 L 296.865496 209.294437 
-L 296.865496 55.427845 
-L 278.045377 55.427845 
+L 296.865496 42.592165 
+L 278.045377 42.592165 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_15">
     <path d="M 327.572004 209.294437 
 L 346.392123 209.294437 
-L 346.392123 106.716709 
-L 327.572004 106.716709 
+L 346.392123 68.245573 
+L 327.572004 68.245573 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
    <g id="patch_16">
     <path d="M 377.098632 209.294437 
 L 395.91875 209.294437 
-L 395.91875 55.427845 
-L 377.098632 55.427845 
+L 395.91875 42.592165 
+L 377.098632 42.592165 
 z
 " clip-path="url(#p2369af9e6c)" style="fill: #94a3b8"/>
    </g>
@@ -374,25 +374,25 @@ L 412.65875 209.294437
 " style="fill: none; stroke: #a1a1aa; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_15">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="79.938868" y="205.704037" transform="rotate(-0 79.938868 205.704037)">1042 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="79.938868" y="205.704037" transform="rotate(-0 79.938868 205.704037)">923 tok</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="129.465496" y="205.704037" transform="rotate(-0 129.465496 205.704037)">1048 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="129.465496" y="205.704037" transform="rotate(-0 129.465496 205.704037)">920 tok</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="178.992123" y="205.704037" transform="rotate(-0 178.992123 205.704037)">1040 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="178.992123" y="205.704037" transform="rotate(-0 178.992123 205.704037)">929 tok</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="228.51875" y="205.704037" transform="rotate(-0 228.51875 205.704037)">946 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="228.51875" y="205.704037" transform="rotate(-0 228.51875 205.704037)">1072 tok</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="278.045377" y="205.704037" transform="rotate(-0 278.045377 205.704037)">989 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="278.045377" y="205.704037" transform="rotate(-0 278.045377 205.704037)">914 tok</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="327.572004" y="205.704037" transform="rotate(-0 327.572004 205.704037)">861 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="327.572004" y="205.704037" transform="rotate(-0 327.572004 205.704037)">1015 tok</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="377.098632" y="205.704037" transform="rotate(-0 377.098632 205.704037)">1041 tok</text>
+    <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="377.098632" y="205.704037" transform="rotate(-0 377.098632 205.704037)">917 tok</text>
    </g>
    <g id="text_22">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #18181b" x="228.51875" y="14.798437" transform="rotate(-0 228.51875 14.798437)">Ablations on Track B (mean tokens shown at bar base)</text>

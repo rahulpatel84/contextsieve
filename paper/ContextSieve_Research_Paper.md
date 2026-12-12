@@ -10,7 +10,7 @@ date: "December 2026"
 
 ## Abstract
 
-Agents that read documents usually paste whole files into the prompt. ContextSieve is a local document-context service and MCP server that ingests Markdown, PDF, DOCX, HTML and .og files into a section tree, ranks passages with hybrid BM25 and dense retrieval fused by reciprocal rank fusion, and returns only the passages a question needs, with citations, a whole-file fallback for short documents, and per-session deduplication. We report measured results on two benchmarks. On the open Hachi skill-routing benchmark (35 .og files, 72 nodes, 36 probes), ContextSieve's passage ranking reaches P@1 93.5% and MRR 0.953, against 87.1% and 0.935 for Hachi's own engine, but it returns results for every negative probe (FPR 100% vs 20%) and delivers more tokens per query (1,638 vs 488). On a new 77-question, 14-document, four-format QA set with verbatim gold evidence spans, the full ContextSieve configuration contains the gold evidence for 96.1% of questions while delivering 1,042 tokens on average, a 92.2% reduction against full-file injection (13,350 tokens). Plain section BM25 reaches 92.2%, Hachi's engine on exported .og files 59.7% (top-1) and a structural-only PageIndex baseline 58.4%. Over 10 five-turn sessions, session deduplication cuts cumulative billed input by 84.3% against keeping the full file in the conversation. In ablations, BM25-only ranking matches the hybrid's evidence accuracy on this corpus at about one eighth of the latency. We also state and test three formal results: a multi-turn token bound for deduplicated delivery (it held in 10 of 10 measured sessions), a prompt-cache break-even law (ContextSieve is the cheaper option in 9 of 10 sessions with caching, at a break-even document size of 3,459 tokens for five turns), and an untrusted-document security model (0 of 22 payloads executed (95% upper bound 15.4%), 28 of 30 keyword injections neutralised (95% interval 77.9% to 99.2%)). Accuracy here is deterministic span containment, not LLM-graded answer quality; Section 9 lists this and the other limits.
+Agents that read documents usually paste whole files into the prompt. ContextSieve is a local document-context service and MCP server that ingests Markdown, PDF, DOCX, HTML and .og files into a section tree, ranks passages with hybrid BM25 and dense retrieval fused by reciprocal rank fusion, and returns only the passages a question needs, with citations, a whole-file fallback for short documents, and per-session deduplication. We report measured results on two benchmarks. On the open Hachi skill-routing benchmark (35 .og files, 72 nodes, 36 probes), ContextSieve's passage ranking reaches P@1 93.5% and MRR 0.953, against 87.1% and 0.935 for Hachi's own engine, but it returns results for every negative probe (FPR 100% vs 20%) and delivers more tokens per query (1,638 vs 488). On a new 82-question QA set over 14 independent, openly licensed public documents (six domains, four formats) with verbatim gold evidence spans, the full ContextSieve configuration contains the gold evidence for 96.3% of questions while delivering 923 tokens on average, a 83.6% reduction against full-file injection (5,621 tokens). Plain section BM25 reaches 90.2%, Hachi's engine on exported .og files 45.1% (top-1) and a structural-only PageIndex baseline 61.0%. Over 10 five-turn sessions, session deduplication cuts cumulative billed input by 63.8% against keeping the full file in the conversation. In ablations, hybrid ranking is ahead of BM25-only and vector-only ranking on evidence accuracy (96.3% vs 95.1% and 95.1%) and on multi-section completeness (92.9% vs 85.7% and 78.6%), but these differences are not statistically significant, and BM25-only runs about 10 times faster. We also state and test three formal results: a multi-turn token bound for deduplicated delivery (it held in 10 of 10 measured sessions), a prompt-cache break-even law (ContextSieve is the cheaper option in 8 of 10 sessions with caching, at a break-even document size of 3,164 tokens for five turns), and an untrusted-document security model (0 of 22 payloads executed (95% upper bound 15.4%), 28 of 30 keyword injections neutralised (95% interval 77.9% to 99.2%)). Accuracy here is deterministic span containment, not LLM-graded answer quality; Section 9 lists this and the other limits.
 
 ## 1 Introduction
 
@@ -29,7 +29,7 @@ We release the harness, dataset and raw per-query results so every number can be
 **Contributions.** Beyond the system and its benchmarks, the paper makes three claims. Each is stated formally in Section 4 and checked against the measured sessions.
 
 1. **A multi-turn token bound (Theorem 1).** With session deduplication, the content delivered over $K$ turns is at most the document's passage mass, $T_{\mathrm{dedup}}(K)\leq\tau_P(D)$, for every $K$ and every query sequence; without deduplication delivery grows without bound. The bound held in 10 of 10 measured sessions.
-2. **A prompt-cache break-even law (Proposition 2).** Retrieval is cheaper than a cached full file exactly when $\tau(D)>\tau^{*}(K)$, a closed form in the delivery profile and the cache price ratio. The measured profile gives $\tau^{*}(5)$ = 3,459 tokens, and ContextSieve is the cheaper option in 9 of 10 sessions with caching (10 of 10 without). The law is an exact consequence of the harness's cost model.
+2. **A prompt-cache break-even law (Proposition 2).** Retrieval is cheaper than a cached full file exactly when $\tau(D)>\tau^{*}(K)$, a closed form in the delivery profile and the cache price ratio. The measured profile gives $\tau^{*}(5)$ = 3,164 tokens, and ContextSieve is the cheaper option in 8 of 10 sessions with caching (10 of 10 without). The law is an exact consequence of the harness's cost model.
 3. **An untrusted-document security model (Section 4.3).** Two invariants (inert assertions, a sanitised routing index) with an explicit threat model, residual risks, and exact binomial bounds on the measured failure rates: 0 of 22 payloads executed (95% upper bound 15.4%), 28 of 30 keyword injections neutralised (95% interval 77.9% to 99.2%).
 
 Section 3 gives the system and its formal model, Section 4 the three results, Section 5 the experimental setup and metric definitions, Sections 6 to 8 the measurements, and Section 9 the limits.
@@ -54,7 +54,7 @@ ContextSieve is a pipeline with five stages (Figure 1): documents in five format
 
 ### 3.1 Document model
 
-**Ingestion.** Each format is converted to canonical Markdown with a character-to-page or character-to-line map: Markdown as-is; HTML with hidden elements, comments and scripts removed; DOCX from paragraph styles; PDF from the text layer with outline and numbered-heading detection. During this work we found that pypdf mis-decodes text set in fonts with custom encodings (it returned NUL-interleaved and CJK-garbled text for 21 of the 22 pages of the TUI specification PDF). ContextSieve now scores each page for decode damage and re-extracts damaged pages with pypdfium2; for that document the canonical text fell from 63,203 to 14,322 tokens, close to the 17,012 tokens of its Markdown source.
+**Ingestion.** Each format is converted to canonical Markdown with a character-to-page or character-to-line map: Markdown as-is; HTML with hidden elements, comments and scripts removed; DOCX from paragraph styles; PDF from the text layer with outline and numbered-heading detection. During development we found that pypdf can mis-decode text set in fonts with custom encodings (returning NUL-interleaved or CJK-garbled text). ContextSieve therefore scores each page for decode damage and re-extracts damaged pages with pypdfium2.
 
 The result is a document graph
 
@@ -62,7 +62,7 @@ $$
 D=(V_S,\,V_P,\,E_{\mathrm{struct}},\,E_{\mathrm{req}},\,\tau)\qquad (1)
 $$
 
-where $V_S$ is the set of sections (the heading tree), $V_P$ the set of passages, and $\pi:V_P\to V_S$ assigns every passage to exactly one section. $E_{\mathrm{struct}}\subseteq V_S\times V_S$ holds the parent-child heading edges, and $E_{\mathrm{req}}\subseteq V_S\times V_S$ holds prerequisite edges: explicit requires edges in .og files, plus cross-references such as "see Section 2.1" and anchor links. The function $\tau$ counts tokens (cl100k_base) of a passage, a section or a document. Sections are cut at block boundaries into passages of about 120 and at most 240 tokens, with code fences kept whole. We write $\tau_P(D)=\sum_{p\in V_P}\tau(p)$ for the total passage mass; on the benchmark documents it is 94% to 98% of $\tau(D)$, the size of the whole-file delivery (canonical text plus document header), because the header and any text outside passages are not counted in it.
+where $V_S$ is the set of sections (the heading tree), $V_P$ the set of passages, and $\pi:V_P\to V_S$ assigns every passage to exactly one section. $E_{\mathrm{struct}}\subseteq V_S\times V_S$ holds the parent-child heading edges, and $E_{\mathrm{req}}\subseteq V_S\times V_S$ holds prerequisite edges: explicit requires edges in .og files, plus cross-references such as "see Section 2.1" and anchor links. The function $\tau$ counts tokens (cl100k_base) of a passage, a section or a document. Sections are cut at block boundaries into passages of about 120 and at most 240 tokens, with code fences kept whole. We write $\tau_P(D)=\sum_{p\in V_P}\tau(p)$ for the total passage mass; on the benchmark documents it is 85% to 98% of $\tau(D)$, the size of the whole-file delivery (canonical text plus document header), because the header and any text outside passages are not counted in it.
 
 ### 3.2 Hybrid ranking
 
@@ -173,7 +173,7 @@ Output: packed context M, citations, telemetry
 
 *Algorithm 1. Retrieval, session deduplication and canonical cache packing in one call. Lines 2–6 rank, 7–10 cut off, 11 closes over prerequisites, 12–14 apply the fallback, 15 deduplicates, 16–18 pack and record.*
 
-Cost per query is one pass over the query terms' postings for BM25, one embedding of the query and one matrix-vector product over at most the stored passage vectors for the dense list; no language model is called to route. On the benchmark corpus this takes 3.40 ms at p50 (Section 7.5).
+Cost per query is one pass over the query terms' postings for BM25, one embedding of the query and one matrix-vector product over at most the stored passage vectors for the dense list; no language model is called to route. On the benchmark corpus this takes 4.11 ms at p50 (Section 7.5).
 
 ## 4 Three results
 
@@ -201,7 +201,7 @@ $$
 
 Keeping the whole document in the history bills exactly $K\tau(D)$ in the same units, so (11) is a worst-case guarantee that is tight only if every turn adds new material up to the full passage mass.
 
-**Measured check.** benchmarks/verify_bound.py replays the ten multi-turn sessions through the real engine with deduplication on and off and records the exact unit ids delivered (Table 9, benchmarks/results/bound_check.json). In 10 of 10 sessions the delivered unit sets are pairwise distinct, and in 10 of 10 the content total satisfies (10); the largest ratio of content to $\tau_P(D)$ is 92.0%. Without deduplication the same queries deliver up to 1.60 times of $\tau_P(D)$ and exceed it in 5 of 10 sessions within five turns, all on the short-to-medium documents where five queries can cover the whole text. On the long documents the bound is slack (dedup content is at most 26% of $\tau_P(D)$), so there it is a safety property rather than the binding constraint. Formatting overhead is not covered by Theorem 1: $\Omega_5$ is 541 to 1,744 tokens per session, and the packed total exceeds $\tau(D)$ in 4 of 10 sessions (all on documents of at most 3,417 tokens). This is why Table 9 reports packed totals separately.
+**Measured check.** benchmarks/verify_bound.py replays the ten multi-turn sessions through the real engine with deduplication on and off and records the exact unit ids delivered (Table 9, benchmarks/results/bound_check.json). In 10 of 10 sessions the delivered unit sets are pairwise distinct, and in 10 of 10 the content total satisfies (10); the largest ratio of content to $\tau_P(D)$ is 95.2%. Without deduplication the same queries deliver up to 1.76 times of $\tau_P(D)$ and exceed it in 3 of 10 sessions within five turns, all on the short-to-medium documents where five queries can cover the whole text. On the long documents the bound is slack (dedup content is at most 32% of $\tau_P(D)$), so there it is a safety property rather than the binding constraint. Formatting overhead is not covered by Theorem 1: $\Omega_5$ is 724 to 1,609 tokens per session, and the packed total exceeds $\tau(D)$ in 3 of 10 sessions (all on documents of at most 2,792 tokens). This is why Table 9 reports packed totals separately.
 
 ### 4.2 Result 2: the prompt-cache break-even law
 
@@ -229,20 +229,20 @@ $$
 \tau^{\dagger}=\frac{\bar{m}}{r}\qquad (15)
 $$
 
-**Evaluation.** Table 2 evaluates (14) on the measured mean delivery profile of the deduplicated sessions, and (15) with $\bar{m}$ = 1,042 tokens (the mean tokens per query in Track B).
+**Evaluation.** Table 2 evaluates (14) on the measured mean delivery profile of the deduplicated sessions, and (15) with $\bar{m}$ = 923 tokens (the mean tokens per query in Track B).
 
 | $K$ | $O_K$ (mean) | $\sum_{t=1}^{K-1} O_t$ | Break-even $\tau^{*}(K)$ |
 |:---|---:|---:|---:|
-| 1 | 1,027 | 0 | 1,027 |
-| 2 | 1,902 | 1,027 | 1,823 |
-| 3 | 2,704 | 2,929 | 2,498 |
-| 4 | 3,342 | 5,634 | 3,004 |
-| 5 | 3,945 | 8,976 | 3,459 |
-| stateless, Eq. 15 | – | – | 10,418 |
+| 1 | 954 | 0 | 954 |
+| 2 | 1,756 | 954 | 1,684 |
+| 3 | 2,322 | 2,711 | 2,161 |
+| 4 | 3,056 | 5,033 | 2,738 |
+| 5 | 3,621 | 8,089 | 3,164 |
+| stateless, Eq. 15 | – | – | 9,232 |
 
 *Table 2. Break-even document size from the measured mean profile (deduplicated sessions, mean over 10 sessions). Above the threshold, delivery through ContextSieve is cheaper than keeping the cached full file in the conversation.*
 
-As a consistency check, plugging the measured mean profile into (12) and (13) reproduces the harness's reported five-turn session cost exactly at its reported precision: \$0.034570 against \$0.034570 for the cached full file and \$0.007264 against \$0.007264 for ContextSieve with deduplication. The law is an algebraic consequence of that cost model, not a new measurement; what the data add is the profile $(O_t)$, the document sizes and the prefix stability (byte-identical packed prefixes on 100% of 50 turns), which together decide on which side of $\tau^{*}$ each session falls (Table 10). No provider's cache hit rate was measured.
+As a consistency check, plugging the measured mean profile into (12) and (13) reproduces the harness's reported five-turn session cost exactly at its reported precision: \$0.013594 against \$0.013594 for the cached full file and \$0.006645 against \$0.006645 for ContextSieve with deduplication. The law is an algebraic consequence of that cost model, not a new measurement; what the data add is the profile $(O_t)$, the document sizes and the prefix stability (byte-identical packed prefixes on 100% of 50 turns), which together decide on which side of $\tau^{*}$ each session falls (Table 10). No provider's cache hit rate was measured.
 
 ### 4.3 Result 3: an untrusted-document security model
 
@@ -275,7 +275,7 @@ Zero executions in 22 payloads therefore supports an execution rate of at most 1
 
 **Track A (open benchmark).** Hachi's default_skills pack (35 files; 72 nodes as counted by Hachi, of which 65 are searchable non-brain.og nodes) and its frozen S-real probes (16 keyword, 10 procedural, 5 instructional, 5 negative). Hachi (commit a1bdf7a) runs unmodified from a vendored copy in its own virtual environment. P@1, P@5, MRR and R@5 use the 31 positive probes; FPR is the share of negative probes for which a method returns any result. Our metric code reproduces Hachi's own compute_m1 output exactly (matches_hachi_self_report = True). Delivered tokens: Hachi's 3-pass output (search JSON + peek JSON + resolve of the top node, as in its own M2 metric); BM25's top-1 node; ContextSieve's packed resolve() output.
 
-**Track B (multi-format QA).** Fourteen documents from the Hachi repository and its paper, converted to the four formats with recorded checksums (30 Markdown, 15 HTML, 16 DOCX and 16 PDF questions). Length buckets use canonical token counts: short < 1,200, medium 2,000–6,000, long ≥ 8,000. The dataset has 77 questions (20 short, 27 medium, 30 long; 14 multi-section) and 10 five-turn sessions (50 turns) on medium and long documents. Each gold evidence span is a verbatim substring of the canonical text; build_dataset.py verifies every span and maps it to its section.
+**Track B (multi-format QA).** Fourteen independent public documents, none from Hachi or Open Gigantic, chosen to span six domains under open licences: cloud software methodology (The Twelve-Factor App, MIT), release engineering (Semantic Versioning 2.0.0 and Conventional Commits 1.0.0, CC BY 3.0), Python language standards (PEPs 8, 20, 257, 518 and 572, public domain), database engineering (three SQLite documentation pages, public domain) and UK business and tax guidance (two GOV.UK guides and HMRC VAT Notice 700/22, Open Government Licence v3.0). benchmarks/build_corpus.py fetches each source URL, removes site navigation, stores a text snapshot and converts it to the target format, recording source URL, licence and SHA-256 checksums in benchmarks/corpus/manifest.json (24 Markdown, 23 HTML, 18 DOCX and 17 PDF questions). Length buckets use canonical token counts: short < 1,200, medium 2,000–6,000, long ≥ 8,000. The dataset has 82 questions (17 short, 36 medium, 29 long; 14 multi-section) and 10 five-turn sessions (50 turns) on medium and long documents. Each gold evidence span is a verbatim substring of the canonical text; build_dataset.py verifies every span and maps it to its section.
 
 **Track B methods.** All methods see the same canonical text. *Full file* injects the whole document. *BM25 (section, top-3)* is plain Okapi BM25 without stemming over the document's sections. *Hachi* reads .og files that ContextSieve exports from the canonical text, because Hachi has no native PDF, DOCX, HTML or Markdown ingestion; this gives Hachi the benefit of ContextSieve's parsing. Every gold span survives the export (span fidelity in Table 6). Hachi runs its 3-pass protocol with top-1 or top-3 resolution. *PageIndex (structural-only)* builds the tree with PageIndex's own offline md_to_tree; because its retrieval step needs an LLM and no key was configured, node selection is a deterministic title-keyword heuristic (top-3). That stand-in is not PageIndex's retrieval method and is labelled as such. *ContextSieve* runs its full default configuration.
 
@@ -322,14 +322,14 @@ $\mathrm{E}$ is the "evidence accuracy" column and $\mathrm{A}$ the "all spans" 
 | Full-corpus injection | – | – | – | – | 100.0% | 22,346 | 0.0% | – | – | \$0.0335 |
 | Plain BM25 (top-1 section) | 74.2% | 83.9% | 0.798 | 83.9% | 40.0% | 147 | 99.3% | 0.017 | 0.056 | \$0.00022 |
 | Hachi engine (3-pass) | 87.1% | 100.0% | 0.935 | 100.0% | 20.0% | 488 | 97.8% | 0.030 | 0.062 | \$0.00073 |
-| ContextSieve (section-level) | 90.3% | 100.0% | 0.942 | 100.0% | 100.0% | 1,125 | 95.0% | 5.46 | 8.67 | \$0.00169 |
-| ContextSieve (section-level), fallback off | 90.3% | 100.0% | 0.942 | 100.0% | 100.0% | 554 | 97.5% | 5.55 | 13.16 | \$0.00083 |
-| ContextSieve (passage-level) | 93.5% | 96.8% | 0.953 | 96.8% | 100.0% | 1,638 | 92.7% | 6.52 | 10.66 | \$0.00246 |
-| ContextSieve (passage-level), fallback off | 93.5% | 96.8% | 0.953 | 96.8% | 100.0% | 836 | 96.3% | 5.84 | 10.96 | \$0.00125 |
+| ContextSieve (section-level) | 90.3% | 100.0% | 0.942 | 100.0% | 100.0% | 1,125 | 95.0% | 5.15 | 12.53 | \$0.00169 |
+| ContextSieve (section-level), fallback off | 90.3% | 100.0% | 0.942 | 100.0% | 100.0% | 554 | 97.5% | 4.77 | 9.18 | \$0.00083 |
+| ContextSieve (passage-level) | 93.5% | 96.8% | 0.953 | 96.8% | 100.0% | 1,638 | 92.7% | 5.51 | 8.33 | \$0.00246 |
+| ContextSieve (passage-level), fallback off | 93.5% | 96.8% | 0.953 | 96.8% | 100.0% | 836 | 96.3% | 5.26 | 9.94 | \$0.00125 |
 
 *Table 3. Track A, 35 .og files, full corpus 22,346 tokens. Latency for ContextSieve is search() plus resolve(); for Hachi it is search + peek + resolve.*
 
-ContextSieve's passage ranking puts the expected skill first for 93.5% of positive probes against 87.1% for Hachi's engine, with MRR 0.953 vs 0.935; Hachi has the better P@5 (100.0% vs 96.8%). Section-level ranking gives P@1 90.3% and P@5 100.0%. Three results go against ContextSieve. First, it has no abstention threshold, so the dense ranker returns something for every negative probe (FPR 100%), while Hachi's BM25 returns nothing for 4 of 5 (FPR 20%). Second, it delivers more tokens: each skill file is under 1,200 tokens, so the whole-file fallback returns entire files (1,125 tokens per query at section level, 554 with the fallback off, against 488 for Hachi). Third, Hachi's engine is about two orders of magnitude faster (0.030 ms vs 5.46 ms p50), because ContextSieve embeds the query. Every method is far below full-corpus injection (22,346 tokens, \$0.0335 per query uncached, \$0.00335 cached).
+ContextSieve's passage ranking puts the expected skill first for 93.5% of positive probes against 87.1% for Hachi's engine, with MRR 0.953 vs 0.935; Hachi has the better P@5 (100.0% vs 96.8%). Section-level ranking gives P@1 90.3% and P@5 100.0%. Three results go against ContextSieve. First, it has no abstention threshold, so the dense ranker returns something for every negative probe (FPR 100%), while Hachi's BM25 returns nothing for 4 of 5 (FPR 20%). Second, it delivers more tokens: each skill file is under 1,200 tokens, so the whole-file fallback returns entire files (1,125 tokens per query at section level, 554 with the fallback off, against 488 for Hachi). Third, Hachi's engine is about two orders of magnitude faster (0.030 ms vs 5.15 ms p50), because ContextSieve embeds the query. Every method is far below full-corpus injection (22,346 tokens, \$0.0335 per query uncached, \$0.00335 cached).
 
 ## 7 Results: Track B (multi-format, long documents)
 
@@ -339,99 +339,99 @@ ContextSieve's passage ranking puts the expected skill first for 93.5% of positi
 
 | Method | Evidence acc. | All spans | Multi-section | Mean tokens | Reduction | p50 ms | p95 ms | Cost / query |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full-file injection | 100.0% | 100.0% | 100.0% | 13,350 | 0.0% | 0.041 | 0.469 | \$0.0200 |
-| BM25 (section, top-3) | 92.2% | 89.6% | 71.4% | 797 | 94.0% | 0.023 | 0.195 | \$0.00120 |
-| Hachi engine (3-pass, top-1) | 59.7% | 54.5% | 0.0% | 597 | 95.5% | 0.046 | 0.122 | \$0.00090 |
-| Hachi engine (3-pass, top-3) | 76.6% | 74.0% | 35.7% | 989 | 92.6% | 0.046 | 0.122 | \$0.00148 |
-| PageIndex tree, structural-only (top-3) | 58.4% | 54.5% | 28.6% | 484 | 96.4% | 0.044 | 0.767 | \$0.00073 |
-| ContextSieve (full config, passage) | 96.1% | 96.1% | 85.7% | 1,042 | 92.2% | 3.40 | 4.78 | \$0.00156 |
-| ContextSieve (section-level) | 90.9% | 90.9% | 64.3% | 946 | 92.9% | 3.27 | 4.63 | \$0.00142 |
+| Full-file injection | 100.0% | 100.0% | 100.0% | 5,621 | 0.0% | 0.044 | 0.090 | \$0.00843 |
+| BM25 (section, top-3) | 90.2% | 87.8% | 50.0% | 986 | 82.5% | 0.036 | 0.132 | \$0.00148 |
+| Hachi engine (3-pass, top-1) | 45.1% | 41.5% | 0.0% | 767 | 86.3% | 0.070 | 0.166 | \$0.00115 |
+| Hachi engine (3-pass, top-3) | 73.2% | 67.1% | 35.7% | 1,408 | 75.0% | 0.070 | 0.166 | \$0.00211 |
+| PageIndex tree, structural-only (top-3) | 61.0% | 56.1% | 28.6% | 613 | 89.1% | 0.106 | 0.341 | \$0.00092 |
+| ContextSieve (full config, passage) | 96.3% | 95.1% | 92.9% | 923 | 83.6% | 4.11 | 8.95 | \$0.00138 |
+| ContextSieve (section-level) | 97.6% | 95.1% | 85.7% | 1,072 | 80.9% | 4.12 | 8.77 | \$0.00161 |
 
-*Table 4. Track B, all 77 questions. Hachi top-1 and top-3 share one timed 3-pass call that resolves three nodes.*
+*Table 4. Track B, all 82 questions. Hachi top-1 and top-3 share one timed 3-pass call that resolves three nodes.*
 
-The full ContextSieve configuration contains the gold evidence for 96.1% of questions with 1,042 tokens per query, against 13,350 for the full file. It misses 3 questions (q42, q60, q73): one single-fact question whose span sits in the document's untitled preamble, and two multi-section questions where only one of the two required spans was delivered (in both, a different passage of the right section was chosen). Plain section BM25 is the strongest baseline (92.2% with 797 tokens) and is faster, but it completes only 71.4% of multi-section questions against 85.7%. Hachi's engine resolves the right node for 59.7% of questions at top-1 and 76.6% at top-3; its search scores binary term presence with prefix matching, which suits short skill queries better than questions about long prose. It also quarantined 31 of the 140 sections of the arXiv paper for invisible Unicode characters (zero-width characters left in the converted mathematics), so those sections were never served. The structural-only PageIndex stand-in reaches 58.4%; section titles alone rarely name the fact a question asks for.
+The full ContextSieve configuration contains the gold evidence for 96.3% of questions with 923 tokens per query, against 5,621 for the full file. It misses 4 questions (q37, q62, q74, q81): in 3 of them no gold span was delivered, and in 1 a multi-section question received only its first span. Plain section BM25 is the strongest baseline (90.2% with 986 tokens) and is faster, but it completes only 50.0% of multi-section questions against 92.9%. Hachi's engine resolves the right node for 45.1% of questions at top-1 and 73.2% at top-3; its search scores binary term presence with prefix matching, which suits short skill queries better than questions about long prose. Its loader also quarantined 3 of the 345 exported sections (pep-0257-docstrings, sqlite-in-memory-databases, sqlite-when-to-use), which it therefore never served. The structural-only PageIndex stand-in reaches 61.0%; section titles alone rarely name the fact a question asks for.
 
 ### 7.1 By document length
 
-**Short documents** (mean full file 980 tokens)
+**Short documents** (mean full file 724 tokens)
 
 | Method | Evidence acc. | All spans | Mean tokens | Reduction | p50 ms |
 |:---|---:|---:|---:|---:|---:|
-| Full-file injection | 100.0% | 100.0% | 980 | 0.0% | 0.027 |
-| BM25 (section, top-3) | 100.0% | 100.0% | 562 | 42.6% | 0.013 |
-| Hachi engine (3-pass, top-1) | 65.0% | 60.0% | 409 | 58.3% | 0.030 |
-| Hachi engine (3-pass, top-3) | 75.0% | 70.0% | 521 | 46.9% | 0.030 |
-| PageIndex tree, structural-only (top-3) | 65.0% | 60.0% | 287 | 70.7% | 0.018 |
-| ContextSieve (full config, passage) | 100.0% | 100.0% | 1,001 | -2.1% | 3.29 |
-| ContextSieve (section-level) | 100.0% | 100.0% | 1,001 | -2.1% | 3.27 |
+| Full-file injection | 100.0% | 100.0% | 724 | 0.0% | 0.030 |
+| BM25 (section, top-3) | 100.0% | 100.0% | 516 | 28.7% | 0.013 |
+| Hachi engine (3-pass, top-1) | 58.8% | 52.9% | 627 | 13.3% | 0.045 |
+| Hachi engine (3-pass, top-3) | 76.5% | 76.5% | 866 | -19.7% | 0.045 |
+| PageIndex tree, structural-only (top-3) | 82.3% | 76.5% | 512 | 29.2% | 0.022 |
+| ContextSieve (full config, passage) | 100.0% | 100.0% | 741 | -2.4% | 4.41 |
+| ContextSieve (section-level) | 100.0% | 100.0% | 741 | -2.4% | 4.54 |
 
-**Medium documents** (mean full file 2,886 tokens)
-
-| Method | Evidence acc. | All spans | Mean tokens | Reduction | p50 ms |
-|:---|---:|---:|---:|---:|---:|
-| Full-file injection | 100.0% | 100.0% | 2,886 | 0.0% | 0.037 |
-| BM25 (section, top-3) | 92.6% | 88.9% | 686 | 76.2% | 0.018 |
-| Hachi engine (3-pass, top-1) | 66.7% | 59.3% | 458 | 84.1% | 0.039 |
-| Hachi engine (3-pass, top-3) | 81.5% | 77.8% | 723 | 75.0% | 0.039 |
-| PageIndex tree, structural-only (top-3) | 55.6% | 55.6% | 187 | 93.5% | 0.038 |
-| ContextSieve (full config, passage) | 96.3% | 96.3% | 977 | 66.2% | 3.08 |
-| ContextSieve (section-level) | 88.9% | 88.9% | 773 | 73.2% | 3.05 |
-
-**Long documents** (mean full file 31,013 tokens)
+**Medium documents** (mean full file 3,234 tokens)
 
 | Method | Evidence acc. | All spans | Mean tokens | Reduction | p50 ms |
 |:---|---:|---:|---:|---:|---:|
-| Full-file injection | 100.0% | 100.0% | 31,013 | 0.0% | 0.141 |
-| BM25 (section, top-3) | 86.7% | 83.3% | 1,054 | 96.6% | 0.103 |
-| Hachi engine (3-pass, top-1) | 50.0% | 46.7% | 848 | 97.3% | 0.076 |
-| Hachi engine (3-pass, top-3) | 73.3% | 73.3% | 1,541 | 95.0% | 0.076 |
-| PageIndex tree, structural-only (top-3) | 56.7% | 50.0% | 881 | 97.2% | 0.462 |
-| ContextSieve (full config, passage) | 93.3% | 93.3% | 1,128 | 96.4% | 3.76 |
-| ContextSieve (section-level) | 86.7% | 86.7% | 1,066 | 96.6% | 3.44 |
+| Full-file injection | 100.0% | 100.0% | 3,234 | 0.0% | 0.040 |
+| BM25 (section, top-3) | 94.4% | 91.7% | 1,210 | 62.6% | 0.031 |
+| Hachi engine (3-pass, top-1) | 50.0% | 47.2% | 809 | 75.0% | 0.075 |
+| Hachi engine (3-pass, top-3) | 86.1% | 77.8% | 1,645 | 49.1% | 0.075 |
+| PageIndex tree, structural-only (top-3) | 58.3% | 52.8% | 755 | 76.7% | 0.078 |
+| ContextSieve (full config, passage) | 97.2% | 97.2% | 959 | 70.3% | 3.78 |
+| ContextSieve (section-level) | 97.2% | 94.4% | 1,253 | 61.2% | 3.90 |
+
+**Long documents** (mean full file 11,456 tokens)
+
+| Method | Evidence acc. | All spans | Mean tokens | Reduction | p50 ms |
+|:---|---:|---:|---:|---:|---:|
+| Full-file injection | 100.0% | 100.0% | 11,456 | 0.0% | 0.073 |
+| BM25 (section, top-3) | 79.3% | 75.9% | 982 | 91.4% | 0.063 |
+| Hachi engine (3-pass, top-1) | 31.0% | 27.6% | 798 | 93.0% | 0.083 |
+| Hachi engine (3-pass, top-3) | 55.2% | 48.3% | 1,430 | 87.5% | 0.083 |
+| PageIndex tree, structural-only (top-3) | 51.7% | 48.3% | 496 | 95.7% | 0.208 |
+| ContextSieve (full config, passage) | 93.1% | 89.7% | 986 | 91.4% | 4.28 |
+| ContextSieve (section-level) | 96.5% | 93.1% | 1,040 | 90.9% | 4.25 |
 
 
 *Table 5. Track B by length bucket.*
 
-For short documents ContextSieve returns the whole file by design, so it delivers slightly more than the raw file (-2.1% reduction: the header and citation line add tokens) and contains all the evidence. The savings come from medium (66.2%) and long documents (96.4%), where accuracy is 96.3% and 93.3%.
+For short documents ContextSieve returns the whole file by design, so it delivers slightly more than the raw file (-2.4% reduction: the header and citation line add tokens) and contains all the evidence. The savings come from medium (70.3%) and long documents (91.4%), where accuracy is 97.2% and 93.1%.
 
-| Document | Format | Bucket | Tokens | Sections | Hachi nodes served | Quarantined by Hachi | PageIndex nodes | .og span fidelity |
-|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| adr-0006-tech-stack | markdown | short | 1,104 | 5 | 5 | 0 | 5 | 4/4 |
-| adr-0009-sqlite-memory | html | short | 1,085 | 5 | 5 | 0 | 5 | 4/4 |
-| architecture-overview | html | medium | 3,049 | 15 | 15 | 0 | 15 | 5/5 |
-| benchmark-reference | pdf | medium | 2,360 | 16 | 16 | 0 | 15 | 6/6 |
-| decisions-log | docx | long | 47,378 | 178 | 178 | 0 | 178 | 7/7 |
-| engineering-api | pdf | short | 1,016 | 7 | 7 | 0 | 7 | 4/4 |
-| engineering-structure | docx | medium | 3,382 | 11 | 11 | 0 | 11 | 5/5 |
-| engineering-testing | docx | short | 1,101 | 7 | 7 | 0 | 7 | 4/4 |
-| hachi-readme | markdown | medium | 2,982 | 22 | 22 | 0 | 21 | 6/6 |
-| og-paper-v2 | html | long | 52,836 | 140 | 109 | 31 | 140 | 6/6 |
-| og-spec-reference | markdown | long | 17,690 | 81 | 81 | 0 | 81 | 11/11 |
-| style-guide | markdown | medium | 2,553 | 11 | 11 | 0 | 11 | 5/5 |
-| trademark-policy | markdown | short | 399 | 6 | 6 | 0 | 6 | 4/4 |
-| tui-spec | pdf | long | 14,322 | 57 | 57 | 0 | 57 | 6/6 |
+| Document | Domain | Format | Bucket | Tokens | Sections | Hachi nodes served | Quarantined by Hachi | PageIndex nodes | .og span fidelity |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conventional-commits-1.0.0 | release engineering | markdown | medium | 2,332 | 25 | 25 | 0 | 25 | 6/6 |
+| govuk-company-tax-returns | UK business and tax guidance | docx | short | 781 | 11 | 11 | 0 | 11 | 5/5 |
+| govuk-running-a-limited-company | UK business and tax guidance | html | medium | 2,755 | 35 | 35 | 0 | 35 | 6/6 |
+| hmrc-vat-notice-700-22 | UK business and tax guidance | docx | long | 12,385 | 65 | 65 | 0 | 65 | 8/8 |
+| pep-0008-style-guide | Python language standards | markdown | long | 10,890 | 43 | 43 | 0 | 43 | 7/7 |
+| pep-0020-zen-of-python | Python language standards | pdf | short | 311 | 6 | 6 | 0 | 6 | 4/4 |
+| pep-0257-docstrings | Python language standards | docx | medium | 2,141 | 10 | 9 | 1 | 16 | 5/5 |
+| pep-0518-build-requirements | Python language standards | pdf | medium | 3,987 | 23 | 23 | 0 | 22 | 6/6 |
+| pep-0572-assignment-expressions | Python language standards | pdf | long | 9,406 | 49 | 49 | 0 | 49 | 7/7 |
+| semver-2.0.0 | release engineering | markdown | medium | 4,274 | 21 | 21 | 0 | 12 | 7/7 |
+| sqlite-atomic-commit | database engineering | html | long | 12,841 | 48 | 48 | 0 | 48 | 7/7 |
+| sqlite-in-memory-databases | database engineering | html | short | 997 | 3 | 2 | 1 | 3 | 4/4 |
+| sqlite-when-to-use | database engineering | html | medium | 3,322 | 4 | 3 | 1 | 3 | 6/6 |
+| twelve-factor-config | cloud software methodology | markdown | short | 638 | 2 | 2 | 0 | 2 | 4/4 |
 
-*Table 6. Corpus. Tokens are canonical ingested text (cl100k_base). Span fidelity counts questions whose gold spans all survive the .og export used by Hachi.*
+*Table 6. Corpus: 14 independent, openly licensed public documents (licences and source URLs in benchmarks/corpus/manifest.json). Tokens are canonical ingested text (cl100k_base). Span fidelity counts questions whose gold spans all survive the .og export used by Hachi.*
 
 ### 7.2 Uncertainty and paired tests
 
-Table 7 adds a 95% Wilson interval for each method's evidence accuracy over the same 77 questions, and an exact McNemar test (two-sided binomial on the discordant pairs) of every method against the full ContextSieve configuration. The tests are paired because every method answers the same questions.
+Table 7 adds a 95% Wilson interval for each method's evidence accuracy over the same 82 questions, and an exact McNemar test (two-sided binomial on the discordant pairs) of every method against the full ContextSieve configuration. The tests are paired because every method answers the same questions.
 
 | Method | Evidence acc. | 95% Wilson interval | CS only | Other only | McNemar $p$ |
 |:---|---:|---:|---:|---:|---:|
-| Full-file injection | 100.0% | 95.2% to 100.0% | 0 | 3 | 0.250 |
-| BM25 (section, top-3) | 92.2% | 84.0% to 96.4% | 6 | 3 | 0.508 |
-| Hachi engine (3-pass, top-1) | 59.7% | 48.6% to 70.0% | 28 | 0 | <0.001 |
-| Hachi engine (3-pass, top-3) | 76.6% | 66.0% to 84.7% | 16 | 1 | <0.001 |
-| PageIndex tree, structural-only (top-3) | 58.4% | 47.3% to 68.8% | 29 | 0 | <0.001 |
-| ContextSieve (full config, passage) | 96.1% | 89.2% to 98.7% | – | – | – |
-| ContextSieve (section-level) | 90.9% | 82.4% to 95.5% | 4 | 0 | 0.125 |
-| Ablation: BM25-only | 96.1% | 89.2% to 98.7% | 2 | 2 | 1.000 |
-| Ablation: vector-only | 94.8% | 87.4% to 98.0% | 1 | 0 | 1.000 |
+| Full-file injection | 100.0% | 95.5% to 100.0% | 0 | 3 | 0.250 |
+| BM25 (section, top-3) | 90.2% | 81.9% to 95.0% | 7 | 2 | 0.180 |
+| Hachi engine (3-pass, top-1) | 45.1% | 34.8% to 55.9% | 43 | 1 | <0.001 |
+| Hachi engine (3-pass, top-3) | 73.2% | 62.7% to 81.6% | 21 | 2 | <0.001 |
+| PageIndex tree, structural-only (top-3) | 61.0% | 50.2% to 70.8% | 29 | 0 | <0.001 |
+| ContextSieve (full config, passage) | 96.3% | 89.8% to 98.7% | – | – | – |
+| ContextSieve (section-level) | 97.6% | 91.5% to 99.3% | 1 | 2 | 1.000 |
+| Ablation: BM25-only | 95.1% | 88.1% to 98.1% | 2 | 1 | 1.000 |
+| Ablation: vector-only | 95.1% | 88.1% to 98.1% | 1 | 0 | 1.000 |
 
 *Table 7. Evidence accuracy with 95% Wilson intervals, and paired exact McNemar tests against ContextSieve (full). "CS only" counts questions that ContextSieve answers and the other method misses; "other only" the reverse.*
 
-ContextSieve answers significantly more questions than Hachi engine (3-pass, top-1), Hachi engine (3-pass, top-3) and PageIndex tree, structural-only (top-3) (exact p below 0.001; it is right where they are wrong on 16 to 29 questions and wrong where they are right on at most 1). Against Full-file injection, BM25 (section, top-3), ContextSieve (section-level), Ablation: BM25-only and Ablation: vector-only the differences are not significant (p of at least 0.125): with 77 questions a gap of one to three questions cannot be told from noise. For those methods the evidence supports "not worse", not "better", and the intervals are wide (ContextSieve full: 89.2% to 98.7%).
+ContextSieve answers significantly more questions than Hachi engine (3-pass, top-1), Hachi engine (3-pass, top-3) and PageIndex tree, structural-only (top-3) (exact p below 0.001; it is right where they are wrong on 21 to 43 questions and wrong where they are right on at most 2). Against Full-file injection, BM25 (section, top-3), ContextSieve (section-level), Ablation: BM25-only and Ablation: vector-only the differences are not significant (p of at least 0.180): with 82 questions, net gaps of up to 5 questions cannot be told from noise. For those methods the evidence supports "not worse", not "better", and the intervals are wide (ContextSieve full: 89.8% to 98.7%).
 
 ### 7.3 Multi-turn sessions
 
@@ -441,14 +441,14 @@ ContextSieve answers significantly more questions than Hachi engine (3-pass, top
 
 | Method | Turn 1 | Turn 2 | Turn 3 | Turn 4 | Turn 5 | vs full file | Session cost, uncached | Session cost, cached | Turn evidence acc. |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Full-file (doc stays in history) | 16,462 | 32,924 | 49,386 | 65,848 | 82,310 | 0.0% | \$0.1235 | \$0.0346 | – |
-| ContextSieve, no dedup | 1,027 | 3,146 | 6,323 | 10,478 | 15,702 | 80.9% | \$0.0236 | \$0.00941 | 98.0% |
-| ContextSieve, session dedup | 1,027 | 2,929 | 5,634 | 8,976 | 12,921 | 84.3% | \$0.0194 | \$0.00726 | 98.0% |
-| Hachi engine (top-1), no dedup | 720 | 2,029 | 3,957 | 6,514 | 9,793 | 88.1% | \$0.0147 | \$0.00590 | 56.0% |
+| Full-file (doc stays in history) | 6,473 | 12,946 | 19,420 | 25,893 | 32,366 | 0.0% | \$0.0485 | \$0.0136 | – |
+| ContextSieve, no dedup | 954 | 2,874 | 5,795 | 9,704 | 14,574 | 55.0% | \$0.0219 | \$0.00876 | 96.0% |
+| ContextSieve, session dedup | 954 | 2,711 | 5,033 | 8,089 | 11,710 | 63.8% | \$0.0176 | \$0.00664 | 96.0% |
+| Hachi engine (top-1), no dedup | 681 | 2,174 | 4,564 | 7,745 | 11,676 | 63.9% | \$0.0175 | \$0.00706 | 46.0% |
 
 *Table 8. Mean over 10 sessions on medium and long documents.*
 
-Keeping the full file in the conversation costs 82,310 cumulative input tokens over five turns. ContextSieve without deduplication costs 15,702, and with deduplication 12,921 (84.3% less than the full file), with the gold span present in the session context for 98.0% of turns. Hachi without deduplication uses fewer tokens (9,793) but has the evidence for only 56.0% of turns. With prompt caching the full file costs \$0.0346 per session against \$0.00726 for ContextSieve with deduplication.
+Keeping the full file in the conversation costs 32,366 cumulative input tokens over five turns. ContextSieve without deduplication costs 14,574, and with deduplication 11,710 (63.8% less than the full file), with the gold span present in the session context for 96.0% of turns. Hachi without deduplication uses fewer tokens (11,676, 0.3% below ContextSieve with deduplication) but has the evidence for only 46.0% of turns. With prompt caching the full file costs \$0.0136 per session against \$0.00664 for ContextSieve with deduplication.
 
 **Prefix stability.** Re-running every dedup session from scratch produced byte-identical packed context on 100.0% of 50 turns, and the document header line was identical on 100.0% of turns that delivered content.
 
@@ -458,16 +458,16 @@ Keeping the full file in the conversation costs 82,310 cumulative input tokens o
 
 | Session | Document | $\tau(D)$ | $\tau_P(D)$ | Content, no dedup | Content, dedup | Dedup / $\tau_P$ | Packed, dedup | Packed / $\tau(D)$ |
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|
-| s01 | hachi-readme | 3,016 | 2,898 | 4,069 | 2,524 | 87.1% | 3,065 | 101.6% |
-| s02 | style-guide | 2,589 | 2,498 | 3,675 | 2,299 | 92.0% | 2,865 | 110.7% |
-| s03 | architecture-overview | 3,082 | 2,890 | 3,608 | 1,886 | 65.3% | 2,506 | 81.3% |
-| s04 | engineering-structure | 3,417 | 3,326 | 4,709 | 2,877 | 86.5% | 3,459 | 101.2% |
-| s05 | benchmark-reference | 2,399 | 2,271 | 3,627 | 1,830 | 80.6% | 2,430 | 101.3% |
-| s06 | og-spec-reference | 17,731 | 17,108 | 4,609 | 4,086 | 23.9% | 5,456 | 30.8% |
-| s07 | og-spec-reference | 17,731 | 17,108 | 3,615 | 2,447 | 14.3% | 3,533 | 19.9% |
-| s08 | tui-spec | 14,362 | 13,736 | 3,802 | 3,547 | 25.8% | 5,291 | 36.8% |
-| s09 | decisions-log | 47,416 | 45,369 | 3,885 | 3,885 | 8.6% | 5,589 | 11.8% |
-| s10 | og-paper-v2 | 52,878 | 51,852 | 4,002 | 3,737 | 7.2% | 5,260 | 9.9% |
+| s01 | semver-2.0.0 | 4,313 | 4,004 | 3,984 | 2,712 | 67.7% | 3,858 | 89.5% |
+| s02 | conventional-commits-1.0.0 | 2,370 | 2,026 | 2,333 | 1,663 | 82.1% | 2,768 | 116.8% |
+| s03 | govuk-running-a-limited-company | 2,792 | 2,521 | 2,363 | 2,013 | 79.8% | 3,034 | 108.7% |
+| s04 | sqlite-when-to-use | 3,360 | 3,280 | 5,038 | 2,567 | 78.3% | 3,328 | 99.0% |
+| s05 | pep-0257-docstrings | 2,182 | 2,086 | 3,666 | 1,985 | 95.2% | 2,709 | 124.2% |
+| s06 | pep-0518-build-requirements | 4,031 | 3,847 | 3,451 | 2,263 | 58.8% | 3,078 | 76.4% |
+| s07 | pep-0008-style-guide | 10,933 | 10,649 | 3,457 | 2,497 | 23.4% | 3,523 | 32.2% |
+| s08 | sqlite-atomic-commit | 12,875 | 12,270 | 4,217 | 3,933 | 32.1% | 5,158 | 40.1% |
+| s09 | hmrc-vat-notice-700-22 | 12,428 | 11,770 | 3,455 | 3,102 | 26.4% | 4,711 | 37.9% |
+| s10 | pep-0572-assignment-expressions | 9,448 | 9,053 | 3,072 | 2,797 | 30.9% | 4,042 | 42.8% |
 
 *Table 9. Five-turn delivery per session. Content is the summed size of delivered units; packed is the tokenised packed context including headers and citation lines. "Dedup / $\tau_P$" is the left-hand side of Theorem 1 as a share of its bound.*
 
@@ -475,20 +475,20 @@ Keeping the full file in the conversation costs 82,310 cumulative input tokens o
 
 | Session | Document | $\tau(D)$ | $\tau^{*}(5)$ | Full, cached | Sieve, cached | Full, uncached | Sieve, uncached | Cached cheaper |
 |:---|:---|---:|---:|---:|---:|---:|---:|:---|
-| s01 | hachi-readme | 3,016 | 2,738 | \$0.00633 | \$0.00575 | \$0.0226 | \$0.0161 | ContextSieve |
-| s02 | style-guide | 2,589 | 2,610 | \$0.00544 | \$0.00548 | \$0.0194 | \$0.0161 | full file |
-| s03 | architecture-overview | 3,082 | 2,288 | \$0.00647 | \$0.00480 | \$0.0231 | \$0.0142 | ContextSieve |
-| s04 | engineering-structure | 3,417 | 3,022 | \$0.00718 | \$0.00635 | \$0.0256 | \$0.0168 | ContextSieve |
-| s05 | benchmark-reference | 2,399 | 2,252 | \$0.00504 | \$0.00473 | \$0.0180 | \$0.0145 | ContextSieve |
-| s06 | og-spec-reference | 17,731 | 4,752 | \$0.0372 | \$0.00998 | \$0.1330 | \$0.0261 | ContextSieve |
-| s07 | og-spec-reference | 17,731 | 3,058 | \$0.0372 | \$0.00642 | \$0.1330 | \$0.0165 | ContextSieve |
-| s08 | tui-spec | 14,362 | 4,510 | \$0.0302 | \$0.00947 | \$0.1077 | \$0.0233 | ContextSieve |
-| s09 | decisions-log | 47,416 | 4,845 | \$0.0996 | \$0.0102 | \$0.3556 | \$0.0263 | ContextSieve |
-| s10 | og-paper-v2 | 52,878 | 4,518 | \$0.1110 | \$0.00949 | \$0.3966 | \$0.0239 | ContextSieve |
+| s01 | semver-2.0.0 | 4,313 | 3,339 | \$0.00906 | \$0.00701 | \$0.0323 | \$0.0180 | ContextSieve |
+| s02 | conventional-commits-1.0.0 | 2,370 | 2,418 | \$0.00498 | \$0.00508 | \$0.0178 | \$0.0134 | full file |
+| s03 | govuk-running-a-limited-company | 2,792 | 2,629 | \$0.00586 | \$0.00552 | \$0.0209 | \$0.0143 | ContextSieve |
+| s04 | sqlite-when-to-use | 3,360 | 3,040 | \$0.00706 | \$0.00638 | \$0.0252 | \$0.0189 | ContextSieve |
+| s05 | pep-0257-docstrings | 2,182 | 2,450 | \$0.00458 | \$0.00515 | \$0.0164 | \$0.0149 | full file |
+| s06 | pep-0518-build-requirements | 4,031 | 2,626 | \$0.00847 | \$0.00552 | \$0.0302 | \$0.0136 | ContextSieve |
+| s07 | pep-0008-style-guide | 10,933 | 3,112 | \$0.0230 | \$0.00654 | \$0.0820 | \$0.0178 | ContextSieve |
+| s08 | sqlite-atomic-commit | 12,875 | 4,449 | \$0.0270 | \$0.00934 | \$0.0966 | \$0.0238 | ContextSieve |
+| s09 | hmrc-vat-notice-700-22 | 12,428 | 4,064 | \$0.0261 | \$0.00853 | \$0.0932 | \$0.0217 | ContextSieve |
+| s10 | pep-0572-assignment-expressions | 9,448 | 3,513 | \$0.0198 | \$0.00738 | \$0.0709 | \$0.0192 | ContextSieve |
 
 *Table 10. Five-turn cost per session. $\tau^{*}(5)$ is the session's own break-even document size from (14); "Cached cheaper" says whether ContextSieve costs less than the cached full file.*
 
-With caching, ContextSieve costs less than the cached full file in 9 of 10 sessions; without caching it does in 10 of 10. The exception with caching is s02 (style-guide): its document (2,589 tokens) is below its own threshold of 2,610 tokens, so the cached whole file (\$0.00544) is marginally cheaper than ContextSieve (\$0.00548). On the 5 medium documents (2,399 to 3,417 tokens) the margin is thin: cached ContextSieve costs 74% to 101% of the cached full file. On the 5 long documents (14,362 to 52,878 tokens) it costs 9% to 31% of it, and the document is 3.2 to 11.7 times its threshold. The law therefore accounts for the multi-turn result of Section 7.3: deduplicated retrieval wins by a wide margin on long documents, narrowly or not at all on medium ones once the full file is cached, and in every session when it is not.
+With caching, ContextSieve costs less than the cached full file in 8 of 10 sessions; without caching it does in 10 of 10. The exceptions with caching are s02 (conventional-commits-1.0.0, 2,370 tokens, below its own threshold of 2,418 tokens: cached full file \$0.00498 vs ContextSieve \$0.00508); s05 (pep-0257-docstrings, 2,182 tokens, below its own threshold of 2,450 tokens: cached full file \$0.00458 vs ContextSieve \$0.00515). In each, the document is smaller than its break-even size, so the cached whole file is marginally cheaper. On the 6 medium documents (2,182 to 4,313 tokens) the margin is thin: cached ContextSieve costs 65% to 112% of the cached full file. On the 4 long documents (9,448 to 12,875 tokens) it costs 28% to 37% of it, and the document is 2.7 to 3.5 times its threshold. The law therefore accounts for the multi-turn result of Section 7.3: deduplicated retrieval wins by a wide margin on long documents, narrowly or not at all on medium ones once the full file is cached, and in every session when it is not.
 
 ### 7.5 Latency
 
@@ -496,7 +496,7 @@ With caching, ContextSieve costs less than the cached full file in 9 of 10 sessi
 
 *Figure 5. Warm engine latency, p50 and p95.*
 
-ContextSieve's p50 is 3.40 ms and p95 4.78 ms per query, almost all of it query embedding; the BM25-only configuration runs at 0.424 ms p50. The lexical baselines run in well under a millisecond. All of these are small next to a model call.
+ContextSieve's p50 is 4.11 ms and p95 8.95 ms per query, almost all of it query embedding; the BM25-only configuration runs at 0.417 ms p50. The lexical baselines run in well under a millisecond. All of these are small next to a model call.
 
 ## 8 Ablations and security
 
@@ -506,21 +506,21 @@ ContextSieve's p50 is 3.40 ms and p95 4.78 ms per query, almost all of it query 
 
 | Method | Evidence acc. | All spans | Multi-section | Mean tokens | Reduction | p50 ms | p95 ms | Cost / query |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ContextSieve (full config, passage) | 96.1% | 96.1% | 85.7% | 1,042 | 92.2% | 3.40 | 4.78 | \$0.00156 |
-| Ablation: BM25-only | 96.1% | 96.1% | 92.9% | 1,048 | 92.2% | 0.424 | 0.835 | \$0.00157 |
-| Ablation: vector-only | 94.8% | 93.5% | 71.4% | 1,040 | 92.2% | 3.30 | 4.93 | \$0.00156 |
-| ContextSieve (section-level) | 90.9% | 90.9% | 64.3% | 946 | 92.9% | 3.27 | 4.63 | \$0.00142 |
-| Ablation: short-file fallback off (passage) | 96.1% | 96.1% | 85.7% | 989 | 92.6% | 3.35 | 5.03 | \$0.00148 |
-| Ablation: short-file fallback off (section) | 89.6% | 89.6% | 57.1% | 861 | 93.5% | 3.24 | 4.76 | \$0.00129 |
-| Ablation: prerequisites off | 96.1% | 96.1% | 85.7% | 1,041 | 92.2% | 3.38 | 4.54 | \$0.00156 |
+| ContextSieve (full config, passage) | 96.3% | 95.1% | 92.9% | 923 | 83.6% | 4.11 | 8.95 | \$0.00138 |
+| Ablation: BM25-only | 95.1% | 92.7% | 85.7% | 920 | 83.6% | 0.417 | 0.601 | \$0.00138 |
+| Ablation: vector-only | 95.1% | 91.5% | 78.6% | 929 | 83.5% | 4.01 | 9.48 | \$0.00139 |
+| ContextSieve (section-level) | 97.6% | 95.1% | 85.7% | 1,072 | 80.9% | 4.12 | 8.77 | \$0.00161 |
+| Ablation: short-file fallback off (passage) | 96.3% | 95.1% | 92.9% | 914 | 83.8% | 4.12 | 8.81 | \$0.00137 |
+| Ablation: short-file fallback off (section) | 96.3% | 93.9% | 78.6% | 1,015 | 81.9% | 4.17 | 8.53 | \$0.00152 |
+| Ablation: prerequisites off | 96.3% | 95.1% | 92.9% | 917 | 83.7% | 4.20 | 8.41 | \$0.00138 |
 
-*Table 11. Ablations over the 77 Track B questions.*
+*Table 11. Ablations over the 82 Track B questions.*
 
-- **BM25-only vs vector-only vs hybrid.** BM25-only matches the hybrid's evidence accuracy (96.1% vs 96.1%) and completes more multi-section questions (92.9% vs 85.7%); vector-only is lower (94.8%, multi-section 71.4%). On this corpus, where questions share vocabulary with the text, dense retrieval does not add accuracy and costs most of the latency. We keep the hybrid as the default for paraphrased queries but do not claim a measured benefit here.
-- **Section vs passage.** Section-level delivery uses 946 tokens against 1,042 but loses accuracy (90.9% vs 96.1%), mostly on multi-section questions.
-- **Short-file fallback.** Turning the fallback off saves tokens (989 vs 1,042) with no accuracy change at passage level; at section level it lowers multi-section completeness from 64.3% to 57.1%.
-- **Prerequisites.** Turning prerequisite context off changed nothing measurable (1,041 tokens, same accuracy): few edges in this corpus trigger it.
-- **Session dedup.** See Table 8: dedup lowers five-turn cumulative tokens from 15,702 to 12,921 with the same turn evidence accuracy.
+- **BM25-only vs vector-only vs hybrid.** The hybrid has the highest evidence accuracy of the three (96.3% vs 95.1% for BM25-only and 95.1% for vector-only) and the highest multi-section completeness (92.9% vs 85.7% and 78.6%). The accuracy gaps are one question each and not significant (Table 7), while BM25-only is about 10 times faster (0.417 ms vs 4.11 ms p50). We keep the hybrid as the default, but on this corpus its measured benefit is small.
+- **Section vs passage.** Section-level delivery reaches slightly higher single-span evidence accuracy (97.6% vs 96.3%, not significant) but uses more tokens (1,072 vs 923) and completes fewer multi-section questions (85.7% vs 92.9%).
+- **Short-file fallback.** Turning the fallback off saves tokens (914 vs 923) with no accuracy change at passage level; at section level it lowers multi-section completeness from 85.7% to 78.6%.
+- **Prerequisites.** Turning prerequisite context off changed only the token count (917 vs 923 tokens, same accuracy): few edges in this corpus trigger it.
+- **Session dedup.** See Table 8: dedup lowers five-turn cumulative tokens from 14,574 to 11,710 with the same turn evidence accuracy.
 
 **Security stress test.**
 
@@ -544,20 +544,20 @@ No ::assertion payload ran: shell substitution, pipes, Python eval/exec, subproc
 
 - **Span containment is not answer quality.** Evidence accuracy checks that a verbatim gold span is in the delivered context. It does not test whether a model answers correctly from that context, and it gives full marks to full-file injection by construction, ignoring known long-context failures [7]. The harness has an optional --llm-judge mode; no API key was available, so it did not run and no LLM-graded numbers are reported.
 - **PageIndex is structural-only.** We ran PageIndex's real tree builder but not its LLM tree search. The PageIndex row measures a title-matching heuristic over its tree and should not be read as PageIndex's retrieval accuracy.
-- **Hachi on exported files.** Hachi was designed for hand-written skill files with curated keywords, not for exported long documents. Its Track B numbers measure its engine on ContextSieve's export, and its node quarantine on the arXiv paper reduced its coverage.
-- **Corpus scale and authorship.** Track B has 77 questions over 14 documents from one project, written by the author of ContextSieve, who could see the text while writing them. Questions share vocabulary with the source, which favours lexical methods. Track A has 31 positive and 5 negative probes. Differences of one or two questions (1.3–2.6 points on Track B) are within noise; paired exact McNemar tests (Section 7.2) show that the differences from Hachi and PageIndex are significant and the differences from full-file injection, section BM25, section mode and the retrieval ablations are not.
-- **Caching break-even.** With a cached rate one tenth of the uncached rate, a cached full file is cheaper per steady-state turn than uncached retrieval whenever the document is under about 10× the retrieved context, here about 10,418 tokens. Short documents (mean 980 tokens) and medium documents (mean 2,886 tokens) fall below that line; long documents (mean 31,013 tokens) do not. Our cost model also ignores cache-write premiums, storage fees, minimum cacheable sizes and cache expiry, all of which favour retrieval. Proposition 2 gives the exact K-dependent threshold; no provider cache hit rates were measured, so Table 10 checks the cost model's arithmetic, not a provider's invoice.
-- **The bound is about content.** Theorem 1 bounds delivered passage content. Formatting overhead (headers, citation lines) pushed the packed total above the whole-file size in 4 of 10 measured sessions, all on short-to-medium documents (Table 9). Ten sessions of five turns on 14 documents from one project also say little about the distribution of real conversations.
+- **Hachi on exported files.** Hachi was designed for hand-written skill files with curated keywords, not for exported long documents. Its Track B numbers measure its engine on ContextSieve's export, and its loader quarantined 3 exported sections, slightly reducing its coverage.
+- **Corpus scale and authorship.** Track B has 82 questions over 14 public documents from six domains, written by the author of ContextSieve, who could see the text while writing them. Questions share vocabulary with the source, which favours lexical methods. Track A has 31 positive and 5 negative probes. Differences of one or two questions (1.2–2.4 points on Track B) are within noise; paired exact McNemar tests (Section 7.2) show that the differences from Hachi and PageIndex are significant and the differences from full-file injection, section BM25, section mode and the retrieval ablations are not.
+- **Caching break-even.** With a cached rate one tenth of the uncached rate, a cached full file is cheaper per steady-state turn than uncached retrieval whenever the document is under about 10× the retrieved context, here about 9,232 tokens. Short documents (mean 724 tokens) and medium documents (mean 3,234 tokens) fall below that line; long documents (mean 11,456 tokens) do not. Our cost model also ignores cache-write premiums, storage fees, minimum cacheable sizes and cache expiry, all of which favour retrieval. Proposition 2 gives the exact K-dependent threshold; no provider cache hit rates were measured, so Table 10 checks the cost model's arithmetic, not a provider's invoice.
+- **The bound is about content.** Theorem 1 bounds delivered passage content. Formatting overhead (headers, citation lines) pushed the packed total above the whole-file size in 3 of 10 measured sessions, all on short-to-medium documents (Table 9). Ten sessions of five turns on ten documents also say little about the distribution of real conversations.
 - **Security evidence is bounded, not certified.** Zero executions in 22 payloads bounds the execution rate at about 15% (95% upper limit); the detector missed 2 of 30 keyword injections, and body-text injections are flagged but still delivered to the model.
 - **Latency scope.** Latencies are warm, in-process engine timings on one machine with small indexes. They exclude network, model time and cold start (the first query in a fresh process took about 0.5 s in our runs, mostly embedding-model load).
 - **No abstention.** ContextSieve currently returns results for out-of-scope queries (Track A FPR 100%). A calibrated score threshold is future work.
 
 ## 10 Conclusion
 
-On the questions measured here, returning cited passages instead of whole files kept the gold evidence for 96.1% of questions while cutting delivered tokens by 92.2%, and session deduplication cut five-turn input by 84.3% against keeping the file in history. The gains come from medium and long documents; for short documents the whole-file fallback is the right answer and caching a whole file can be cheaper. The same measurements show where ContextSieve is weaker: it never abstains, its dense ranker adds latency without adding accuracy on this corpus, and it misses some multi-section questions. Next steps are an abstention threshold, LLM-graded evaluation on an independently written question set, and PageIndex with its LLM retrieval enabled.
+On the questions measured here, returning cited passages instead of whole files kept the gold evidence for 96.3% of questions while cutting delivered tokens by 83.6%, and session deduplication cut five-turn input by 63.8% against keeping the file in history. The gains come from medium and long documents; for short documents the whole-file fallback is the right answer and caching a whole file can be cheaper. The same measurements show where ContextSieve is weaker: it never abstains, its dense ranker adds most of the latency for an accuracy gain that is not statistically significant on this corpus, and it still misses some questions. Next steps are an abstention threshold, LLM-graded evaluation on an independently written question set, and PageIndex with its LLM retrieval enabled.
 
 
-The three results of Section 4 hold on the measured sessions. The multi-turn content bound (Theorem 1) held in 10 of 10 sessions, although formatting overhead means the packed context can still exceed the file for short and medium documents. The break-even law explains where retrieval pays under caching: well above about 3,459 tokens for five turns and not reliably below it. And the security invariants held on every payload tested, with the stated bounds on how far that test can be trusted.
+The three results of Section 4 hold on the measured sessions. The multi-turn content bound (Theorem 1) held in 10 of 10 sessions, although formatting overhead means the packed context can still exceed the file for short and medium documents. The break-even law explains where retrieval pays under caching: well above about 3,164 tokens for five turns and not reliably below it. And the security invariants held on every payload tested, with the stated bounds on how far that test can be trusted.
 
 ## References
 
@@ -596,4 +596,4 @@ To reproduce:
     venv/bin/python paper/make_figures.py && venv/bin/python paper/make_paper.py
     venv/bin/python -m pytest -q
 
-This run: generated 2026-12-11T23:31:41+0000, runtime 103.2 s, Linux-6.12.115+-x86_64-with-glibc2.41, Hachi commit a1bdf7a83ba22b743e076f290c07401af43e6ccd, PageIndex 0.8.11. Token counts and accuracy are deterministic; latencies vary from run to run.
+This run: generated 2026-12-12T18:47:01+0000, runtime 64.4 s, Linux-6.12.115+-x86_64-with-glibc2.41, Hachi commit a1bdf7a83ba22b743e076f290c07401af43e6ccd, PageIndex 0.8.11. Token counts and accuracy are deterministic; latencies vary from run to run.
