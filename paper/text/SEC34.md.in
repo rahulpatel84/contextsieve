@@ -1,0 +1,188 @@
+## 3 System design and formal model
+
+ContextSieve is a pipeline with five stages (Figure 1): documents in five formats are converted to canonical text, screened by a security gate, indexed twice (lexically and densely, plus a section/passage graph), resolved per query by a retrieval engine, and exposed through three surfaces. This section gives the formal model of each stage; the constants are collected in Table 1.
+
+![Figure 1. ContextSieve architecture: from multi-format input to the cache-friendly resolve() output.](figures/fig0_architecture_design.svg)
+
+### 3.1 Document model
+
+@@INGESTION@@
+
+The result is a document graph
+
+$$
+D=(V_S,\,V_P,\,E_{\mathrm{struct}},\,E_{\mathrm{req}},\,\tau)\qquad (1)
+$$
+
+where $V_S$ is the set of sections (the heading tree), $V_P$ the set of passages, and $\pi:V_P\to V_S$ assigns every passage to exactly one section. $E_{\mathrm{struct}}\subseteq V_S\times V_S$ holds the parent-child heading edges, and $E_{\mathrm{req}}\subseteq V_S\times V_S$ holds prerequisite edges: explicit requires edges in .og files, plus cross-references such as "see Section 2.1" and anchor links. The function $\tau$ counts tokens (cl100k_base) of a passage, a section or a document. Sections are cut at block boundaries into passages of about 120 and at most 240 tokens, with code fences kept whole. We write $\tau_P(D)=\sum_{p\in V_P}\tau(p)$ for the total passage mass; on the benchmark documents it is @@TAUP_LO@@ to @@TAUP_HI@@ of $\tau(D)$, the size of the whole-file delivery (canonical text plus document header), because the header and any text outside passages are not counted in it.
+
+### 3.2 Hybrid ranking
+
+Retrieval units $u$ are passages (or sections in section mode). For a query $q$ with term set $Q$, every unit receives two scores. The lexical score is Okapi BM25 [1] over stemmed terms,
+
+$$
+s_{\mathrm{BM25}}(q,u)=\sum_{t\in Q}\mathrm{qtf}(t)\cdot\mathrm{idf}(t)\cdot\frac{f(t,u)\,(k_1+1)}{f(t,u)+k_1\left(1-b+b\,\frac{\ell(u)}{\mathrm{avgdl}}\right)}\qquad (2)
+$$
+
+$$
+\mathrm{idf}(t)=\ln\left(1+\frac{N-n_t+0.5}{n_t+0.5}\right)\qquad (3)
+$$
+
+where $f(t,u)$ is the frequency of $t$ in $u$, $\ell(u)$ its length in terms, $\mathrm{avgdl}$ the mean unit length, $N$ the number of units, $n_t$ the number of units containing $t$, and $\mathrm{qtf}(t)$ the frequency of $t$ in the query. The dense score is the cosine similarity of L2-normalised BGE embeddings [2], which is a plain dot product:
+
+$$
+s_{\mathrm{vec}}(q,u)=\langle\hat{e}_q,\hat{e}_u\rangle,\qquad \hat{e}_x=\frac{e_x}{\Vert e_x\Vert_2},\quad e_x\in\mathbb{R}^{384}\qquad (4)
+$$
+
+Let $r_b(u)$ be the rank of $u$ by $s_{\mathrm{BM25}}$ among units with a positive score, and $r_v(u)$ its rank by $s_{\mathrm{vec}}$ among the top $m$ units; a unit absent from a list contributes nothing from that list. The lists are fused by reciprocal rank fusion [3] with a small heading boost:
+
+$$
+R(q,u)=\frac{\lambda_b}{k+r_b(u)}+\frac{\lambda_v}{k+r_v(u)}+\beta\,\frac{o(q,u)}{k+1},\qquad o(q,u)=\frac{|Q\cap H(u)|}{|Q|}\qquad (5)
+$$
+
+$H(u)$ is the set of terms in the heading path of $u$, so $o(q,u)\in[0,1]$ is the share of query terms that appear in the unit's headings. Ties are broken by unit id, so ranking is deterministic.
+
+### 3.3 Selection, prerequisites and whole-file fallback
+
+Sort the units by $R$ in descending order as $u_{(1)},u_{(2)},\dots$. The adaptive cut-off keeps at most $K_{\mathrm{top}}$ units and stops at the first one that scores below a fraction $\alpha$ of the best:
+
+$$
+P^{*}=\left\{u_{(i)}\ :\ i\leq K_{\mathrm{top}}\ \wedge\ R\left(q,u_{(i)}\right)\geq\alpha\,R\left(q,u_{(1)}\right)\right\}\qquad (6)
+$$
+
+Selected units may rely on earlier sections. The prerequisite closure adds the sections reachable over $E_{\mathrm{req}}$ within depth $d$, each capped at $B$ tokens (a section is taken whole if it fits, otherwise by its leading passages):
+
+$$
+C(P^{*})=P^{*}\ \cup\ \bigcup_{u\in P^{*}}\mathrm{Req}_{d}\left(\pi(u)\right)\qquad (7)
+$$
+
+Finally, per document $d$ with selected mass $C_d=C\cap d$, the whole file replaces the selection when the document is short or the selection already covers most of it:
+
+$$
+F(d)=\left[\tau(d)\leq\tau_{\mathrm{short}}\right]\ \vee\ \left[\frac{\tau(C_d)}{\tau(d)}\geq\rho\right]\qquad (8)
+$$
+
+@@T_NOTATION@@
+*Table 1. Constants of the model and the values used in every experiment.*
+
+### 3.4 Sessions and canonical packing
+
+A session keeps a ledger $S$ of delivered units. At turn $t$ the retrieved and closed set is $C_t$ (after fallback); only the unseen part is delivered:
+
+$$
+\Delta_t=C_t\setminus S_{t-1}=C_t\setminus\bigcup_{i=1}^{t-1}\Delta_i,\qquad S_t=\bigcup_{i=1}^{t}\Delta_i\qquad (9)
+$$
+
+A section that was partly delivered contributes only its missing passages, and a whole-document delivery marks the entire document as delivered. The packer is canonical: documents are ordered by id, units by their position in the document, all under an immutable header of the form document id, title, format and token count, and each unit carries a citation line (heading path, unit id, page or line range). Equal inputs therefore give equal bytes. Because $\Delta_t$ is appended to the conversation and never rewritten, the prompt at turn $t$ starts with the byte-identical prompt of turn $t-1$, which is exactly what a provider's prefix cache needs (Figure 2).
+
+![Figure 2. Multi-turn delivery: the ledger removes already-delivered passages, and the packed prefix stays byte-stable.](figures/fig5_multiturn_cache_flow.svg)
+
+### 3.5 Algorithm
+
+```
+Algorithm 1: ContextSieve resolve(q, documents, S)
+Input:  query q; documents in scope; session ledger S (empty set if stateless)
+Output: packed context M, citations, telemetry
+
+ 1  U  <- units of the documents in scope (passages; sections in section mode)
+ 2  for u in U with s_BM25(q,u) > 0:   r_b(u) <- rank by s_BM25            [Eq. 2]
+ 3  for u in top m of U by s_vec(q,u): r_v(u) <- rank by s_vec             [Eq. 4]
+ 4  for u in U: R(u) <- lambda_b/(k+r_b(u)) + lambda_v/(k+r_v(u))
+ 5                       + beta * o(q,u)/(k+1)                             [Eq. 5]
+ 6  (u_1, u_2, ...) <- U sorted by R descending, ties by unit id
+ 7  P* <- empty set
+ 8  for i = 1, 2, ... while i <= K_top:
+ 9      if i > 1 and R(u_i) < alpha * R(u_1): break                        [Eq. 6]
+10      P* <- P* + {u_i}
+11  C <- P* + prerequisites of P* (depth d, at most B tokens each)         [Eq. 7]
+12  for each document d touched by C:
+13      if tau(d) <= tau_short or tau(C_d)/tau(d) >= rho:                  [Eq. 8]
+14          C <- (C minus C_d) + {d}                                       whole-file fallback
+15  Delta <- C minus S                                                     [Eq. 9]
+16  M <- pack(Delta): documents by id, units in document order,
+17       immutable document header, one citation line per unit
+18  S <- S + Delta
+19  return M, citations(Delta), telemetry(tau(M), tau(documents), savings, latency)
+```
+
+*Algorithm 1. Retrieval, session deduplication and canonical cache packing in one call. Lines 2–6 rank, 7–10 cut off, 11 closes over prerequisites, 12–14 apply the fallback, 15 deduplicates, 16–18 pack and record.*
+
+Cost per query is one pass over the query terms' postings for BM25, one embedding of the query and one matrix-vector product over at most the stored passage vectors for the dense list; no language model is called to route. On the benchmark corpus this takes @@LAT_P50@@ ms at p50 (Section 7.5).
+
+## 4 Three results
+
+This section states the three results the paper contributes. Each is stated formally here and tested against measured runs in Sections 7 and 8.
+
+### 4.1 Result 1: a multi-turn token bound
+
+**Theorem 1 (bounded delivery).** For any query sequence $q_1,\dots,q_K$ in one session over one document $D$ with deduplication on, the delivered sets $\Delta_1,\dots,\Delta_K$ are pairwise disjoint and
+
+$$
+T_{\mathrm{dedup}}(K)=\sum_{t=1}^{K}\tau(\Delta_t)=\tau(S_K)\leq\tau_P(D)\leq\tau(D)\qquad (10)
+$$
+
+*Proof.* By (9), $\Delta_t\cap S_{t-1}=\emptyset$ while $\Delta_i\subseteq S_{t-1}$ for every $i\leq t-1$, so $\Delta_t\cap\Delta_i=\emptyset$. Token counts are additive over disjoint sets of units, so the sum equals $\tau(S_K)$. Every delivered unit is a passage of $D$ (a section stands for its passages; a whole-file delivery adds all of them), hence $S_K\subseteq V_P$ and $\tau(S_K)\leq\tau_P(D)$. ∎
+
+The bound does not depend on $K$ or on the queries. Without deduplication the delivered sets overlap and $T_{\mathrm{nodedup}}(K)=\sum_t\tau(C_t)$ is unbounded in $K$. The theorem is about content; what is billed also includes the formatting the packer adds.
+
+**Corollary 1 (billed input).** Let $\omega_t\geq 0$ be the formatting overhead of turn $t$ (document header and citation lines), $\Omega_K=\sum_{t\leq K}\omega_t$, and let $O_t=\sum_{i\leq t}(\tau(\Delta_i)+\omega_i)$ be the prompt occupancy after turn $t$ when all deliveries stay in the history. Then
+
+$$
+B_{\mathrm{dedup}}(K)=\sum_{t=1}^{K}O_t\leq K\left(\tau_P(D)+\Omega_K\right)\qquad (11)
+$$
+
+*Proof.* $O_t\leq\tau(S_t)+\Omega_t\leq\tau_P(D)+\Omega_K$ by Theorem 1, and the sum has $K$ terms. ∎
+
+Keeping the whole document in the history bills exactly $K\tau(D)$ in the same units, so (11) is a worst-case guarantee that is tight only if every turn adds new material up to the full passage mass.
+
+**Measured check.** benchmarks/verify_bound.py replays the ten multi-turn sessions through the real engine with deduplication on and off and records the exact unit ids delivered (Table 9, benchmarks/results/bound_check.json). In @@N_DISJOINT@@ of @@N_SESS@@ sessions the delivered unit sets are pairwise distinct, and in @@N_BOUND_OK@@ of @@N_SESS@@ the content total satisfies (10); the largest ratio of content to $\tau_P(D)$ is @@MAX_RATIO@@. Without deduplication the same queries deliver up to @@MAX_ND@@ of $\tau_P(D)$ and exceed it in @@N_EXC@@ of @@N_SESS@@ sessions within five turns, all on the short-to-medium documents where five queries can cover the whole text. On the long documents the bound is slack (dedup content is at most @@LONG_MAX@@ of $\tau_P(D)$), so there it is a safety property rather than the binding constraint. Formatting overhead is not covered by Theorem 1: $\Omega_5$ is @@OVH_LO@@ to @@OVH_HI@@ tokens per session, and the packed total exceeds $\tau(D)$ in @@N_PACK_EXC@@ of @@N_SESS@@ sessions (all on documents of at most @@PACK_EXC_MAX_TAU@@ tokens). This is why Table 9 reports packed totals separately.
+
+### 4.2 Result 2: the prompt-cache break-even law
+
+Let $p_u$ be the price of an uncached input token, $p_c$ of a cached one, and $r=p_c/p_u$ (here $r$ = @@RATIO@@ from the list prices in Section 5.1). Under an append-only history, a provider that caches the previous prompt bills the previous occupancy at $p_c$ and the new tokens at $p_u$. Summing over $K$ turns (the new-token terms telescope) gives the cost of keeping the full document in the conversation and the cost of delivering it through ContextSieve:
+
+$$
+\mathrm{Cost}_{\mathrm{full}}(K)=p_u\,\tau(D)+(K-1)\,p_c\,\tau(D)\qquad (12)
+$$
+
+$$
+\mathrm{Cost}_{\mathrm{sieve}}(K)=p_u\,O_K+p_c\sum_{t=1}^{K-1}O_t\qquad (13)
+$$
+
+**Proposition 2 (break-even document size).** For a fixed delivery profile $(O_t)$, $\mathrm{Cost}_{\mathrm{sieve}}(K)<\mathrm{Cost}_{\mathrm{full}}(K)$ if and only if $\tau(D)>\tau^{*}(K)$, where
+
+$$
+\tau^{*}(K)=\frac{O_K+r\sum_{t=1}^{K-1}O_t}{1+(K-1)\,r}\qquad (14)
+$$
+
+*Proof.* Divide both costs by $p_u$ and solve the linear inequality $O_K+r\sum_{t=1}^{K-1}O_t<\tau(D)\,(1+(K-1)r)$ for $\tau(D)$. ∎
+
+For $K=1$ the threshold is the first delivery, $O_1$, and it rises with $K$ because every extra turn adds delivered passages to the sieve's cached prefix while the full file's prefix is already complete. When retrieved context cannot be cached (a stateless call that sends fresh passages every turn), the comparison is between an uncached mean delivery $\bar{m}$ and a cached full file per steady-state turn, and the threshold is
+
+$$
+\tau^{\dagger}=\frac{\bar{m}}{r}\qquad (15)
+$$
+
+**Evaluation.** Table 2 evaluates (14) on the measured mean delivery profile of the deduplicated sessions, and (15) with $\bar{m}$ = @@MBAR@@ tokens (the mean tokens per query in Track B).
+
+@@T_BREAKEVEN@@
+*Table 2. Break-even document size from the measured mean profile (deduplicated sessions, mean over @@N_SESS@@ sessions). Above the threshold, delivery through ContextSieve is cheaper than keeping the cached full file in the conversation.*
+
+As a consistency check, plugging the measured mean profile into (12) and (13) reproduces the harness's reported five-turn session cost exactly at its reported precision: @@CHK_FULL@@ against @@REP_FULL@@ for the cached full file and @@CHK_SIEVE@@ against @@REP_SIEVE@@ for ContextSieve with deduplication. The law is an algebraic consequence of that cost model, not a new measurement; what the data add is the profile $(O_t)$, the document sizes and the prefix stability (byte-identical packed prefixes on @@PFX_PCT@@ of @@PFX_N@@ turns), which together decide on which side of $\tau^{*}$ each session falls (Table 10). No provider's cache hit rate was measured.
+
+### 4.3 Result 3: an untrusted-document security model
+
+Documents are attacker-controlled input to an agent. The threat model is as follows. The adversary controls the content of any uploaded document, in any format (including .og assertion blocks, routing keywords and metadata, hidden text) and the queries. The host, the ContextSieve code and the model weights are trusted. The assets are the host (code execution, files), the routing index and the agent's context. Two invariants are enforced:
+
+- **I1, inertness.** No document content is ever evaluated. Each .og '::assertion' block is stored as a record with an executed flag that is always false, and no ingest, resolve, read_section or export path calls a shell, an interpreter or eval. For every ingested document and every assertion in it, the set of side effects of an ingest-query-export run is empty.
+- **I2, index hygiene.** Routing keywords and metadata are normalised before indexing: control and invisible characters are removed, length and count are capped, and strings matching injection patterns are dropped rather than stored. Body text is indexed unchanged but flagged when it matches the patterns.
+
+An empirical test cannot prove an invariant, but it can bound the rate at which it fails. For $k$ failures in $n$ independent trials the exact (Clopper–Pearson) two-sided 95% upper bound is
+
+$$
+p_{\mathrm{up}}(k,n)=\sup\left\{p\ :\ \mathrm{P}\left[\mathrm{Bin}(n,p)\leq k\right]\geq 0.025\right\}\qquad (16)
+$$
+
+@@SEC_BOUNDS@@
+
+**Residual risk.** (i) Detection of injection strings is pattern-based; @@N_MISSED@@ of @@N_INJ@@ test strings were not caught, and a determined adversary can phrase around any fixed list. (ii) Injection text inside ordinary body text is flagged, not removed, so the delivered context is still untrusted input to the downstream model. (iii) The PDF, DOCX and HTML parsers are third-party code and are not sandboxed. (iv) The payload set (@@N_PAYLOAD@@ files) was written by us. The measured results are in Table 12.

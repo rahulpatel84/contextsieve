@@ -1,0 +1,14 @@
+### 7.4 Checking the bound and the break-even law
+
+**Token bound.** Table 9 reports the replay described in Section 4.1: per session, the whole-file size $\tau(D)$, the passage mass $\tau_P(D)$, the content delivered over five turns with and without deduplication, and the packed totals including the packer's formatting.
+
+@@T_BOUND@@
+*Table 9. Five-turn delivery per session. Content is the summed size of delivered units; packed is the tokenised packed context including headers and citation lines. "Dedup / $\tau_P$" is the left-hand side of Theorem 1 as a share of its bound.*
+
+**Break-even.** Table 10 applies Proposition 2 to each session with its own delivery profile and compares the two cost formulas (12) and (13), cached and uncached, at the list prices of Section 5.1.
+
+@@T_SESSION@@
+*Table 10. Five-turn cost per session. $\tau^{*}(5)$ is the session's own break-even document size from (14); "Cached cheaper" says whether ContextSieve costs less than the cached full file.*
+
+@@BE_TEXT@@
+

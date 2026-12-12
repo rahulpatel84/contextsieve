@@ -1,0 +1,9 @@
+### 7.2 Uncertainty and paired tests
+
+Table 7 adds a 95% Wilson interval for each method's evidence accuracy over the same @@NQ@@ questions, and an exact McNemar test (two-sided binomial on the discordant pairs) of every method against the full ContextSieve configuration. The tests are paired because every method answers the same questions.
+
+@@T_UNC@@
+*Table 7. Evidence accuracy with 95% Wilson intervals, and paired exact McNemar tests against ContextSieve (full). "CS only" counts questions that ContextSieve answers and the other method misses; "other only" the reverse.*
+
+@@UNC_TEXT@@
+

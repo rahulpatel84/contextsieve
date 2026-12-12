@@ -1,0 +1,32 @@
+### 5.2 Formal metric definitions
+
+Let $Q$ be the question set of Track B ($N=|Q|$), $G_q=\{g_{q,1},\dots,g_{q,m_q}\}$ the verbatim gold evidence spans of question $q$, $X_q$ the context a method delivers for it, and $\mathrm{contains}(X,g)$ true when $g$ occurs in $X$ after whitespace normalisation and case folding. For Track A, $Q^{+}$ and $Q^{-}$ are the positive and negative probes, $\mathrm{rel}_q(i)=1$ if the $i$-th returned skill for $q$ is a gold skill, and $\mathrm{rk}_q$ is the rank of the first gold skill in the full returned list.
+
+$$
+\mathrm{P@}k=\frac{1}{|Q^{+}|}\sum_{q\in Q^{+}}\left[\exists\,i\leq k:\ \mathrm{rel}_q(i)=1\right]\qquad (17)
+$$
+
+$$
+\mathrm{MRR}=\frac{1}{|Q^{+}|}\sum_{q\in Q^{+}}\frac{1}{\mathrm{rk}_q},\qquad \frac{1}{\mathrm{rk}_q}=0\ \text{if no gold skill is returned}\qquad (18)
+$$
+
+$$
+\mathrm{FPR}_{\mathrm{neg}}=\frac{1}{|Q^{-}|}\sum_{q\in Q^{-}}\left[\,\text{the method returns any skill for }q\,\right]\qquad (19)
+$$
+
+Square brackets are Iverson brackets (1 if true, 0 if false). Under (17), P@5 is a hit rate, which is why the harness's R@5 column equals its P@5 column. The Track B measures are evidence-span containment, prerequisite completeness and token reduction:
+
+$$
+\mathrm{E}=\frac{1}{N}\sum_{q\in Q}\left[\mathrm{contains}\left(X_q,g_{q,1}\right)\right]\qquad (20)
+$$
+
+$$
+\mathrm{A}=\frac{1}{N}\sum_{q\in Q}\ \ \prod_{j=1}^{m_q}\left[\mathrm{contains}\left(X_q,g_{q,j}\right)\right]\qquad (21)
+$$
+
+$$
+\mathrm{Red}=1-\frac{\sum_{q}\tau(X_q)}{\sum_{q}\tau(D_q)}\qquad (22)
+$$
+
+$\mathrm{E}$ is the "evidence accuracy" column and $\mathrm{A}$ the "all spans" column; restricted to multi-section questions, $\mathrm{A}$ is the "multi-section" column. $D_q$ is the document the question is about. The measures score whether evidence is present, not whether a model answers correctly from it.
+
