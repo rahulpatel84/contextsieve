@@ -1,5 +1,27 @@
 ContextSieve
-Copyright 2026 DRP Digital Ltd. All rights reserved. Private and unpublished.
+Copyright 2026 Rahul Patel / DRP Digital Ltd.
+
+ContextSieve — Copyright 2026 Rahul Patel / DRP Digital Ltd. Licensed under the
+Apache License, Version 2.0 (the "License"); you may not use this software
+except in compliance with the License. A copy of the License is in the LICENSE
+file and at http://www.apache.org/licenses/LICENSE-2.0. Unless required by
+applicable law or agreed to in writing, software distributed under the License
+is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.
+
+Attribution
+-----------
+This NOTICE file is part of the ContextSieve distribution. Under section 4(d)
+of the Apache License, Version 2.0, anyone who redistributes ContextSieve or a
+derivative work must keep a readable copy of the attribution notices in this
+file, for example in their own NOTICE file, documentation or "about" screen:
+
+    This product includes ContextSieve
+    (https://github.com/rahulpatel84/contextsieve),
+    developed by Rahul Patel / DRP Digital Ltd.
+
+Research that uses ContextSieve, its benchmark harness or its results should
+cite the ContextSieve research paper (paper/ContextSieve_Research_Paper.md).
 
 .og format compatibility
 ------------------------
@@ -15,13 +37,46 @@ backend/contextsieve/ingest/og.py are an independent implementation.
 The conformance fixtures in tests/fixtures/og_conformance/ (01-minimal.og,
 02-full-node.og, 03-scoped.og, conformance.json) are copied unmodified from
 spec/conformance/ of that repository and remain under their original
-licence (CC BY 4.0 / Apache-2.0), attributed to Open Gigantic.
+licence (CC BY 4.0 / Apache-2.0), attributed to Open Gigantic. They are used
+only to test .og format interoperability.
 
-Trademarks: "ObjectGraph", "Hachi" and their logos are names/marks of their
-owners. ContextSieve is not affiliated with, sponsored or endorsed by Open
-Gigantic, and does not use those names or logos for this product.
+Benchmark baselines
+-------------------
+The Track A benchmark runs Open Gigantic's published skill benchmark
+(default skills and probes, commit a1bdf7a) as a prior-work comparison. Those
+files are read at run time from a local checkout and are not redistributed in
+this repository. Hachi and PageIndex are run only as external baselines.
 
+Track B benchmark corpus
+------------------------
+benchmarks/corpus/ and benchmarks/corpus_sources/ contain 14 independent public
+documents, each under its own licence, recorded per file (with source URL and
+SHA-256) in benchmarks/corpus/manifest.json:
+  - The Twelve-Factor App, "III. Config" (Adam Wiggins, MIT licence)
+  - Semantic Versioning 2.0.0 (Tom Preston-Werner, CC BY 3.0)
+  - Conventional Commits 1.0.0 (conventionalcommits.org, CC BY 3.0)
+  - Python Enhancement Proposals 8, 20, 257, 518 and 572 (public domain)
+  - SQLite documentation: In-Memory Databases, Appropriate Uses For SQLite,
+    Atomic Commit In SQLite (public domain)
+  - GOV.UK guidance "Company Tax Returns" and "Running a limited company",
+    and HMRC VAT Notice 700/22: Making Tax Digital for VAT. Contains public
+    sector information licensed under the Open Government Licence v3.0
+    (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+Documents were converted between formats (HTML, Markdown, DOCX, PDF) for
+benchmarking only; their content is unchanged apart from removed site
+navigation. These documents are not covered by the Apache License of
+ContextSieve.
+
+Trademarks
+----------
+"ObjectGraph", "Hachi" and their logos are names/marks of their owners.
+ContextSieve is not affiliated with, sponsored or endorsed by Open Gigantic,
+and does not use those names or logos for this product. All other names are
+the property of their respective owners.
+
+Third-party components
+----------------------
 Third-party components are used under their own licences (FastAPI, Uvicorn,
 tiktoken, fastembed, ONNX Runtime, NumPy, pypdf, python-docx, Beautiful Soup,
-markdownify, MCP Python SDK, React, Vite, Tailwind CSS). The embedding model
-BAAI/bge-small-en-v1.5 is MIT licensed.
+markdownify, Markdown, WeasyPrint, MCP Python SDK, React, Vite, Tailwind CSS).
+The embedding model BAAI/bge-small-en-v1.5 is MIT licensed.
