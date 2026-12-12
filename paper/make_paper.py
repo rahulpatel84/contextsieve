@@ -176,7 +176,7 @@ ContextSieve's passage ranking puts the expected skill first for {p(A['cs_passag
 
 ## 6 Results: Track B (multi-format, long documents)
 
-![Figure 1. Evidence accuracy vs. mean tokens delivered.](figures/fig1_accuracy_vs_tokens.png)
+![Figure 1. Evidence accuracy vs. mean tokens delivered.](figures/fig1_accuracy_vs_tokens.svg)
 
 {table(R['track_b']['methods'], B_COLS)}
 *Table 2. Track B, all {TB['dataset']['queries']} questions. Hachi top-1 and top-3 share one timed 3-pass call that resolves three nodes.*
@@ -195,7 +195,7 @@ For short documents ContextSieve returns the whole file by design, so it deliver
 
 ### 6.2 Multi-turn sessions
 
-![Figure 2. Cumulative billed input tokens over five turns.](figures/fig2_multiturn_cumulative.png)
+![Figure 2. Cumulative billed input tokens over five turns.](figures/fig2_multiturn_cumulative.svg)
 
 {table(mt_rows, MT_COLS)}
 *Table 4. Mean over {R['multi_turn']['sessions']} sessions on medium and long documents.*
@@ -206,13 +206,13 @@ Keeping the full file in the conversation costs {n0(MT['full_file']['cumulative_
 
 ### 6.3 Latency
 
-![Figure 3. Warm engine latency, p50 and p95.](figures/fig3_latency_p50_p95.png)
+![Figure 3. Warm engine latency, p50 and p95.](figures/fig3_latency_p50_p95.svg)
 
 ContextSieve's p50 is {ms(B['cs_full']['p50_ms'])} ms and p95 {ms(B['cs_full']['p95_ms'])} ms per query, almost all of it query embedding; the BM25-only configuration runs at {ms(AB['abl_bm25_only']['p50_ms'])} ms p50. The lexical baselines run in well under a millisecond. All of these are small next to a model call.
 
 ## 7 Ablations and security
 
-![Figure 4. Ablations on Track B.](figures/fig4_ablations.png)
+![Figure 4. Ablations on Track B.](figures/fig4_ablations.svg)
 
 {table(R['ablations'], B_COLS)}
 *Table 5. Ablations over the {TB['dataset']['queries']} Track B questions.*
