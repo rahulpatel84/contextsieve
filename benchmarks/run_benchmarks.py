@@ -272,7 +272,7 @@ def run_track_a(repeats: int, quick: bool) -> dict:
 def load_dataset(quick: bool) -> dict:
     ds = json.loads(DATASET.read_text())
     if quick:
-        keep = {"engineering-testing", "style-guide", "og-spec-reference"}
+        keep = {"govuk-company-tax-returns", "semver-2.0.0", "pep-0008-style-guide"}
         ds["queries"] = [q for q in ds["queries"] if q["doc_id"] in keep]
         ds["sessions"] = [s for s in ds["sessions"] if s["doc_id"] in keep][:2]
     return ds
@@ -413,8 +413,10 @@ def run_track_b(repeats: int, quick: bool, judge: bool = False) -> dict:
         "dataset": {"queries": len(queries), "multi_section": sum(q["type"] == "multi_section" for q in queries),
                     "by_bucket": dict(Counter(q["length_bucket"] for q in queries)),
                     "by_format": dict(Counter(q["format"] for q in queries)),
+                    "by_domain": dict(Counter(q.get("domain") for q in queries)),
                     "sessions": len(ds["sessions"]), "turns": 5 * len(ds["sessions"])},
-        "documents": [{"doc_id": k, "format": man[k]["format"], "bucket": next(q["length_bucket"] for q in queries + [{"doc_id": k, "length_bucket": None}] if q["doc_id"] == k),
+        "documents": [{"doc_id": k, "format": man[k]["format"], "domain": man[k].get("domain"),
+                       "licence": man[k].get("licence"), "source_url": man[k].get("source_url"), "bucket": next(q["length_bucket"] for q in queries + [{"doc_id": k, "length_bucket": None}] if q["doc_id"] == k),
                        "tokens": docs[k]["tokens"], "nodes": len(nodes[k]),
                        "hachi_nodes": hachi["docs"].get(k, {}).get("node_count"),
                        "hachi_quarantined_nodes": hachi["docs"].get(k, {}).get("quarantined_nodes"),
@@ -747,6 +749,8 @@ def main() -> int:
         "Hachi has no native PDF/DOCX/HTML/Markdown ingestion; it reads .og files exported by ContextSieve from the same canonical text.",
         "PageIndex tree building is its real offline Markdown code (md_to_tree); node selection is a title-keyword stand-in for its LLM tree search.",
         "Full-file and full-corpus methods contain all evidence by construction.",
+        "Track B corpus: 14 independent, openly licensed public documents (Twelve-Factor App, SemVer, Conventional Commits, "
+        "Python PEPs, SQLite docs, GOV.UK/HMRC guidance); none from Open Gigantic/Hachi. See benchmarks/corpus/manifest.json.",
     ]
     outp = Path(a.out)
     outp.parent.mkdir(parents=True, exist_ok=True)
