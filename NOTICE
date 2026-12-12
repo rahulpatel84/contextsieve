@@ -1,0 +1,27 @@
+ContextSieve
+Copyright 2026 DRP Digital Ltd. All rights reserved. Private and unpublished.
+
+.og format compatibility
+------------------------
+ContextSieve can read and write plain-text files in the open ".og" block
+format so that existing files interoperate. Compatibility was implemented
+from the published format specification (spec/og-spec-v1.0.md, licensed
+Creative Commons Attribution 4.0 International, CC BY 4.0) in the
+Apache-2.0 licensed reference repository by Open Gigantic
+(https://github.com/OpenGigantic/hachi, commit a1bdf7a). No source code from
+that repository is included in ContextSieve; the parser and writer in
+backend/contextsieve/ingest/og.py are an independent implementation.
+
+The conformance fixtures in tests/fixtures/og_conformance/ (01-minimal.og,
+02-full-node.og, 03-scoped.og, conformance.json) are copied unmodified from
+spec/conformance/ of that repository and remain under their original
+licence (CC BY 4.0 / Apache-2.0), attributed to Open Gigantic.
+
+Trademarks: "ObjectGraph", "Hachi" and their logos are names/marks of their
+owners. ContextSieve is not affiliated with, sponsored or endorsed by Open
+Gigantic, and does not use those names or logos for this product.
+
+Third-party components are used under their own licences (FastAPI, Uvicorn,
+tiktoken, fastembed, ONNX Runtime, NumPy, pypdf, python-docx, Beautiful Soup,
+markdownify, MCP Python SDK, React, Vite, Tailwind CSS). The embedding model
+BAAI/bge-small-en-v1.5 is MIT licensed.

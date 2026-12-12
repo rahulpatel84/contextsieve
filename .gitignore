@@ -1,0 +1,18 @@
+venv/
+models/
+data/
+web/node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+
+# Phase 2 benchmark scratch (rebuildable)
+benchmarks/vendor/
+benchmarks/.hachi_venv/
+benchmarks/.pageindex_venv/
+benchmarks/work/
+paper/ContextSieve_Research_Paper.html
