@@ -1,7 +1,7 @@
 {
  "name": "multiformat_qa",
- "version": 1,
- "description": "Curated factual and multi-section questions over a 14-document, 4-format corpus. Gold spans are verbatim substrings of the canonical ingested text (verified by build_dataset.py).",
+ "version": 2,
+ "description": "Curated factual and multi-section questions over a 14-document, 4-format, 6-domain corpus of independent, openly licensed documents (see corpus/manifest.json). Gold spans are verbatim substrings of the canonical ingested text (verified by build_dataset.py).",
  "tokenizer": "tiktoken cl100k_base",
  "buckets": {
   "short": "<1200 tokens",
@@ -9,1940 +9,2132 @@
   "long": ">=8000 tokens"
  },
  "documents": {
-  "adr-0006-tech-stack": {
-   "tokens": 1104,
+  "twelve-factor-config": {
+   "tokens": 638,
    "bucket": "short",
    "format": "markdown",
-   "nodes": 5
+   "nodes": 2
   },
-  "trademark-policy": {
-   "tokens": 399,
+  "sqlite-in-memory-databases": {
+   "tokens": 997,
    "bucket": "short",
-   "format": "markdown",
+   "format": "html",
+   "nodes": 3
+  },
+  "govuk-company-tax-returns": {
+   "tokens": 781,
+   "bucket": "short",
+   "format": "docx",
+   "nodes": 11
+  },
+  "pep-0020-zen-of-python": {
+   "tokens": 311,
+   "bucket": "short",
+   "format": "pdf",
    "nodes": 6
   },
-  "adr-0009-sqlite-memory": {
-   "tokens": 1085,
-   "bucket": "short",
-   "format": "html",
-   "nodes": 5
-  },
-  "engineering-testing": {
-   "tokens": 1101,
-   "bucket": "short",
-   "format": "docx",
-   "nodes": 7
-  },
-  "engineering-api": {
-   "tokens": 1016,
-   "bucket": "short",
-   "format": "pdf",
-   "nodes": 7
-  },
-  "hachi-readme": {
-   "tokens": 2982,
+  "semver-2.0.0": {
+   "tokens": 4274,
    "bucket": "medium",
    "format": "markdown",
-   "nodes": 22
+   "nodes": 21
   },
-  "style-guide": {
-   "tokens": 2553,
+  "conventional-commits-1.0.0": {
+   "tokens": 2332,
    "bucket": "medium",
    "format": "markdown",
-   "nodes": 11
+   "nodes": 25
   },
-  "architecture-overview": {
-   "tokens": 3049,
+  "govuk-running-a-limited-company": {
+   "tokens": 2755,
    "bucket": "medium",
    "format": "html",
-   "nodes": 15
+   "nodes": 35
   },
-  "engineering-structure": {
-   "tokens": 3382,
+  "sqlite-when-to-use": {
+   "tokens": 3322,
+   "bucket": "medium",
+   "format": "html",
+   "nodes": 4
+  },
+  "pep-0257-docstrings": {
+   "tokens": 2141,
    "bucket": "medium",
    "format": "docx",
-   "nodes": 11
+   "nodes": 10
   },
-  "benchmark-reference": {
-   "tokens": 2360,
+  "pep-0518-build-requirements": {
+   "tokens": 3987,
    "bucket": "medium",
    "format": "pdf",
-   "nodes": 16
+   "nodes": 23
   },
-  "og-spec-reference": {
-   "tokens": 17690,
+  "pep-0008-style-guide": {
+   "tokens": 10890,
    "bucket": "long",
    "format": "markdown",
-   "nodes": 81
+   "nodes": 43
   },
-  "tui-spec": {
-   "tokens": 14322,
-   "bucket": "long",
-   "format": "pdf",
-   "nodes": 57
-  },
-  "decisions-log": {
-   "tokens": 47378,
-   "bucket": "long",
-   "format": "docx",
-   "nodes": 178
-  },
-  "og-paper-v2": {
-   "tokens": 52836,
+  "sqlite-atomic-commit": {
+   "tokens": 12841,
    "bucket": "long",
    "format": "html",
-   "nodes": 140
+   "nodes": 48
+  },
+  "hmrc-vat-notice-700-22": {
+   "tokens": 12385,
+   "bucket": "long",
+   "format": "docx",
+   "nodes": 65
+  },
+  "pep-0572-assignment-expressions": {
+   "tokens": 9406,
+   "bucket": "long",
+   "format": "pdf",
+   "nodes": 49
   }
  },
  "queries": [
   {
    "id": "q01",
-   "doc_id": "adr-0006-tech-stack",
-   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "doc_id": "twelve-factor-config",
+   "cs_doc_id": "doc_eb1dd6799ee8a82c",
    "format": "markdown",
    "length_bucket": "short",
-   "doc_tokens": 1104,
+   "doc_tokens": 638,
    "type": "factual",
-   "question": "How many modules import httpx, and how many use urllib.request?",
+   "question": "Where does a twelve-factor app store its config?",
    "gold_evidence_spans": [
     {
-     "text": "23 modules import `httpx` for HTTP and 8 import `urllib.request`",
-     "char_start": 511,
-     "node_id": "context",
-     "heading": "Context"
+     "text": "The twelve-factor app stores config in",
+     "char_start": 1744,
+     "node_id": "store-config-in-the-environment",
+     "heading": "Store config in the environment"
     }
    ],
    "required_sections": [
-    "context"
+    "store-config-in-the-environment"
    ],
-   "expected_fact": "23 modules import httpx and 8 import urllib.request"
+   "expected_fact": "In environment variables",
+   "domain": "cloud software methodology"
   },
   {
    "id": "q02",
-   "doc_id": "adr-0006-tech-stack",
-   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "doc_id": "twelve-factor-config",
+   "cs_doc_id": "doc_eb1dd6799ee8a82c",
    "format": "markdown",
    "length_bucket": "short",
-   "doc_tokens": 1104,
+   "doc_tokens": 638,
    "type": "factual",
-   "question": "What does a pull request that adds a second tool for a listed job require?",
+   "question": "What is the litmus test for whether config has been correctly factored out of the code?",
    "gold_evidence_spans": [
     {
-     "text": "needs a new ADR that supersedes this one",
-     "char_start": 849,
-     "node_id": "decision",
-     "heading": "Decision"
+     "text": "whether the codebase could be made open source at any moment, without compromising any credentials",
+     "char_start": 731,
+     "node_id": "store-config-in-the-environment",
+     "heading": "Store config in the environment"
     }
    ],
    "required_sections": [
-    "decision"
+    "store-config-in-the-environment"
    ],
-   "expected_fact": "A new ADR that supersedes ADR-0006"
+   "expected_fact": "Whether the codebase could be open-sourced without compromising credentials",
+   "domain": "cloud software methodology"
   },
   {
    "id": "q03",
-   "doc_id": "adr-0006-tech-stack",
-   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "doc_id": "twelve-factor-config",
+   "cs_doc_id": "doc_eb1dd6799ee8a82c",
    "format": "markdown",
    "length_bucket": "short",
-   "doc_tokens": 1104,
+   "doc_tokens": 638,
    "type": "factual",
-   "question": "Why was allowing alternatives with a reason in the pull request rejected?",
+   "question": "Why does grouping config into named environments not scale?",
    "gold_evidence_spans": [
     {
-     "text": "a reason in one pull request isn't visible to the next contributor",
-     "char_start": 3698,
-     "node_id": "alternatives-considered",
-     "heading": "Alternatives considered"
+     "text": "resulting in a combinatorial explosion of config which makes managing deploys of the app very brittle",
+     "char_start": 2635,
+     "node_id": "store-config-in-the-environment",
+     "heading": "Store config in the environment"
     }
    ],
    "required_sections": [
-    "alternatives-considered"
+    "store-config-in-the-environment"
    ],
-   "expected_fact": "The reason is not visible to the next contributor and the second tool stays"
+   "expected_fact": "It causes a combinatorial explosion of config and brittle deploys",
+   "domain": "cloud software methodology"
   },
   {
    "id": "q04",
-   "doc_id": "adr-0006-tech-stack",
-   "cs_doc_id": "doc_c67c9217ca8c0fd7",
+   "doc_id": "twelve-factor-config",
+   "cs_doc_id": "doc_eb1dd6799ee8a82c",
    "format": "markdown",
    "length_bucket": "short",
-   "doc_tokens": 1104,
-   "type": "multi_section",
-   "question": "What was decided about tooling, and what happens to the second tools already in the codebase?",
+   "doc_tokens": 638,
+   "type": "factual",
+   "question": "Does config include internal application config such as Rails routes?",
    "gold_evidence_spans": [
     {
-     "text": "We will keep one approved tool for each job",
-     "char_start": 713,
-     "node_id": "decision",
-     "heading": "Decision"
-    },
-    {
-     "text": "become cleanup work under #238",
-     "char_start": 4225,
-     "node_id": "consequences",
-     "heading": "Consequences"
+     "text": "This type of config does not vary between deploys, and so is best done in the code.",
+     "char_start": 1112,
+     "node_id": "store-config-in-the-environment",
+     "heading": "Store config in the environment"
     }
    ],
    "required_sections": [
-    "decision",
-    "consequences"
+    "store-config-in-the-environment"
    ],
-   "expected_fact": "One approved tool per job; existing second tools become cleanup work under #238"
+   "expected_fact": "No; it does not vary between deploys and belongs in the code",
+   "domain": "cloud software methodology"
   },
   {
    "id": "q05",
-   "doc_id": "trademark-policy",
-   "cs_doc_id": "doc_f71678e2dadfe711",
-   "format": "markdown",
+   "doc_id": "sqlite-in-memory-databases",
+   "cs_doc_id": "doc_d13bb716bf2dd4fd",
+   "format": "html",
    "length_bucket": "short",
-   "doc_tokens": 399,
+   "doc_tokens": 997,
    "type": "factual",
-   "question": "Where should trademark questions be sent?",
+   "question": "What happens if two connections each open the filename :memory:?",
    "gold_evidence_spans": [
     {
-     "text": "Email trademark questions to <legal@opengigantic.com>",
-     "char_start": 1514,
-     "node_id": "questions",
-     "heading": "Questions"
+     "text": "will create two independent in-memory databases",
+     "char_start": 852,
+     "node_id": "in-memory-databases",
+     "heading": "In-Memory Databases"
     }
    ],
    "required_sections": [
-    "questions"
+    "in-memory-databases"
    ],
-   "expected_fact": "legal@opengigantic.com"
+   "expected_fact": "Two independent in-memory databases are created",
+   "domain": "database engineering"
   },
   {
    "id": "q06",
-   "doc_id": "trademark-policy",
-   "cs_doc_id": "doc_f71678e2dadfe711",
-   "format": "markdown",
+   "doc_id": "sqlite-in-memory-databases",
+   "cs_doc_id": "doc_d13bb716bf2dd4fd",
+   "format": "html",
    "length_bucket": "short",
-   "doc_tokens": 399,
+   "doc_tokens": 997,
    "type": "factual",
-   "question": "Can I redistribute the project commercially without asking?",
+   "question": "How can two connections share the same in-memory database?",
    "gold_evidence_spans": [
     {
-     "text": "Use, modify, and redistribute Hachi under the [LICENSE](LICENSE), including commercially",
-     "char_start": 353,
-     "node_id": "what-you-may-do-without-asking",
-     "heading": "What you may do without asking"
+     "text": "rc = sqlite3_open(\"file::memory:?cache=shared\", &db);",
+     "char_start": 2005,
+     "node_id": "in-memory-databases-and-shared-cache",
+     "heading": "In-memory Databases And Shared Cache"
     }
    ],
    "required_sections": [
-    "what-you-may-do-without-asking"
+    "in-memory-databases-and-shared-cache"
    ],
-   "expected_fact": "Yes, under the licence, including commercially"
+   "expected_fact": "Open file::memory:?cache=shared as a URI filename",
+   "domain": "database engineering"
   },
   {
    "id": "q07",
-   "doc_id": "trademark-policy",
-   "cs_doc_id": "doc_f71678e2dadfe711",
-   "format": "markdown",
+   "doc_id": "sqlite-in-memory-databases",
+   "cs_doc_id": "doc_d13bb716bf2dd4fd",
+   "format": "html",
    "length_bucket": "short",
-   "doc_tokens": 399,
+   "doc_tokens": 997,
    "type": "factual",
-   "question": "What should someone publishing their own fork do about the package name?",
+   "question": "What is the sole difference between a :memory: database and a temporary database?",
    "gold_evidence_spans": [
     {
-     "text": "use a different package name and command name",
-     "char_start": 1208,
-     "node_id": "the-hachi-og-package-name",
-     "heading": "The hachi-og package name"
+     "text": "parts of a temporary database might be flushed to disk",
+     "char_start": 3861,
+     "node_id": "temporary-databases",
+     "heading": "Temporary Databases"
     }
    ],
    "required_sections": [
-    "the-hachi-og-package-name"
+    "temporary-databases"
    ],
-   "expected_fact": "Use a different package name and command name"
+   "expected_fact": "Parts of a temporary database may be flushed to disk",
+   "domain": "database engineering"
   },
   {
    "id": "q08",
-   "doc_id": "trademark-policy",
-   "cs_doc_id": "doc_f71678e2dadfe711",
-   "format": "markdown",
+   "doc_id": "sqlite-in-memory-databases",
+   "cs_doc_id": "doc_d13bb716bf2dd4fd",
+   "format": "html",
    "length_bucket": "short",
-   "doc_tokens": 399,
+   "doc_tokens": 997,
    "type": "multi_section",
-   "question": "What may I say about building on the project, and what naming use needs written permission?",
+   "question": "How is a temporary database created, and which query parameter creates a named in-memory database?",
    "gold_evidence_spans": [
     {
-     "text": "Say, as a fact, that your product is built on Hachi or uses Hachi",
-     "char_start": 445,
-     "node_id": "what-you-may-do-without-asking",
-     "heading": "What you may do without asking"
+     "text": "is an empty string, then a new temporary file is created to hold",
+     "char_start": 3023,
+     "node_id": "temporary-databases",
+     "heading": "Temporary Databases"
     },
     {
-     "text": "as the name of your product, company, or service",
-     "char_start": 784,
-     "node_id": "what-needs-written-permission",
-     "heading": "What needs written permission"
+     "text": "the mode=memory query parameter can",
+     "char_start": 2525,
+     "node_id": "in-memory-databases-and-shared-cache",
+     "heading": "In-memory Databases And Shared Cache"
     }
    ],
    "required_sections": [
-    "what-you-may-do-without-asking",
-    "what-needs-written-permission"
+    "temporary-databases",
+    "in-memory-databases-and-shared-cache"
    ],
-   "expected_fact": "Stating it is built on the project is fine; using the name or logo as a product name needs permission"
+   "expected_fact": "Pass an empty filename; use mode=memory with a URI filename",
+   "domain": "database engineering"
   },
   {
    "id": "q09",
-   "doc_id": "adr-0009-sqlite-memory",
-   "cs_doc_id": "doc_2b074f8e0251d9c8",
-   "format": "html",
+   "doc_id": "govuk-company-tax-returns",
+   "cs_doc_id": "doc_512e881eb57ce2d8",
+   "format": "docx",
    "length_bucket": "short",
-   "doc_tokens": 1085,
+   "doc_tokens": 781,
    "type": "factual",
-   "question": "How many extra packages does ChromaDB bring in?",
+   "question": "What is the deadline for filing a Company Tax Return?",
    "gold_evidence_spans": [
     {
-     "text": "It brings in 54 packages that Hachi doesn't otherwise need",
-     "char_start": 970,
-     "node_id": "context",
-     "heading": "Context"
+     "text": "The deadline for your tax return is 12 months after the end of the accounting period it covers",
+     "char_start": 1114,
+     "node_id": "deadlines",
+     "heading": "Deadlines"
     }
    ],
    "required_sections": [
-    "context"
+    "deadlines"
    ],
-   "expected_fact": "54 packages"
+   "expected_fact": "12 months after the end of the accounting period",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q10",
-   "doc_id": "adr-0009-sqlite-memory",
-   "cs_doc_id": "doc_2b074f8e0251d9c8",
-   "format": "html",
+   "doc_id": "govuk-company-tax-returns",
+   "cs_doc_id": "doc_512e881eb57ce2d8",
+   "format": "docx",
    "length_bucket": "short",
-   "doc_tokens": 1085,
+   "doc_tokens": 781,
    "type": "factual",
-   "question": "Which embedding model is the default for memory?",
+   "question": "When is the Corporation Tax bill usually due?",
    "gold_evidence_spans": [
     {
-     "text": "the same `all-MiniLM-L6-v2` that ChromaDB uses today",
-     "char_start": 2018,
-     "node_id": "decision",
-     "heading": "Decision"
+     "text": "It’s usually 9 months and one day after the end of the accounting period",
+     "char_start": 1344,
+     "node_id": "deadlines",
+     "heading": "Deadlines"
     }
    ],
    "required_sections": [
-    "decision"
+    "deadlines"
    ],
-   "expected_fact": "all-MiniLM-L6-v2"
+   "expected_fact": "9 months and one day after the end of the accounting period",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q11",
-   "doc_id": "adr-0009-sqlite-memory",
-   "cs_doc_id": "doc_2b074f8e0251d9c8",
-   "format": "html",
+   "doc_id": "govuk-company-tax-returns",
+   "cs_doc_id": "doc_512e881eb57ce2d8",
+   "format": "docx",
    "length_bucket": "short",
-   "doc_tokens": 1085,
+   "doc_tokens": 781,
    "type": "factual",
-   "question": "Which SQLite structures are used for keyword and vector search?",
+   "question": "What is the penalty for filing one day late?",
    "gold_evidence_spans": [
     {
-     "text": "FTS5 for keywords, which exists, and `sqlite-vec` for vectors",
-     "char_start": 1742,
-     "node_id": "decision",
-     "heading": "Decision"
+     "text": "1 day | £200",
+     "char_start": 1590,
+     "node_id": "penalties-for-late-filing",
+     "heading": "Penalties for late filing"
     }
    ],
    "required_sections": [
-    "decision"
+    "penalties-for-late-filing"
    ],
-   "expected_fact": "FTS5 for keywords and sqlite-vec for vectors"
+   "expected_fact": "£200",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q12",
-   "doc_id": "adr-0009-sqlite-memory",
-   "cs_doc_id": "doc_2b074f8e0251d9c8",
-   "format": "html",
+   "doc_id": "govuk-company-tax-returns",
+   "cs_doc_id": "doc_512e881eb57ce2d8",
+   "format": "docx",
    "length_bucket": "short",
-   "doc_tokens": 1085,
-   "type": "multi_section",
-   "question": "What security advisories affect ChromaDB 1.5.9, and what is the negative consequence of the decision?",
+   "doc_tokens": 781,
+   "type": "factual",
+   "question": "What happens to the £200 penalties if a return is late 3 times in a row?",
    "gold_evidence_spans": [
     {
-     "text": "two critical and two high advisories with no fix",
-     "char_start": 1136,
-     "node_id": "context",
-     "heading": "Context"
-    },
-    {
-     "text": "has keyword-only recall",
-     "char_start": 4253,
-     "node_id": "consequences",
-     "heading": "Consequences"
+     "text": "the £200 penalties are increased to £1000 each",
+     "char_start": 1850,
+     "node_id": "penalties-for-late-filing",
+     "heading": "Penalties for late filing"
     }
    ],
    "required_sections": [
-    "context",
-    "consequences"
+    "penalties-for-late-filing"
    ],
-   "expected_fact": "Two critical and two high advisories; installs without the memory extra get keyword-only recall"
+   "expected_fact": "They increase to £1000 each",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q13",
-   "doc_id": "engineering-testing",
-   "cs_doc_id": "doc_26281cd3ea0e8856",
+   "doc_id": "govuk-company-tax-returns",
+   "cs_doc_id": "doc_512e881eb57ce2d8",
    "format": "docx",
    "length_bucket": "short",
-   "doc_tokens": 1101,
-   "type": "factual",
-   "question": "How many test files are in tests/ today?",
+   "doc_tokens": 781,
+   "type": "multi_section",
+   "question": "Can you appeal a tax determination, and what must you do before appealing a late filing penalty?",
    "gold_evidence_spans": [
     {
-     "text": "Today the 332 test files sit side by side in tests/",
-     "char_start": 1378,
-     "node_id": "layout",
-     "heading": "Layout"
+     "text": "This is called a ‘tax determination’. You cannot appeal against it.",
+     "char_start": 2064,
+     "node_id": "if-your-tax-return-is-more-than-6-months-late",
+     "heading": "If your tax return is more than 6 months late"
+    },
+    {
+     "text": "You must file your Company Tax Return before appealing your late filing penalty.",
+     "char_start": 2525,
+     "node_id": "appeals",
+     "heading": "Appeals"
     }
    ],
    "required_sections": [
-    "layout"
+    "if-your-tax-return-is-more-than-6-months-late",
+    "appeals"
    ],
-   "expected_fact": "332 test files"
+   "expected_fact": "No; file the Company Tax Return first",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q14",
-   "doc_id": "engineering-testing",
-   "cs_doc_id": "doc_26281cd3ea0e8856",
-   "format": "docx",
+   "doc_id": "pep-0020-zen-of-python",
+   "cs_doc_id": "doc_d365c1e1a4a871b9",
+   "format": "pdf",
    "length_bucket": "short",
-   "doc_tokens": 1101,
+   "doc_tokens": 311,
    "type": "factual",
-   "question": "What must never be patched over a package with a compiled extension?",
+   "question": "How many aphorisms does the Zen of Python have, and how many are written down?",
    "gold_evidence_spans": [
     {
-     "text": "over a package with a compiled extension, such as tokenizers",
-     "char_start": 3775,
-     "node_id": "fakes-and-mocks",
-     "heading": "Fakes and mocks"
+     "text": "into 20 aphorisms, only 19 of which have been written down",
+     "char_start": 256,
+     "node_id": "abstract",
+     "heading": "Abstract"
     }
    ],
    "required_sections": [
-    "fakes-and-mocks"
+    "abstract"
    ],
-   "expected_fact": "sys.modules via patch.dict"
+   "expected_fact": "20 aphorisms, 19 written down",
+   "domain": "Python language standards"
   },
   {
    "id": "q15",
-   "doc_id": "engineering-testing",
-   "cs_doc_id": "doc_26281cd3ea0e8856",
-   "format": "docx",
+   "doc_id": "pep-0020-zen-of-python",
+   "cs_doc_id": "doc_d365c1e1a4a871b9",
+   "format": "pdf",
    "length_bucket": "short",
-   "doc_tokens": 1101,
+   "doc_tokens": 311,
    "type": "factual",
-   "question": "When does the coverage run fail?",
+   "question": "How do you show the Zen of Python as an Easter egg?",
    "gold_evidence_spans": [
     {
-     "text": "fails when the total is below the floor in [tool.coverage.report] in pyproject.toml",
-     "char_start": 3914,
-     "node_id": "coverage",
-     "heading": "Coverage"
+     "text": ">>> import this",
+     "char_start": 1196,
+     "node_id": "easter-egg",
+     "heading": "Easter Egg"
     }
    ],
    "required_sections": [
-    "coverage"
+    "easter-egg"
    ],
-   "expected_fact": "When total line coverage is below the floor in pyproject.toml"
+   "expected_fact": "import this",
+   "domain": "Python language standards"
   },
   {
    "id": "q16",
-   "doc_id": "engineering-testing",
-   "cs_doc_id": "doc_26281cd3ea0e8856",
-   "format": "docx",
+   "doc_id": "pep-0020-zen-of-python",
+   "cs_doc_id": "doc_d365c1e1a4a871b9",
+   "format": "pdf",
    "length_bucket": "short",
-   "doc_tokens": 1101,
-   "type": "multi_section",
-   "question": "What do the AGENTS.md rules say about tests, and what should a test assert?",
+   "doc_tokens": 311,
+   "type": "factual",
+   "question": "Under what thread was the Zen of Python originally posted?",
    "gold_evidence_spans": [
     {
-     "text": "never weaken a test to get to green",
-     "char_start": 104,
-     "node_id": "tests",
-     "heading": "Tests"
-    },
-    {
-     "text": "assert what a caller can observe",
-     "char_start": 2274,
-     "node_id": "writing-a-test",
-     "heading": "Writing a test"
+     "text": "under a thread called “The Way of Python”",
+     "char_start": 1289,
+     "node_id": "references",
+     "heading": "References"
     }
    ],
    "required_sections": [
-    "tests",
-    "writing-a-test"
+    "references"
    ],
-   "expected_fact": "Never weaken a test to get green; assert caller-observable behaviour"
+   "expected_fact": "The Way of Python",
+   "domain": "Python language standards"
   },
   {
    "id": "q17",
-   "doc_id": "engineering-api",
-   "cs_doc_id": "doc_980d109445ea3cd7",
+   "doc_id": "pep-0020-zen-of-python",
+   "cs_doc_id": "doc_d365c1e1a4a871b9",
    "format": "pdf",
    "length_bucket": "short",
-   "doc_tokens": 1016,
-   "type": "factual",
-   "question": "How many places raise HTTPException today?",
+   "doc_tokens": 311,
+   "type": "multi_section",
+   "question": "Who channels the guiding principles, and what does the Zen say about errors?",
    "gold_evidence_spans": [
     {
-     "text": "Today 46 places raise HTTPException",
-     "char_start": 2921,
-     "node_id": "errors",
-     "heading": "Errors"
+     "text": "Tim Peters succinctly channels",
+     "char_start": 175,
+     "node_id": "abstract",
+     "heading": "Abstract"
+    },
+    {
+     "text": "Errors should never pass silently.",
+     "char_start": 649,
+     "node_id": "the-zen-of-python",
+     "heading": "The Zen of Python"
     }
    ],
    "required_sections": [
-    "errors"
+    "abstract",
+    "the-zen-of-python"
    ],
-   "expected_fact": "46 places"
+   "expected_fact": "Tim Peters; errors should never pass silently",
+   "domain": "Python language standards"
   },
   {
    "id": "q18",
-   "doc_id": "engineering-api",
-   "cs_doc_id": "doc_980d109445ea3cd7",
-   "format": "pdf",
-   "length_bucket": "short",
-   "doc_tokens": 1016,
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 4274,
    "type": "factual",
-   "question": "How are blocking engine calls run in handlers?",
+   "question": "Which version number is incremented for backward compatible bug fixes?",
    "gold_evidence_spans": [
     {
-     "text": "Blocking engine calls run through anyio.to_thread.run_sync",
-     "char_start": 2163,
-     "node_id": "handlers-stay-thin",
-     "heading": "Handlers stay thin"
+     "text": "PATCH version when you make backward compatible bug fixes",
+     "char_start": 271,
+     "node_id": "summary",
+     "heading": "Summary"
     }
    ],
    "required_sections": [
-    "handlers-stay-thin"
+    "summary"
    ],
-   "expected_fact": "Through anyio.to_thread.run_sync"
+   "expected_fact": "PATCH",
+   "domain": "release engineering"
   },
   {
    "id": "q19",
-   "doc_id": "engineering-api",
-   "cs_doc_id": "doc_980d109445ea3cd7",
-   "format": "pdf",
-   "length_bucket": "short",
-   "doc_tokens": 1016,
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 4274,
    "type": "factual",
-   "question": "Which file is the contract between the gateway and its callers?",
+   "question": "What is the simplest starting version for initial development?",
    "gold_evidence_spans": [
     {
-     "text": "The OpenAPI file in openapi/hachi-openapi.json is the contract",
-     "char_start": 269,
-     "node_id": "the-contract",
-     "heading": "The contract"
+     "text": "start your initial development release at 0.1.0",
+     "char_start": 11386,
+     "node_id": "how-should-i-deal-with-revisions-in-the-0-y-z-in",
+     "heading": "How should I deal with revisions in the 0.y.z initial development phase?"
     }
    ],
    "required_sections": [
-    "the-contract"
+    "how-should-i-deal-with-revisions-in-the-0-y-z-in"
    ],
-   "expected_fact": "openapi/hachi-openapi.json"
+   "expected_fact": "0.1.0",
+   "domain": "release engineering"
   },
   {
    "id": "q20",
-   "doc_id": "engineering-api",
-   "cs_doc_id": "doc_980d109445ea3cd7",
-   "format": "pdf",
-   "length_bucket": "short",
-   "doc_tokens": 1016,
-   "type": "multi_section",
-   "question": "How are breaking changes versioned, and how are paths named?",
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
+   "format": "markdown",
+   "length_bucket": "medium",
+   "doc_tokens": 4274,
+   "type": "factual",
+   "question": "Is v1.2.3 a semantic version?",
    "gold_evidence_spans": [
     {
-     "text": "A breaking change to a /api/v1 route goes in a new version",
-     "char_start": 3360,
-     "node_id": "versions",
-     "heading": "Versions"
-    },
-    {
-     "text": "Paths are plural nouns in lowercase",
-     "char_start": 4020,
-     "node_id": "naming",
-     "heading": "Naming"
+     "text": "No, \"v1.2.3\" is not a semantic version",
+     "char_start": 15723,
+     "node_id": "is-v1-2-3-a-semantic-version",
+     "heading": "Is \"v1.2.3\" a semantic version?"
     }
    ],
    "required_sections": [
-    "versions",
-    "naming"
+    "is-v1-2-3-a-semantic-version"
    ],
-   "expected_fact": "Breaking changes go in a new version; paths are lowercase plural nouns"
+   "expected_fact": "No",
+   "domain": "release engineering"
   },
   {
    "id": "q21",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
+   "doc_tokens": 4274,
    "type": "factual",
-   "question": "Which Python version is needed to install from source?",
+   "question": "Does SemVer limit the size of the version string?",
    "gold_evidence_spans": [
     {
-     "text": "You need Python 3.11 or newer",
-     "char_start": 2581,
-     "node_id": "from-source",
-     "heading": "From source"
+     "text": "A 255 character version string is probably an overkill",
+     "char_start": 15538,
+     "node_id": "does-semver-have-a-size-limit-on-the-version-str",
+     "heading": "Does SemVer have a size limit on the version string?"
     }
    ],
    "required_sections": [
-    "from-source"
+    "does-semver-have-a-size-limit-on-the-version-str"
    ],
-   "expected_fact": "Python 3.11 or newer"
+   "expected_fact": "No, but 255 characters is probably overkill",
+   "domain": "release engineering"
   },
   {
    "id": "q22",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
+   "doc_tokens": 4274,
    "type": "factual",
-   "question": "What permission tiers exist?",
+   "question": "Is build metadata considered when determining version precedence?",
    "gold_evidence_spans": [
     {
-     "text": "Permission tiers: `sandbox`, `guided`, and `unrestricted`",
-     "char_start": 7922,
-     "node_id": "safety",
-     "heading": "Safety"
+     "text": "Build metadata MUST be ignored when determining",
+     "char_start": 5425,
+     "node_id": "semantic-versioning-specification-semver",
+     "heading": "Semantic Versioning Specification (SemVer)"
     }
    ],
    "required_sections": [
-    "safety"
+    "semantic-versioning-specification-semver"
    ],
-   "expected_fact": "sandbox, guided and unrestricted"
+   "expected_fact": "No, it must be ignored",
+   "domain": "release engineering"
   },
   {
    "id": "q23",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
+   "doc_tokens": 4274,
    "type": "factual",
-   "question": "Which gateway paths skip authentication?",
+   "question": "Who originally authored the Semantic Versioning specification?",
    "gold_evidence_spans": [
     {
-     "text": "and the OAuth callback skip auth",
-     "char_start": 9606,
-     "node_id": "security",
-     "heading": "Security"
+     "text": "The Semantic Versioning specification was originally authored by",
+     "char_start": 17101,
+     "node_id": "about",
+     "heading": "About"
     }
    ],
    "required_sections": [
-    "security"
+    "about"
    ],
-   "expected_fact": "/, /health, /readiness and the OAuth callback"
+   "expected_fact": "Tom Preston-Werner",
+   "domain": "release engineering"
   },
   {
    "id": "q24",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "semver-2.0.0",
+   "cs_doc_id": "doc_33ebae1a97845991",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
-   "type": "factual",
-   "question": "Why was Apache-2.0 chosen over MIT?",
+   "doc_tokens": 4274,
+   "type": "multi_section",
+   "question": "What should you do after accidentally releasing a breaking change as a minor version, and when must the minor version be incremented for deprecations?",
    "gold_evidence_spans": [
     {
-     "text": "We chose it over MIT for its patent grant (section 3)",
-     "char_start": 11750,
-     "node_id": "license",
-     "heading": "License"
+     "text": "release a new patch version that corrects the problem and restores backward compatibility",
+     "char_start": 13298,
+     "node_id": "what-do-i-do-if-i-accidentally-release-a-backwar",
+     "heading": "What do I do if I accidentally release a backward incompatible change as a minor version?"
+    },
+    {
+     "text": "incremented if any public API functionality is marked as deprecated",
+     "char_start": 3978,
+     "node_id": "semantic-versioning-specification-semver",
+     "heading": "Semantic Versioning Specification (SemVer)"
     }
    ],
    "required_sections": [
-    "license"
+    "what-do-i-do-if-i-accidentally-release-a-backwar",
+    "semantic-versioning-specification-semver"
    ],
-   "expected_fact": "Patent grant and withheld trademark rights"
+   "expected_fact": "Release a corrective patch; increment minor when functionality is deprecated",
+   "domain": "release engineering"
   },
   {
    "id": "q25",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
+   "doc_tokens": 2332,
    "type": "factual",
-   "question": "What is the easiest first contribution?",
+   "question": "Which SemVer release does a fix commit correspond to?",
    "gold_evidence_spans": [
     {
-     "text": "is the easiest first contribution: about 30 lines, no Python",
-     "char_start": 11213,
-     "node_id": "contributing",
-     "heading": "Contributing"
+     "text": "`fix` type commits should be translated to `PATCH` releases",
+     "char_start": 8093,
+     "node_id": "how-does-this-relate-to-semver",
+     "heading": "How does this relate to SemVer?"
     }
    ],
    "required_sections": [
-    "contributing"
+    "how-does-this-relate-to-semver"
    ],
-   "expected_fact": "A new .og skill, about 30 lines"
+   "expected_fact": "PATCH",
+   "domain": "release engineering"
   },
   {
    "id": "q26",
-   "doc_id": "hachi-readme",
-   "cs_doc_id": "doc_7646c28aa63bd8f5",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2982,
-   "type": "multi_section",
-   "question": "How many tokens does the routing index cost, and below what library size is a cached prompt just as cheap?",
+   "doc_tokens": 2332,
+   "type": "factual",
+   "question": "Should commit types be uppercase or lowercase?",
    "gold_evidence_spans": [
     {
-     "text": "a routing index the agent can read for about 30 tokens",
-     "char_start": 4061,
-     "node_id": "the-og-format",
-     "heading": "The .og format"
-    },
-    {
-     "text": "Below about 30,000 tokens of skills, a cached prompt that holds every skill costs about the same",
-     "char_start": 5591,
-     "node_id": "token-use",
-     "heading": "Token use"
+     "text": "Any casing may be used, but it's best to be consistent.",
+     "char_start": 7172,
+     "node_id": "are-the-types-in-the-commit-title-uppercase-or-l",
+     "heading": "Are the types in the commit title uppercase or lowercase?"
     }
    ],
    "required_sections": [
-    "the-og-format",
-    "token-use"
+    "are-the-types-in-the-commit-title-uppercase-or-l"
    ],
-   "expected_fact": "About 30 tokens; below about 30,000 tokens of skills"
+   "expected_fact": "Any casing, consistently",
+   "domain": "release engineering"
   },
   {
    "id": "q27",
-   "doc_id": "style-guide",
-   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2553,
+   "doc_tokens": 2332,
    "type": "factual",
-   "question": "How long may a commit header be?",
+   "question": "What should you do if a commit conforms to more than one type?",
    "gold_evidence_spans": [
     {
-     "text": "Keep the header to 72 characters, in the imperative mood, with no period at the end",
-     "char_start": 7712,
-     "node_id": "commit-messages-and-pull-requests",
-     "heading": "Commit messages and pull requests"
+     "text": "Go back and make multiple commits whenever possible.",
+     "char_start": 7308,
+     "node_id": "what-do-i-do-if-the-commit-conforms-to-more-than",
+     "heading": "What do I do if the commit conforms to more than one of the commit types?"
     }
    ],
    "required_sections": [
-    "commit-messages-and-pull-requests"
+    "what-do-i-do-if-the-commit-conforms-to-more-than"
    ],
-   "expected_fact": "72 characters"
+   "expected_fact": "Make multiple commits",
+   "domain": "release engineering"
   },
   {
    "id": "q28",
-   "doc_id": "style-guide",
-   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2553,
+   "doc_tokens": 2332,
    "type": "factual",
-   "question": "What case should headings use?",
+   "question": "How should a wrong commit type be fixed before merging or releasing?",
    "gold_evidence_spans": [
     {
-     "text": "Use sentence case for headings: capitalize the first word and proper nouns only",
-     "char_start": 5197,
-     "node_id": "markdown",
-     "heading": "Markdown"
+     "text": "we recommend using `git rebase -i` to edit the commit history",
+     "char_start": 8788,
+     "node_id": "when-you-used-a-type-that-s-of-the-spec-but-not",
+     "heading": "When you used a type that's of the spec but not the correct type, e.g. fix instead of feat"
     }
    ],
    "required_sections": [
-    "markdown"
+    "when-you-used-a-type-that-s-of-the-spec-but-not"
    ],
-   "expected_fact": "Sentence case"
+   "expected_fact": "git rebase -i",
+   "domain": "release engineering"
   },
   {
    "id": "q29",
-   "doc_id": "style-guide",
-   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2553,
+   "doc_tokens": 2332,
    "type": "factual",
-   "question": "Is a hyphen acceptable in a number range?",
+   "question": "What must a footer token use in place of whitespace?",
    "gold_evidence_spans": [
     {
-     "text": "An unspaced en dash or a hyphen in a number range, such as 2-3, is fine",
-     "char_start": 4996,
-     "node_id": "punctuation",
-     "heading": "Punctuation"
+     "text": "A footer's token MUST use `-` in place of whitespace characters",
+     "char_start": 5020,
+     "node_id": "specification",
+     "heading": "Specification"
     }
    ],
    "required_sections": [
-    "punctuation"
+    "specification"
    ],
-   "expected_fact": "Yes, e.g. 2-3"
+   "expected_fact": "A hyphen",
+   "domain": "release engineering"
   },
   {
    "id": "q30",
-   "doc_id": "style-guide",
-   "cs_doc_id": "doc_0b8f270670a1a09e",
+   "doc_id": "conventional-commits-1.0.0",
+   "cs_doc_id": "doc_d6722931fea23dae",
    "format": "markdown",
    "length_bucket": "medium",
-   "doc_tokens": 2553,
-   "type": "factual",
-   "question": "Which script checks prose style?",
+   "doc_tokens": 2332,
+   "type": "multi_section",
+   "question": "Which type is recommended for reverts, and what is the example commit message with a scope?",
    "gold_evidence_spans": [
     {
-     "text": "uv run python scripts/check_prose.py",
-     "char_start": 8770,
-     "node_id": "the-check",
-     "heading": "The check"
+     "text": "One recommendation is to use the `revert` type",
+     "char_start": 10083,
+     "node_id": "how-does-conventional-commits-handle-revert-comm",
+     "heading": "How does Conventional Commits handle revert commits?"
+    },
+    {
+     "text": "feat(lang): add Polish language",
+     "char_start": 3058,
+     "node_id": "commit-message-with-scope",
+     "heading": "Commit message with scope"
     }
    ],
    "required_sections": [
-    "the-check"
+    "how-does-conventional-commits-handle-revert-comm",
+    "commit-message-with-scope"
    ],
-   "expected_fact": "scripts/check_prose.py"
+   "expected_fact": "revert; feat(lang): add Polish language",
+   "domain": "release engineering"
   },
   {
    "id": "q31",
-   "doc_id": "style-guide",
-   "cs_doc_id": "doc_0b8f270670a1a09e",
-   "format": "markdown",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
+   "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 2553,
-   "type": "multi_section",
-   "question": "Where does history belong instead of comments, and what format do commit headers follow?",
+   "doc_tokens": 2755,
+   "type": "factual",
+   "question": "How much does it cost to file a confirmation statement online and by post?",
    "gold_evidence_spans": [
     {
-     "text": "History belongs in git, in the bug bank, and in ADRs",
-     "char_start": 7062,
-     "node_id": "docstrings-and-comments",
-     "heading": "Docstrings and comments"
-    },
-    {
-     "text": "Commit headers follow Conventional Commits",
-     "char_start": 7528,
-     "node_id": "commit-messages-and-pull-requests",
-     "heading": "Commit messages and pull requests"
+     "text": "It costs £50 to file your confirmation statement online, and £110 by post.",
+     "char_start": 11612,
+     "node_id": "file-your-confirmation-statement",
+     "heading": "File your confirmation statement"
     }
    ],
    "required_sections": [
-    "docstrings-and-comments",
-    "commit-messages-and-pull-requests"
+    "file-your-confirmation-statement"
    ],
-   "expected_fact": "Git, bug bank and ADRs; Conventional Commits"
+   "expected_fact": "£50 online, £110 by post",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q32",
-   "doc_id": "architecture-overview",
-   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
    "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3049,
+   "doc_tokens": 2755,
    "type": "factual",
-   "question": "How are memory writes performed?",
+   "question": "Above what amount may shareholders have to pay Income Tax on dividends?",
    "gold_evidence_spans": [
     {
-     "text": "Memory writes go through the jobs queue",
-     "char_start": 4899,
-     "node_id": "memory-src-hachi-core",
-     "heading": "Memory (src/hachi/core/)"
+     "text": "shareholders may have to pay Income Tax if they’re over £500",
+     "char_start": 2620,
+     "node_id": "tax-on-dividends",
+     "heading": "Tax on dividends"
     }
    ],
    "required_sections": [
-    "memory-src-hachi-core"
+    "tax-on-dividends"
    ],
-   "expected_fact": "Through the jobs queue, never inline"
+   "expected_fact": "£500",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q33",
-   "doc_id": "architecture-overview",
-   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
    "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3049,
+   "doc_tokens": 2755,
    "type": "factual",
-   "question": "What naming pattern do runtime events follow?",
+   "question": "What shareholding makes someone a person with significant control?",
    "gold_evidence_spans": [
     {
-     "text": "tool.call.started",
-     "char_start": 6252,
-     "node_id": "runtime-events-src-hachi-core-events-taxonomy-py",
-     "heading": "Runtime events (src/hachi/core/events/taxonomy.py)"
+     "text": "has more than 25% shares or voting rights in your company",
+     "char_start": 3636,
+     "node_id": "reporting-people-with-significant-control",
+     "heading": "Reporting ‘people with significant control’"
     }
    ],
    "required_sections": [
-    "runtime-events-src-hachi-core-events-taxonomy-py"
+    "reporting-people-with-significant-control"
    ],
-   "expected_fact": "<domain>.<noun>.<verb>, e.g. tool.call.started"
+   "expected_fact": "More than 25% of shares or voting rights",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q34",
-   "doc_id": "architecture-overview",
-   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
    "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3049,
+   "doc_tokens": 2755,
    "type": "factual",
-   "question": "Which command starts the gateway standalone and on what port?",
+   "question": "How long must company records be kept?",
    "gold_evidence_spans": [
     {
-     "text": "--host 127.0.0.1 --port 8787 --runtime",
-     "char_start": 7139,
-     "node_id": "gateway-rest-api-src-hachi-gateway-fastapiapp-py",
-     "heading": "Gateway / REST API (src/hachi/gateway/fastapiapp.py)"
+     "text": "You must keep records for 6 years from the end of the last company financial year they relate to",
+     "char_start": 9139,
+     "node_id": "how-long-to-keep-records",
+     "heading": "How long to keep records"
     }
    ],
    "required_sections": [
-    "gateway-rest-api-src-hachi-gateway-fastapiapp-py"
+    "how-long-to-keep-records"
    ],
-   "expected_fact": "Port 8787"
+   "expected_fact": "6 years",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q35",
-   "doc_id": "architecture-overview",
-   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
    "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3049,
+   "doc_tokens": 2755,
    "type": "factual",
-   "question": "Where are the frontend TypeScript API types generated?",
+   "question": "Do you need to display a company sign at home?",
    "gold_evidence_spans": [
     {
-     "text": "frontend/src/lib/data/schema.d.ts",
-     "char_start": 7259,
-     "node_id": "frontend-contract",
-     "heading": "Frontend contract"
+     "text": "If you’re running your business from home, you do not need to display a sign there.",
+     "char_start": 12737,
+     "node_id": "signs",
+     "heading": "Signs"
     }
    ],
    "required_sections": [
-    "frontend-contract"
+    "signs"
    ],
-   "expected_fact": "frontend/src/lib/data/schema.d.ts"
+   "expected_fact": "No",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q36",
-   "doc_id": "architecture-overview",
-   "cs_doc_id": "doc_81f7ba691752e6f8",
+   "doc_id": "govuk-running-a-limited-company",
+   "cs_doc_id": "doc_88e04183fbe7c569",
    "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3049,
+   "doc_tokens": 2755,
    "type": "multi_section",
-   "question": "How does the TUI consume events, and where do sub-agent results return?",
+   "question": "What is a directors’ loan, and which director changes must be reported within 14 days?",
    "gold_evidence_spans": [
     {
-     "text": "The TUI and gateway consume these via `RuntimeReadModels`",
-     "char_start": 6320,
-     "node_id": "runtime-events-src-hachi-core-events-taxonomy-py",
-     "heading": "Runtime events (src/hachi/core/events/taxonomy.py)"
+     "text": "it’s called a ‘directors’ loan’",
+     "char_start": 2799,
+     "node_id": "directors-loans",
+     "heading": "Directors’ loans"
     },
     {
-     "text": "Results return via `delegation_log` in `MemoryVault`",
-     "char_start": 5786,
-     "node_id": "sub-agent-delegation-src-hachi-core-agent-subage",
-     "heading": "Sub-agent delegation (src/hachi/core/agent/subagent.py)"
+     "text": "directors or their personal details, like their address",
+     "char_start": 3300,
+     "node_id": "reporting-directors-and-company-secretaries",
+     "heading": "Reporting directors and company secretaries"
     }
    ],
    "required_sections": [
-    "runtime-events-src-hachi-core-events-taxonomy-py",
-    "sub-agent-delegation-src-hachi-core-agent-subage"
+    "directors-loans",
+    "reporting-directors-and-company-secretaries"
    ],
-   "expected_fact": "Via RuntimeReadModels; results return via delegation_log in MemoryVault"
+   "expected_fact": "Money taken out beyond what was put in; changes to directors or their details",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q37",
-   "doc_id": "engineering-structure",
-   "cs_doc_id": "doc_5f8e501fa7da1602",
-   "format": "docx",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
    "length_bucket": "medium",
-   "doc_tokens": 3382,
+   "doc_tokens": 3322,
    "type": "factual",
-   "question": "What is the maximum length of a source file?",
+   "question": "What does SQLite compete with?",
    "gold_evidence_spans": [
     {
-     "text": "A source file has at most 600 lines, including comments and docstrings",
-     "char_start": 10392,
-     "node_id": "file-and-function-size",
-     "heading": "File and function size"
-    }
-   ],
-   "required_sections": [
-    "file-and-function-size"
-   ],
-   "expected_fact": "600 lines"
-  },
-  {
-   "id": "q38",
-   "doc_id": "engineering-structure",
-   "cs_doc_id": "doc_5f8e501fa7da1602",
-   "format": "docx",
-   "length_bucket": "medium",
-   "doc_tokens": 3382,
-   "type": "factual",
-   "question": "How long should a frontend component file be?",
-   "gold_evidence_spans": [
-    {
-     "text": "A frontend component file should stay under 250 lines",
-     "char_start": 10464,
-     "node_id": "file-and-function-size",
-     "heading": "File and function size"
-    }
-   ],
-   "required_sections": [
-    "file-and-function-size"
-   ],
-   "expected_fact": "Under 250 lines"
-  },
-  {
-   "id": "q39",
-   "doc_id": "engineering-structure",
-   "cs_doc_id": "doc_5f8e501fa7da1602",
-   "format": "docx",
-   "length_bucket": "medium",
-   "doc_tokens": 3382,
-   "type": "factual",
-   "question": "Which layers may a layer import?",
-   "gold_evidence_spans": [
-    {
-     "text": "A layer may import the layers below it, never the ones above",
-     "char_start": 2221,
-     "node_id": "layers",
-     "heading": "Layers"
-    }
-   ],
-   "required_sections": [
-    "layers"
-   ],
-   "expected_fact": "Only the layers below it"
-  },
-  {
-   "id": "q40",
-   "doc_id": "engineering-structure",
-   "cs_doc_id": "doc_5f8e501fa7da1602",
-   "format": "docx",
-   "length_bucket": "medium",
-   "doc_tokens": 3382,
-   "type": "factual",
-   "question": "What enforces subpackage public APIs?",
-   "gold_evidence_spans": [
-    {
-     "text": "an import-linter contract in pyproject.toml enforces it",
-     "char_start": 7997,
-     "node_id": "public-apis",
-     "heading": "Public APIs"
-    }
-   ],
-   "required_sections": [
-    "public-apis"
-   ],
-   "expected_fact": "An import-linter contract in pyproject.toml"
-  },
-  {
-   "id": "q41",
-   "doc_id": "engineering-structure",
-   "cs_doc_id": "doc_5f8e501fa7da1602",
-   "format": "docx",
-   "length_bucket": "medium",
-   "doc_tokens": 3382,
-   "type": "multi_section",
-   "question": "What form do registry tables take, and how are functions named?",
-   "gold_evidence_spans": [
-    {
-     "text": "Registry tables are tuples or frozen mappings",
-     "char_start": 12728,
-     "node_id": "extension-points",
-     "heading": "Extension points"
-    },
-    {
-     "text": "Functions and methods are verbs",
-     "char_start": 11697,
-     "node_id": "naming",
-     "heading": "Naming"
-    }
-   ],
-   "required_sections": [
-    "extension-points",
-    "naming"
-   ],
-   "expected_fact": "Tuples or frozen mappings; functions are verbs"
-  },
-  {
-   "id": "q42",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
-   "length_bucket": "medium",
-   "doc_tokens": 2360,
-   "type": "factual",
-   "question": "What savings did the earlier 2026-07-05 run measure?",
-   "gold_evidence_spans": [
-    {
-     "text": "which measured 98.0% savings",
-     "char_start": 563,
+     "text": "SQLite does not compete with client/server databases. SQLite competes with fopen().",
+     "char_start": 509,
      "node_id": "preamble",
-     "heading": "ObjectGraph (.og) token-efficiency benchmark"
+     "heading": "Introduction"
     }
    ],
    "required_sections": [
     "preamble"
    ],
-   "expected_fact": "98.0%"
+   "expected_fact": "fopen()",
+   "domain": "database engineering"
+  },
+  {
+   "id": "q38",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3322,
+   "type": "factual",
+   "question": "Below how many hits per day should a website work fine with SQLite?",
+   "gold_evidence_spans": [
+    {
+     "text": "any site that gets fewer than 100K hits/day should work fine with SQLite",
+     "char_start": 2582,
+     "node_id": "1-situations-where-sqlite-works-well",
+     "heading": "1. Situations Where SQLite Works Well"
+    }
+   ],
+   "required_sections": [
+    "1-situations-where-sqlite-works-well"
+   ],
+   "expected_fact": "100K hits/day",
+   "domain": "database engineering"
+  },
+  {
+   "id": "q39",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3322,
+   "type": "factual",
+   "question": "What is the maximum size of an SQLite database?",
+   "gold_evidence_spans": [
+    {
+     "text": "An SQLite database is limited in size to 281 terabytes",
+     "char_start": 11817,
+     "node_id": "2-situations-where-a-client-server-rdbms-may-wor",
+     "heading": "2. Situations Where A Client/Server RDBMS May Work Better"
+    }
+   ],
+   "required_sections": [
+    "2-situations-where-a-client-server-rdbms-may-wor"
+   ],
+   "expected_fact": "281 terabytes",
+   "domain": "database engineering"
+  },
+  {
+   "id": "q40",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3322,
+   "type": "factual",
+   "question": "How many writers does SQLite allow at once?",
+   "gold_evidence_spans": [
+    {
+     "text": "it will only allow one writer at any instant in time",
+     "char_start": 12404,
+     "node_id": "2-situations-where-a-client-server-rdbms-may-wor",
+     "heading": "2. Situations Where A Client/Server RDBMS May Work Better"
+    }
+   ],
+   "required_sections": [
+    "2-situations-where-a-client-server-rdbms-may-wor"
+   ],
+   "expected_fact": "One",
+   "domain": "database engineering"
+  },
+  {
+   "id": "q41",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3322,
+   "type": "factual",
+   "question": "How many SQL statements per webpage does the SQLite website use?",
+   "gold_evidence_spans": [
+    {
+     "text": "Dynamic content uses about 200 SQL statements per webpage",
+     "char_start": 3045,
+     "node_id": "1-situations-where-sqlite-works-well",
+     "heading": "1. Situations Where SQLite Works Well"
+    }
+   ],
+   "required_sections": [
+    "1-situations-where-sqlite-works-well"
+   ],
+   "expected_fact": "About 200",
+   "domain": "database engineering"
+  },
+  {
+   "id": "q42",
+   "doc_id": "sqlite-when-to-use",
+   "cs_doc_id": "doc_a84c65632c64144e",
+   "format": "html",
+   "length_bucket": "medium",
+   "doc_tokens": 3322,
+   "type": "multi_section",
+   "question": "Why does SQLite suit embedded devices, and what does the checklist say if data is separated from the application by a network?",
+   "gold_evidence_spans": [
+    {
+     "text": "Because an SQLite database requires no administration",
+     "char_start": 688,
+     "node_id": "1-situations-where-sqlite-works-well",
+     "heading": "1. Situations Where SQLite Works Well"
+    },
+    {
+     "text": "Is the data separated from the application by a network? → choose client/server",
+     "char_start": 12838,
+     "node_id": "3-checklist-for-choosing-the-right-database-engi",
+     "heading": "3. Checklist For Choosing The Right Database Engine"
+    }
+   ],
+   "required_sections": [
+    "1-situations-where-sqlite-works-well",
+    "3-checklist-for-choosing-the-right-database-engi"
+   ],
+   "expected_fact": "No administration needed; choose client/server",
+   "domain": "database engineering"
   },
   {
    "id": "q43",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
+   "doc_id": "pep-0257-docstrings",
+   "cs_doc_id": "doc_b627e339e15a85a3",
+   "format": "docx",
    "length_bucket": "medium",
-   "doc_tokens": 2360,
+   "doc_tokens": 2141,
    "type": "factual",
-   "question": "Until when did CI run the benchmark as a blocking job?",
+   "question": "What is a docstring?",
    "gold_evidence_spans": [
     {
-     "text": "CI ran it as a blocking benchmark job until 2026-11-23",
-     "char_start": 7816,
-     "node_id": "enforcement",
-     "heading": "Enforcement"
+     "text": "A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition",
+     "char_start": 1162,
+     "node_id": "what-is-a-docstring",
+     "heading": "What is a Docstring?"
     }
    ],
    "required_sections": [
-    "enforcement"
+    "what-is-a-docstring"
    ],
-   "expected_fact": "2026-11-23"
+   "expected_fact": "A string literal that is the first statement of a module, function, class or method",
+   "domain": "Python language standards"
   },
   {
    "id": "q44",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
+   "doc_id": "pep-0257-docstrings",
+   "cs_doc_id": "doc_b627e339e15a85a3",
+   "format": "docx",
    "length_bucket": "medium",
-   "doc_tokens": 2360,
+   "doc_tokens": 2141,
    "type": "factual",
-   "question": "How often is pass 1 sufficient?",
+   "question": "Why are triple quotes used for one-line docstrings?",
    "gold_evidence_spans": [
     {
-     "text": "Pass 1 sufficient (rank-1 hit) 87.1%",
-     "char_start": 4634,
-     "node_id": "pass-depth-distribution-m7",
-     "heading": "Pass-depth distribution (M7)"
+     "text": "Triple quotes are used even though the string fits on one line",
+     "char_start": 2815,
+     "node_id": "one-line-docstrings",
+     "heading": "One-line Docstrings"
     }
    ],
    "required_sections": [
-    "pass-depth-distribution-m7"
+    "one-line-docstrings"
    ],
-   "expected_fact": "87.1%"
+   "expected_fact": "Triple quotes even on one line, making it easy to expand later",
+   "domain": "Python language standards"
   },
   {
    "id": "q45",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
+   "doc_id": "pep-0257-docstrings",
+   "cs_doc_id": "doc_b627e339e15a85a3",
+   "format": "docx",
    "length_bucket": "medium",
-   "doc_tokens": 2360,
+   "doc_tokens": 2141,
    "type": "factual",
-   "question": "How does the token estimator approximate tokens?",
+   "question": "What do multi-line docstrings consist of?",
    "gold_evidence_spans": [
     {
-     "text": "is a lightweight approximation (chars / 4",
-     "char_start": 5832,
-     "node_id": "token-estimator",
-     "heading": "Token estimator"
+     "text": "consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description",
+     "char_start": 3950,
+     "node_id": "multi-line-docstrings",
+     "heading": "Multi-line Docstrings"
     }
    ],
    "required_sections": [
-    "token-estimator"
+    "multi-line-docstrings"
    ],
-   "expected_fact": "chars / 4"
+   "expected_fact": "Summary line, blank line, elaborate description",
+   "domain": "Python language standards"
   },
   {
    "id": "q46",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
+   "doc_id": "pep-0257-docstrings",
+   "cs_doc_id": "doc_b627e339e15a85a3",
+   "format": "docx",
    "length_bucket": "medium",
-   "doc_tokens": 2360,
+   "doc_tokens": 2141,
    "type": "factual",
-   "question": "Below what savings ratio does the benchmark test fail?",
+   "question": "How much indentation do docstring processing tools strip?",
    "gold_evidence_spans": [
     {
-     "text": "fails if this savings ratio drops below 80%",
-     "char_start": 4129,
-     "node_id": "token-efficiency-m0",
-     "heading": "Token efficiency (M0)"
+     "text": "equal to the minimum indentation of all non-blank lines after the first line",
+     "char_start": 7685,
+     "node_id": "handling-docstring-indentation",
+     "heading": "Handling Docstring Indentation"
     }
    ],
    "required_sections": [
-    "token-efficiency-m0"
+    "handling-docstring-indentation"
    ],
-   "expected_fact": "80%"
+   "expected_fact": "The minimum indentation of non-blank lines after the first",
+   "domain": "Python language standards"
   },
   {
    "id": "q47",
-   "doc_id": "benchmark-reference",
-   "cs_doc_id": "doc_1172a987310239c3",
-   "format": "pdf",
+   "doc_id": "pep-0257-docstrings",
+   "cs_doc_id": "doc_b627e339e15a85a3",
+   "format": "docx",
    "length_bucket": "medium",
-   "doc_tokens": 2360,
+   "doc_tokens": 2141,
    "type": "multi_section",
-   "question": "Below what library size is cached dump-all competitive, and what RTT baseline is assumed?",
+   "question": "Where does the Specification text come from, and what is the aim of the PEP?",
    "gold_evidence_spans": [
     {
-     "text": "a cached dump-all approach is competitive on cost",
-     "char_start": 653,
-     "node_id": "preamble",
-     "heading": "ObjectGraph (.og) token-efficiency benchmark"
+     "text": "The “Specification” text comes mostly verbatim from PEP 8",
+     "char_start": 9689,
+     "node_id": "acknowledgements",
+     "heading": "Acknowledgements"
     },
     {
-     "text": "The 800 ms/pass RTT is a conservative baseline",
-     "char_start": 5592,
-     "node_id": "engine-latency-m4",
-     "heading": "Engine latency (M4)"
+     "text": "The aim of this PEP is to standardize the high-level structure of docstrings",
+     "char_start": 379,
+     "node_id": "rationale",
+     "heading": "Rationale"
     }
    ],
    "required_sections": [
-    "preamble",
-    "engine-latency-m4"
+    "acknowledgements",
+    "rationale"
    ],
-   "expected_fact": "Below ~30k tokens; 800 ms per pass"
+   "expected_fact": "Mostly verbatim from PEP 8; standardise docstring structure",
+   "domain": "Python language standards"
   },
   {
    "id": "q48",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "factual",
-   "question": "How many tokens are wasted reading a 2,000-token file for a 40-token question?",
+   "question": "In which file are build system dependencies stored?",
    "gold_evidence_spans": [
     {
-     "text": "A 2,000 token file read to answer a 40-token question wastes 1,960 tokens",
-     "char_start": 24280,
-     "node_id": "gap-1-no-query-aware-partial-loading",
-     "heading": "Gap 1: No query-aware partial loading"
+     "text": "will be stored in a file named pyproject.toml that is written in the TOML format",
+     "char_start": 5731,
+     "node_id": "file-format",
+     "heading": "File Format"
     }
    ],
    "required_sections": [
-    "gap-1-no-query-aware-partial-loading"
+    "file-format"
    ],
-   "expected_fact": "1,960 tokens"
+   "expected_fact": "pyproject.toml",
+   "domain": "Python language standards"
   },
   {
    "id": "q49",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "factual",
-   "question": "How many LLM calls per node does transpiler stage 2 use?",
+   "question": "Which key is mandatory in the build-system table?",
    "gold_evidence_spans": [
     {
-     "text": "Stage 2 uses exactly one LLM API call per node",
-     "char_start": 42949,
-     "node_id": "stage-2-llm-metadata-generation",
-     "heading": "Stage 2: LLM metadata generation"
+     "text": "Initially only one key of the table will be valid and is mandatory for the table: requires",
+     "char_start": 6745,
+     "node_id": "build-system-table",
+     "heading": "build-system table"
     }
    ],
    "required_sections": [
-    "stage-2-llm-metadata-generation"
+    "build-system-table"
    ],
-   "expected_fact": "Exactly one per node"
+   "expected_fact": "requires",
+   "domain": "Python language standards"
   },
   {
    "id": "q50",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "factual",
-   "question": "What is the 3-pass total cost formula?",
+   "question": "Where would the flit tool store its configuration?",
    "gold_evidence_spans": [
     {
-     "text": "Total Cost = C_index + (N_dense × C_dense) + (N_full × C_full)",
-     "char_start": 34702,
-     "node_id": "the-3-pass-cost-model",
-     "heading": "The 3-pass cost model"
+     "text": "the flit tool would store its configuration in [tool.flit]",
+     "char_start": 8124,
+     "node_id": "tool-table",
+     "heading": "tool table"
     }
    ],
    "required_sections": [
-    "the-3-pass-cost-model"
+    "tool-table"
    ],
-   "expected_fact": "C_index + N_dense*C_dense + N_full*C_full"
+   "expected_fact": "[tool.flit]",
+   "domain": "Python language standards"
   },
   {
    "id": "q51",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "factual",
-   "question": "What must an agent always do for warning nodes?",
+   "question": "How many pages is the YAML specification if printed?",
    "gold_evidence_spans": [
     {
-     "text": "Agent should always read `::full` for warning nodes",
-     "char_start": 19248,
-     "node_id": "warning",
-     "heading": "::warning"
+     "text": "86 pages if printed on letter-sized paper",
+     "char_start": 12555,
+     "node_id": "yaml",
+     "heading": "YAML"
     }
    ],
    "required_sections": [
-    "warning"
+    "yaml"
    ],
-   "expected_fact": "Always read ::full"
+   "expected_fact": "86 pages",
+   "domain": "Python language standards"
   },
   {
    "id": "q52",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "factual",
-   "question": "How many tokens does reading only the changelog cost?",
+   "question": "Which alternative name was proposed for the build-system table?",
    "gold_evidence_spans": [
     {
-     "text": "read only the changelog (30 tokens)",
-     "char_start": 29006,
-     "node_id": "gap-5-no-diff-loading-for-updated-files",
-     "heading": "Gap 5: No diff-loading for updated files"
+     "text": "Another name proposed for the [build-system] table was [build].",
+     "char_start": 10054,
+     "node_id": "other-table-names",
+     "heading": "Other table names"
     }
    ],
    "required_sections": [
-    "gap-5-no-diff-loading-for-updated-files"
+    "other-table-names"
    ],
-   "expected_fact": "30 tokens"
+   "expected_fact": "[build]",
+   "domain": "Python language standards"
   },
   {
    "id": "q53",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
-   "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_id": "pep-0518-build-requirements",
+   "cs_doc_id": "doc_eed4cbfe498b3158",
+   "format": "pdf",
+   "length_bucket": "medium",
+   "doc_tokens": 3987,
    "type": "multi_section",
-   "question": "How many gaps were identified, and what does an example assertion check?",
+   "question": "What was the most reasonable alternative file name, and what happened to JSON as a format?",
    "gold_evidence_spans": [
     {
-     "text": "we identified 8 fundamental gaps",
-     "char_start": 9025,
-     "node_id": "the-8-critical-gaps",
-     "heading": "The 8 critical gaps"
+     "text": "pysettings.toml : Most reasonable alternative.",
+     "char_start": 16681,
+     "node_id": "other-file-names",
+     "heading": "Other file names"
     },
     {
-     "text": "check: command 'python --version' matches",
-     "char_start": 22204,
-     "node_id": "assertion-executable-validation",
-     "heading": "::assertion: executable validation"
+     "text": "The JSON format [6] was initially considered but quickly rejected.",
+     "char_start": 11963,
+     "node_id": "json",
+     "heading": "JSON"
     }
    ],
    "required_sections": [
-    "the-8-critical-gaps",
-    "assertion-executable-validation"
+    "other-file-names",
+    "json"
    ],
-   "expected_fact": "8 gaps; python --version matches Python 3.1x"
+   "expected_fact": "pysettings.toml; JSON was quickly rejected",
+   "domain": "Python language standards"
   },
   {
    "id": "q54",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
    "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "What bounds the parser's I/O cost?",
+   "question": "How many spaces should be used per indentation level?",
    "gold_evidence_spans": [
     {
-     "text": "the I/O cost is identically bounded to a single sequential read",
-     "char_start": 53804,
-     "node_id": "the-lexical-parser-parser-py",
-     "heading": "The lexical parser (parser.py)"
+     "text": "Use 4 spaces per indentation level.",
+     "char_start": 2536,
+     "node_id": "indentation",
+     "heading": "Indentation"
     }
    ],
    "required_sections": [
-    "the-lexical-parser-parser-py"
+    "indentation"
    ],
-   "expected_fact": "A single sequential read"
+   "expected_fact": "4 spaces",
+   "domain": "Python language standards"
   },
   {
    "id": "q55",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "Below what width does the inspector auto-hide?",
+   "question": "What is the maximum line length for code?",
    "gold_evidence_spans": [
     {
-     "text": "It auto-hides below 90 cols",
-     "char_start": 5657,
-     "node_id": "frame-anatomy",
-     "heading": "Frame anatomy"
+     "text": "Limit all lines to a maximum of 79 characters.",
+     "char_start": 5986,
+     "node_id": "maximum-line-length",
+     "heading": "Maximum Line Length"
     }
    ],
    "required_sections": [
-    "frame-anatomy"
+    "maximum-line-length"
    ],
-   "expected_fact": "90 columns"
+   "expected_fact": "79 characters",
+   "domain": "Python language standards"
   },
   {
    "id": "q56",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "How does the Tasks view show a job that failed at max retries?",
+   "question": "What line length applies to docstrings and comments?",
    "gold_evidence_spans": [
     {
-     "text": "a failed job at max retries (3/3) shows the error inline",
-     "char_start": 21433,
-     "node_id": "tasks-gt-work-queue",
-     "heading": "Tasks (gt): Work queue"
+     "text": "the line length should be limited to 72 characters",
+     "char_start": 6127,
+     "node_id": "maximum-line-length",
+     "heading": "Maximum Line Length"
     }
    ],
    "required_sections": [
-    "tasks-gt-work-queue"
+    "maximum-line-length"
    ],
-   "expected_fact": "Shows the error inline at 3/3 with one-key R to re-enqueue"
+   "expected_fact": "72 characters",
+   "domain": "Python language standards"
   },
   {
    "id": "q57",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "What stale badges drive the prune-unused-skills workflow?",
+   "question": "How many blank lines surround top-level function and class definitions?",
    "gold_evidence_spans": [
     {
-     "text": "Stale badges (30d/90d/never)",
-     "char_start": 33437,
-     "node_id": "skills-gk-capabilities-og-inspector",
-     "heading": "Skills (gk): capabilities + OG inspector"
+     "text": "Surround top-level function and class definitions with two blank lines.",
+     "char_start": 9494,
+     "node_id": "blank-lines",
+     "heading": "Blank Lines"
     }
    ],
    "required_sections": [
-    "skills-gk-capabilities-og-inspector"
+    "blank-lines"
    ],
-   "expected_fact": "30d/90d/never"
+   "expected_fact": "Two",
+   "domain": "Python language standards"
   },
   {
    "id": "q58",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "What events fire notification toasts?",
+   "question": "Which single-character variable names should never be used?",
    "gold_evidence_spans": [
     {
-     "text": "Toasts fire on: approval requested, budget threshold crossed",
-     "char_start": 41944,
-     "node_id": "notification-toasts-bottom-right-transient-stack",
-     "heading": "Notification toasts (bottom-right, transient, stacking)"
+     "text": "Never use the characters ‘l’ (lowercase letter el), ‘O’ (uppercase letter oh), or ‘I’ (uppercase letter eye)",
+     "char_start": 25728,
+     "node_id": "names-to-avoid",
+     "heading": "Names to Avoid"
     }
    ],
    "required_sections": [
-    "notification-toasts-bottom-right-transient-stack"
+    "names-to-avoid"
    ],
-   "expected_fact": "Approval requested, budget threshold crossed, ..."
+   "expected_fact": "l, O and I",
+   "domain": "Python language standards"
   },
   {
    "id": "q59",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "factual",
-   "question": "What does the command palette show next to each item?",
+   "question": "What suffix should exception names use?",
    "gold_evidence_spans": [
     {
-     "text": "shows the keybind next to each item",
-     "char_start": 41331,
-     "node_id": "command-palette-k",
-     "heading": "Command palette (⌃K / :)"
+     "text": "you should use the suffix “Error” on your exception names",
+     "char_start": 27559,
+     "node_id": "exception-names",
+     "heading": "Exception Names"
     }
    ],
    "required_sections": [
-    "command-palette-k"
+    "exception-names"
    ],
-   "expected_fact": "The keybind"
+   "expected_fact": "Error",
+   "domain": "Python language standards"
   },
   {
    "id": "q60",
-   "doc_id": "tui-spec",
-   "cs_doc_id": "doc_5b8aed3460e0c2ac",
-   "format": "pdf",
+   "doc_id": "pep-0008-style-guide",
+   "cs_doc_id": "doc_3b1d73bfb82f1350",
+   "format": "markdown",
    "length_bucket": "long",
-   "doc_tokens": 14322,
+   "doc_tokens": 10890,
    "type": "multi_section",
-   "question": "What is band D, and at what widths must the trust bar be legible?",
+   "question": "Which encoding should core Python code use, and how far should inline comments be from the statement?",
    "gold_evidence_spans": [
     {
-     "text": "Band D is the Footer",
-     "char_start": 5739,
-     "node_id": "frame-anatomy",
-     "heading": "Frame anatomy"
+     "text": "Code in the core Python distribution should always use UTF-8",
+     "char_start": 10259,
+     "node_id": "source-file-encoding",
+     "heading": "Source File Encoding"
     },
     {
-     "text": "It must be legible at 80 cols and richer at 120+",
-     "char_start": 6230,
-     "node_id": "the-trust-bar-specification",
-     "heading": "The trust bar (specification)"
+     "text": "Inline comments should be separated by at least two spaces from the statement.",
+     "char_start": 21656,
+     "node_id": "inline-comments",
+     "heading": "Inline Comments"
     }
    ],
    "required_sections": [
-    "frame-anatomy",
-    "the-trust-bar-specification"
+    "source-file-encoding",
+    "inline-comments"
    ],
-   "expected_fact": "Band D is the footer; legible at 80 cols, richer at 120+"
+   "expected_fact": "UTF-8; at least two spaces",
+   "domain": "Python language standards"
   },
   {
    "id": "q61",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "What caused duplicate recurring scheduled jobs?",
+   "question": "What is the smallest unit of disk that can be modified?",
    "gold_evidence_spans": [
     {
-     "text": "minted a fresh uuid4 every call",
-     "char_start": 35426,
-     "node_id": "scheduler-dedup-jobs-scheduler-py",
-     "heading": "Scheduler dedup (jobs/scheduler.py)"
+     "text": "It is not possible to modify any part of the disk smaller than a sector.",
+     "char_start": 1647,
+     "node_id": "2-hardware-assumptions",
+     "heading": "2. Hardware Assumptions"
     }
    ],
    "required_sections": [
-    "scheduler-dedup-jobs-scheduler-py"
+    "2-hardware-assumptions"
    ],
-   "expected_fact": "Scheduler.add() minted a fresh uuid4 every call"
+   "expected_fact": "A sector",
+   "domain": "database engineering"
   },
   {
    "id": "q62",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "How many files are over 3,000 lines?",
+   "question": "At what instant does a single-file transaction commit?",
    "gold_evidence_spans": [
     {
-     "text": "Three files are over 3,000 lines",
-     "char_start": 190658,
-     "node_id": "adopt-a-code-standard-and-apply-it-with-a-ratche",
-     "heading": "Adopt a code standard and apply it with a ratchet (2026-12-04) (ADR)"
+     "text": "This is the instant where the transaction commits.",
+     "char_start": 18316,
+     "node_id": "3-11-deleting-the-rollback-journal",
+     "heading": "3.11. Deleting The Rollback Journal"
     }
    ],
    "required_sections": [
-    "adopt-a-code-standard-and-apply-it-with-a-ratche"
+    "3-11-deleting-the-rollback-journal"
    ],
-   "expected_fact": "Three files"
+   "expected_fact": "When the rollback journal is deleted",
+   "domain": "database engineering"
   },
   {
    "id": "q63",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "How long does the weekly failure-report loop sleep per tick?",
+   "question": "Which SQLite version added Exclusive Access Mode?",
    "gold_evidence_spans": [
     {
-     "text": "per tick (caps at 1 h",
-     "char_start": 128479,
-     "node_id": "weekly-failure-report-automation-2026-06-24",
-     "heading": "Weekly failure-report automation (2026-06-24)"
+     "text": "SQLite version 3.3.14 adds the concept of",
+     "char_start": 41439,
+     "node_id": "7-2-exclusive-access-mode",
+     "heading": "7.2. Exclusive Access Mode"
     }
    ],
    "required_sections": [
-    "weekly-failure-report-automation-2026-06-24"
+    "7-2-exclusive-access-mode"
    ],
-   "expected_fact": "min(interval_seconds, 3600)"
+   "expected_fact": "3.3.14",
+   "domain": "database engineering"
   },
   {
    "id": "q64",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "What is the default sandbox backend?",
+   "question": "Which system calls does SQLite use to flush buffers to disk?",
    "gold_evidence_spans": [
     {
-     "text": "(default \"process\")",
-     "char_start": 152131,
-     "node_id": "fail-fast-factory",
-     "heading": "Fail-fast factory"
+     "text": "SQLite uses the fsync() system call on Unix and the FlushFileBuffers() system call on w32",
+     "char_start": 54635,
+     "node_id": "9-2-incomplete-disk-flushes",
+     "heading": "9.2. Incomplete Disk Flushes"
     }
    ],
    "required_sections": [
-    "fail-fast-factory"
+    "9-2-incomplete-disk-flushes"
    ],
-   "expected_fact": "process"
+   "expected_fact": "fsync() on Unix, FlushFileBuffers() on w32",
+   "domain": "database engineering"
   },
   {
    "id": "q65",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "How many EventBus tests passed at the feature-tier gate?",
+   "question": "What are SQLite's simulated power-loss tests called?",
    "gold_evidence_spans": [
     {
-     "text": "EventBus 3887 pass",
-     "char_start": 163858,
-     "node_id": "gate-results",
-     "heading": "Gate results"
+     "text": "We call these the \"crash tests\".",
+     "char_start": 51277,
+     "node_id": "8-testing-atomic-commit-behavior",
+     "heading": "8. Testing Atomic Commit Behavior"
     }
    ],
    "required_sections": [
-    "gate-results"
+    "8-testing-atomic-commit-behavior"
    ],
-   "expected_fact": "3887"
+   "expected_fact": "Crash tests",
+   "domain": "database engineering"
   },
   {
    "id": "q66",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "factual",
-   "question": "What did OpenAI-compatible turns show in the interaction log before the fix?",
+   "question": "Which lock does SQLite obtain before making changes to the database?",
    "gold_evidence_spans": [
     {
-     "text": "with tokens=0 and tokencost=0.0",
-     "char_start": 132238,
-     "node_id": "openai-compatible-streaming-usage-eval-flywheel",
-     "heading": "OpenAI-compatible streaming usage (eval-flywheel finding) (2026-06-24)"
+     "text": "SQLite first obtains a \"reserved\" lock on the database file",
+     "char_start": 12382,
+     "node_id": "3-4-obtaining-a-reserved-lock",
+     "heading": "3.4. Obtaining A Reserved Lock"
     }
    ],
    "required_sections": [
-    "openai-compatible-streaming-usage-eval-flywheel"
+    "3-4-obtaining-a-reserved-lock"
    ],
-   "expected_fact": "tokens=0 and token cost 0.0"
+   "expected_fact": "A reserved lock",
+   "domain": "database engineering"
   },
   {
    "id": "q67",
-   "doc_id": "decisions-log",
-   "cs_doc_id": "doc_c4af4b0a2b42e025",
-   "format": "docx",
+   "doc_id": "sqlite-atomic-commit",
+   "cs_doc_id": "doc_6d10252aa11309d4",
+   "format": "html",
    "length_bucket": "long",
-   "doc_tokens": 47378,
+   "doc_tokens": 12841,
    "type": "multi_section",
-   "question": "How many packages does chromadb pull in, and what does ADR-0009 make the memory store?",
+   "question": "Where is the super-journal pathname recorded, and when does a multi-file transaction commit?",
    "gold_evidence_spans": [
     {
-     "text": "It brings in 54 packages Hachi doesn't otherwise need",
-     "char_start": 197118,
-     "node_id": "make-chromadb-optional-on-the-way-to-sqlite-memo",
-     "heading": "Make chromadb optional, on the way to SQLite memory (2026-12-05) (ADR)"
+     "text": "record the full pathname of the super-journal file in the header of every rollback journal",
+     "char_start": 29743,
+     "node_id": "5-3-updating-rollback-journal-headers",
+     "heading": "5.3. Updating Rollback Journal Headers"
     },
     {
-     "text": "ADR-0009 makes SQLite the memory store once its backend matches ChromaDB",
-     "char_start": 202084,
-     "node_id": "make-sqlite-the-default-memory-backend-and-copy",
-     "heading": "Make sqlite the default memory backend, and copy a vault once at start (2026-12-05)"
+     "text": "This is the point where the multi-file transaction commits.",
+     "char_start": 30989,
+     "node_id": "5-5-delete-the-super-journal-file",
+     "heading": "5.5. Delete The Super-Journal File"
     }
    ],
    "required_sections": [
-    "make-chromadb-optional-on-the-way-to-sqlite-memo",
-    "make-sqlite-the-default-memory-backend-and-copy"
+    "5-3-updating-rollback-journal-headers",
+    "5-5-delete-the-super-journal-file"
    ],
-   "expected_fact": "54 packages; SQLite"
+   "expected_fact": "In every rollback journal header; when the super-journal is deleted",
+   "domain": "database engineering"
   },
   {
    "id": "q68",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
+   "doc_tokens": 12385,
    "type": "factual",
-   "question": "How large is the plain index on average?",
+   "question": "Which 2018 regulations does the notice provide information on?",
    "gold_evidence_spans": [
     {
-     "text": "The plain index averages 357 tokens",
-     "char_start": 66499,
-     "node_id": "index-size",
-     "heading": "Index size."
+     "text": "The Value Added Tax (Amendment) Regulations 2018 (SI 2018 No. 261)",
+     "char_start": 111,
+     "node_id": "vat-notice-700-22-making-tax-digital-for-vat",
+     "heading": "VAT Notice 700/22: Making Tax Digital for VAT"
     }
    ],
    "required_sections": [
-    "index-size"
+    "vat-notice-700-22-making-tax-digital-for-vat"
    ],
-   "expected_fact": "357 tokens (14.9%)"
+   "expected_fact": "SI 2018 No. 261",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q69",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
+   "doc_tokens": 12385,
    "type": "factual",
-   "question": "How much accuracy do model-written keywords add?",
+   "question": "How must information be submitted to HMRC?",
    "gold_evidence_spans": [
     {
-     "text": "adds 1.2 points of accuracy",
-     "char_start": 76714,
-     "node_id": "model-written-keywords",
-     "heading": "Model-written keywords."
+     "text": "The submission of information to HMRC must always be through an API.",
+     "char_start": 13089,
+     "node_id": "3-2-2-submission-of-information-to-hmrc",
+     "heading": "3.2.2 Submission of information to HMRC"
     }
    ],
    "required_sections": [
-    "model-written-keywords"
+    "3-2-2-submission-of-information-to-hmrc"
    ],
-   "expected_fact": "1.2 points"
+   "expected_fact": "Always through an API",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q70",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
+   "doc_tokens": 12385,
    "type": "factual",
-   "question": "Across how many documents is read share correlated?",
+   "question": "What is bridging software?",
    "gold_evidence_spans": [
     {
-     "text": "Across the 272 documents",
-     "char_start": 122956,
-     "node_id": "whole-or-partial-reading",
-     "heading": "Whole or partial reading."
+     "text": "This is a digital tool that incorporates the relevant Making Tax Digital APIs needed to connect accounting software to HMRC systems.",
+     "char_start": 13362,
+     "node_id": "3-2-3-bridging-software",
+     "heading": "3.2.3 Bridging software"
     }
    ],
    "required_sections": [
-    "whole-or-partial-reading"
+    "3-2-3-bridging-software"
    ],
-   "expected_fact": "272 documents"
+   "expected_fact": "A digital tool with the MTD APIs connecting accounting software to HMRC",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q71",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
+   "doc_tokens": 12385,
    "type": "factual",
-   "question": "What does a write hold on the file?",
+   "question": "What must a business using a retail scheme keep a digital record of?",
    "gold_evidence_spans": [
     {
-     "text": "A write holds an exclusive lock on the file",
-     "char_start": 112987,
-     "node_id": "proof-12",
-     "heading": "Proof."
+     "text": "you must keep a digital record of your daily gross takings (DGT)",
+     "char_start": 32502,
+     "node_id": "3-5-retail-schemes",
+     "heading": "3.5 Retail schemes"
     }
    ],
    "required_sections": [
-    "proof-12"
+    "3-5-retail-schemes"
    ],
-   "expected_fact": "An exclusive lock"
+   "expected_fact": "Daily gross takings",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q72",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
+   "doc_tokens": 12385,
    "type": "factual",
-   "question": "What does the second stage of routing metadata add?",
+   "question": "How much VAT is due on the £3 meal deal example?",
    "gold_evidence_spans": [
     {
-     "text": "The second stage adds a ::dense keyword line to every node",
-     "char_start": 43089,
-     "node_id": "4-2-routing-metadata",
-     "heading": "4.2 Routing metadata"
+     "text": "The apportionment shows that the VAT due is 30p.",
+     "char_start": 18316,
+     "node_id": "example-3",
+     "heading": "Example 3"
     }
    ],
    "required_sections": [
-    "4-2-routing-metadata"
+    "example-3"
    ],
-   "expected_fact": "A ::dense keyword line per node"
+   "expected_fact": "30p",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q73",
-   "doc_id": "og-paper-v2",
-   "cs_doc_id": "doc_828c6ef9c609abe6",
-   "format": "html",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 52836,
-   "type": "multi_section",
-   "question": "What is the authors' affiliation, and how many models answered the questions?",
+   "doc_tokens": 12385,
+   "type": "factual",
+   "question": "Under which Act is HMRC a Data Controller?",
    "gold_evidence_spans": [
     {
-     "text": "Affiliation: [Open Gigantic]",
-     "char_start": 61,
-     "node_id": "og-a-native-file-format-for-the-agentic-era",
-     "heading": ".OG: A Native File Format for the Agentic Era"
-    },
-    {
-     "text": "A single model answered the questions",
-     "char_start": 140478,
-     "node_id": "models-2",
-     "heading": "Models."
+     "text": "HMRC is a Data Controller under the Data Protection Act 2018.",
+     "char_start": 60914,
+     "node_id": "9-how-hmrc-uses-your-information",
+     "heading": "9. How HMRC uses your information"
     }
    ],
    "required_sections": [
-    "og-a-native-file-format-for-the-agentic-era",
-    "models-2"
+    "9-how-hmrc-uses-your-information"
    ],
-   "expected_fact": "Open Gigantic; a single model"
+   "expected_fact": "Data Protection Act 2018",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q74",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 17690,
-   "type": "factual",
-   "question": "How large is the enterprise runbook example in the executive summary?",
+   "doc_tokens": 12385,
+   "type": "multi_section",
+   "question": "Which designatory data must be kept digitally, and what must be recorded for each supply received?",
    "gold_evidence_spans": [
     {
-     "text": "For a 100,000-token enterprise runbook",
-     "char_start": 4209,
-     "node_id": "executive-summary",
-     "heading": "Executive summary"
+     "text": "the address of your principal place of business",
+     "char_start": 15496,
+     "node_id": "3-3-1-designatory-data",
+     "heading": "3.3.1 Designatory data"
+    },
+    {
+     "text": "amount of input tax that you’ll claim",
+     "char_start": 21443,
+     "node_id": "3-3-3-supplies-received",
+     "heading": "3.3.3 Supplies received"
     }
    ],
    "required_sections": [
-    "executive-summary"
+    "3-3-1-designatory-data",
+    "3-3-3-supplies-received"
    ],
-   "expected_fact": "100,000 tokens"
+   "expected_fact": "Business name, principal place of business, VAT number, schemes; tax point, value and input tax claimed",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q75",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
+   "doc_id": "hmrc-vat-notice-700-22",
+   "cs_doc_id": "doc_3534de24901eec09",
+   "format": "docx",
    "length_bucket": "long",
-   "doc_tokens": 17690,
-   "type": "factual",
-   "question": "How large is the mono-repo standards document in the waste example?",
+   "doc_tokens": 12385,
+   "type": "multi_section",
+   "question": "What error value forced method 2 in the error-correction example, and what does Making Tax Digital require of VAT-registered businesses?",
    "gold_evidence_spans": [
     {
-     "text": "a 50,000-token mono-repo standards document",
-     "char_start": 6924,
-     "node_id": "the-token-waste-problem-at-scale",
-     "heading": "The token waste problem at scale"
+     "text": "The total value of the error is £65,000",
+     "char_start": 31926,
+     "node_id": "example-3-2",
+     "heading": "Example 3"
+    },
+    {
+     "text": "requires all VAT-registered businesses to keep records digitally and file their VAT Returns using software",
+     "char_start": 961,
+     "node_id": "1-2-making-tax-digital-explained",
+     "heading": "1.2 Making Tax Digital explained"
     }
    ],
    "required_sections": [
-    "the-token-waste-problem-at-scale"
+    "example-3-2",
+    "1-2-making-tax-digital-explained"
    ],
-   "expected_fact": "50,000 tokens"
+   "expected_fact": "£65,000; digital records and software-filed returns",
+   "domain": "UK business and tax guidance"
   },
   {
    "id": "q76",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
    "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_tokens": 9406,
    "type": "factual",
-   "question": "How many stages does the transpiler pipeline have?",
+   "question": "What notation does PEP 572 introduce?",
    "gold_evidence_spans": [
     {
-     "text": "through a 3-stage hybrid pipeline",
-     "char_start": 36123,
-     "node_id": "architecture-overview",
-     "heading": "Architecture overview"
+     "text": "assign to variables within an expression using the notation NAME := expr",
+     "char_start": 386,
+     "node_id": "abstract",
+     "heading": "Abstract"
     }
    ],
    "required_sections": [
-    "architecture-overview"
+    "abstract"
    ],
-   "expected_fact": "3 stages"
+   "expected_fact": "NAME := expr",
+   "domain": "Python language standards"
   },
   {
    "id": "q77",
-   "doc_id": "og-spec-reference",
-   "cs_doc_id": "doc_77dbe61c9aba1812",
-   "format": "markdown",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
    "length_bucket": "long",
-   "doc_tokens": 17690,
+   "doc_tokens": 9406,
    "type": "factual",
-   "question": "What is the problem with staleness in Markdown guides?",
+   "question": "Is augmented assignment supported by assignment expressions?",
    "gold_evidence_spans": [
     {
-     "text": "A guide written in 2022 looks identical to one written yesterday",
-     "char_start": 26435,
-     "node_id": "gap-3-no-confidence-or-staleness-signals",
-     "heading": "Gap 3: No confidence or staleness signals"
+     "text": "Augmented assignment is not supported",
+     "char_start": 16295,
+     "node_id": "closest-equivalent-is-p-optional-int-as-a-separa",
+     "heading": "Closest equivalent is \"p: Optional[int]\" as a separate declaration p: Optional[int] = None - Augmented assignment is not supported:"
     }
    ],
    "required_sections": [
-    "gap-3-no-confidence-or-staleness-signals"
+    "closest-equivalent-is-p-optional-int-as-a-separa"
    ],
-   "expected_fact": "Old and new guides look identical"
+   "expected_fact": "No",
+   "domain": "Python language standards"
+  },
+  {
+   "id": "q78",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 9406,
+   "type": "factual",
+   "question": "Where are unparenthesized assignment expressions prohibited?",
+   "gold_evidence_spans": [
+    {
+     "text": "Unparenthesized assignment expressions are prohibited at the top level of an expression statement.",
+     "char_start": 5268,
+     "node_id": "exceptional-cases",
+     "heading": "Exceptional cases"
+    }
+   ],
+   "required_sections": [
+    "exceptional-cases"
+   ],
+   "expected_fact": "At the top level of an expression statement",
+   "domain": "Python language standards"
+  },
+  {
+   "id": "q79",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 9406,
+   "type": "factual",
+   "question": "Whom do the authors thank for considerable contributions?",
+   "gold_evidence_spans": [
+    {
+     "text": "The authors wish to thank Alyssa Coghlan and Steven D’Aprano",
+     "char_start": 32407,
+     "node_id": "acknowledgements",
+     "heading": "Acknowledgements"
+    }
+   ],
+   "required_sections": [
+    "acknowledgements"
+   ],
+   "expected_fact": "Alyssa Coghlan and Steven D'Aprano",
+   "domain": "Python language standards"
+  },
+  {
+   "id": "q80",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 9406,
+   "type": "factual",
+   "question": "Why was the EXPR as NAME spelling rejected?",
+   "gold_evidence_spans": [
+    {
+     "text": "Since EXPR as NAME already has meaning in import, except and with statements",
+     "char_start": 22226,
+     "node_id": "alternative-spellings",
+     "heading": "Alternative spellings"
+    }
+   ],
+   "required_sections": [
+    "alternative-spellings"
+   ],
+   "expected_fact": "It already has meaning in import, except and with",
+   "domain": "Python language standards"
+  },
+  {
+   "id": "q81",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 9406,
+   "type": "factual",
+   "question": "Which Python version does PEP 572 target?",
+   "gold_evidence_spans": [
+    {
+     "text": "before Python 3.8 was released",
+     "char_start": 16566,
+     "node_id": "specification-changes-during-implementation",
+     "heading": "Specification changes during implementation"
+    }
+   ],
+   "required_sections": [
+    "specification-changes-during-implementation"
+   ],
+   "expected_fact": "Python 3.8",
+   "domain": "Python language standards"
+  },
+  {
+   "id": "q82",
+   "doc_id": "pep-0572-assignment-expressions",
+   "cs_doc_id": "doc_9901f0d32d6bca5c",
+   "format": "pdf",
+   "length_bucket": "long",
+   "doc_tokens": 9406,
+   "type": "multi_section",
+   "question": "Does PEP 572 change scoping semantics, and what kind of lines does Tim Peters dislike?",
+   "gold_evidence_spans": [
+    {
+     "text": "nothing about Python’s scoping semantics is changed",
+     "char_start": 40840,
+     "node_id": "appendix-c-no-changes-to-scope-semantics",
+     "heading": "Appendix C: No Changes to Scope Semantics"
+    },
+    {
+     "text": "I dislike “busy” lines of code",
+     "char_start": 32699,
+     "node_id": "appendix-a-tim-peters-s-findings",
+     "heading": "Appendix A: Tim Peters’s findings"
+    }
+   ],
+   "required_sections": [
+    "appendix-c-no-changes-to-scope-semantics",
+    "appendix-a-tim-peters-s-findings"
+   ],
+   "expected_fact": "No; busy lines of code",
+   "domain": "Python language standards"
   }
  ],
  "sessions": [
   {
    "id": "s01",
-   "doc_id": "hachi-readme",
+   "doc_id": "semver-2.0.0",
    "length_bucket": "medium",
    "turns": [
-    "q21",
+    "q18",
+    "q19",
     "q22",
-    "q23",
-    "q24",
-    "q26"
+    "q21",
+    "q24"
    ]
   },
   {
    "id": "s02",
-   "doc_id": "style-guide",
+   "doc_id": "conventional-commits-1.0.0",
    "length_bucket": "medium",
    "turns": [
-    "q28",
+    "q25",
+    "q26",
     "q27",
     "q29",
-    "q30",
-    "q31"
+    "q30"
    ]
   },
   {
    "id": "s03",
-   "doc_id": "architecture-overview",
+   "doc_id": "govuk-running-a-limited-company",
    "length_bucket": "medium",
    "turns": [
+    "q31",
     "q32",
     "q33",
     "q34",
-    "q35",
     "q36"
    ]
   },
   {
    "id": "s04",
-   "doc_id": "engineering-structure",
+   "doc_id": "sqlite-when-to-use",
    "length_bucket": "medium",
    "turns": [
-    "q39",
     "q37",
     "q38",
+    "q39",
     "q40",
-    "q41"
+    "q42"
    ]
   },
   {
    "id": "s05",
-   "doc_id": "benchmark-reference",
+   "doc_id": "pep-0257-docstrings",
    "length_bucket": "medium",
    "turns": [
-    "q42",
+    "q43",
     "q44",
     "q45",
     "q46",
@@ -1951,62 +2143,62 @@
   },
   {
    "id": "s06",
-   "doc_id": "og-spec-reference",
-   "length_bucket": "long",
+   "doc_id": "pep-0518-build-requirements",
+   "length_bucket": "medium",
    "turns": [
     "q48",
+    "q49",
     "q50",
     "q51",
-    "q52",
     "q53"
    ]
   },
   {
    "id": "s07",
-   "doc_id": "og-spec-reference",
+   "doc_id": "pep-0008-style-guide",
    "length_bucket": "long",
    "turns": [
-    "q74",
-    "q75",
-    "q76",
-    "q77",
-    "q49"
-   ]
-  },
-  {
-   "id": "s08",
-   "doc_id": "tui-spec",
-   "length_bucket": "long",
-   "turns": [
+    "q54",
     "q55",
-    "q56",
     "q57",
     "q58",
     "q60"
    ]
   },
   {
-   "id": "s09",
-   "doc_id": "decisions-log",
+   "id": "s08",
+   "doc_id": "sqlite-atomic-commit",
    "length_bucket": "long",
    "turns": [
     "q61",
+    "q66",
     "q62",
     "q63",
-    "q65",
     "q67"
    ]
   },
   {
-   "id": "s10",
-   "doc_id": "og-paper-v2",
+   "id": "s09",
+   "doc_id": "hmrc-vat-notice-700-22",
    "length_bucket": "long",
    "turns": [
     "q68",
     "q69",
     "q70",
     "q71",
-    "q72"
+    "q74"
+   ]
+  },
+  {
+   "id": "s10",
+   "doc_id": "pep-0572-assignment-expressions",
+   "length_bucket": "long",
+   "turns": [
+    "q76",
+    "q77",
+    "q78",
+    "q80",
+    "q82"
    ]
   }
  ]

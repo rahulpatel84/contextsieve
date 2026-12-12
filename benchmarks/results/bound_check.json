@@ -4,115 +4,119 @@
  "sessions": [
   {
    "id": "s01",
-   "doc_id": "hachi-readme",
-   "tau_doc": 2982,
-   "tau_passages": 2898,
+   "doc_id": "semver-2.0.0",
+   "tau_doc": 4274,
+   "tau_passages": 4004,
    "dedup": {
     "content_by_turn": [
-     625,
-     955,
-     310,
-     383,
-     251
+     705,
+     247,
+     648,
+     911,
+     201
     ],
     "packed_by_turn": [
-     786,
-     1103,
-     379,
-     471,
-     326
+     989,
+     424,
+     842,
+     1248,
+     355
     ],
-    "content_total": 2524,
-    "packed_total": 3065,
+    "content_total": 2712,
+    "packed_total": 3858,
     "units_by_turn": [
      [
-      "one-line-install#p0",
-      "from-source#p0",
-      "web-ui#p0",
-      "other-commands#p0",
-      "project-status#p0",
-      "contributing#p0"
+      "summary#p0",
+      "introduction#p1",
+      "semantic-versioning-specification-semver#p1",
+      "semantic-versioning-specification-semver#p2",
+      "if-even-the-tiniest-backward-incompatible-change#p0",
+      "what-do-i-do-if-i-accidentally-release-a-backwar#p0"
      ],
      [
-      "hachi#p0",
-      "why-hachi#p0",
-      "the-og-format#p0",
-      "architecture#p1",
-      "safety#p0",
-      "security#p0"
+      "semantic-versioning-specification-semver#p3",
+      "how-should-i-deal-with-revisions-in-the-0-y-z-in#p0",
+      "doesn-t-this-discourage-rapid-development-and-fa#p0"
      ],
      [
-      "architecture#p0",
-      "architecture#p2"
+      "semantic-versioning-specification-semver#p4",
+      "semantic-versioning-specification-semver#p5",
+      "semantic-versioning-specification-semver#p6",
+      "backus-naur-form-grammar-for-valid-semver-versio#p0"
      ],
      [
-      "preamble#p0",
-      "the-og-format#p1",
-      "license#p0"
+      "backus-naur-form-grammar-for-valid-semver-versio#p1",
+      "backus-naur-form-grammar-for-valid-semver-versio#p2",
+      "what-should-i-do-if-i-update-my-own-dependencies",
+      "does-semver-have-a-size-limit-on-the-version-str#p0",
+      "is-there-a-suggested-regular-expression-regex-to#p0",
+      "is-there-a-suggested-regular-expression-regex-to#p1"
      ],
      [
-      "token-use#p0",
-      "documentation#p0"
+      "what-if-i-inadvertently-alter-the-public-api-in#p0",
+      "how-should-i-handle-deprecating-functionality#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     625,
-     955,
-     837,
-     827,
-     825
+     705,
+     620,
+     873,
+     1062,
+     724
     ],
     "packed_by_turn": [
-     786,
-     1103,
-     981,
-     980,
-     987
+     989,
+     941,
+     1128,
+     1436,
+     1112
     ],
-    "content_total": 4069,
-    "packed_total": 4837,
+    "content_total": 3984,
+    "packed_total": 5606,
     "units_by_turn": [
      [
-      "one-line-install#p0",
-      "from-source#p0",
-      "web-ui#p0",
-      "other-commands#p0",
-      "project-status#p0",
-      "contributing#p0"
+      "summary#p0",
+      "introduction#p1",
+      "semantic-versioning-specification-semver#p1",
+      "semantic-versioning-specification-semver#p2",
+      "if-even-the-tiniest-backward-incompatible-change#p0",
+      "what-do-i-do-if-i-accidentally-release-a-backwar#p0"
      ],
      [
-      "hachi#p0",
-      "why-hachi#p0",
-      "the-og-format#p0",
-      "architecture#p1",
-      "safety#p0",
-      "security#p0"
+      "semantic-versioning-specification-semver#p1",
+      "semantic-versioning-specification-semver#p2",
+      "semantic-versioning-specification-semver#p3",
+      "how-should-i-deal-with-revisions-in-the-0-y-z-in#p0",
+      "doesn-t-this-discourage-rapid-development-and-fa#p0",
+      "if-even-the-tiniest-backward-incompatible-change#p0"
      ],
      [
-      "web-ui#p0",
-      "architecture#p0",
-      "architecture#p1",
-      "architecture#p2",
-      "safety#p0",
-      "security#p0"
+      "summary#p0",
+      "semantic-versioning-specification-semver#p1",
+      "semantic-versioning-specification-semver#p4",
+      "semantic-versioning-specification-semver#p5",
+      "semantic-versioning-specification-semver#p6",
+      "backus-naur-form-grammar-for-valid-semver-versio#p0"
      ],
      [
-      "preamble#p0",
-      "web-ui#p0",
-      "the-og-format#p0",
-      "the-og-format#p1",
-      "project-status#p0",
-      "license#p0"
+      "semantic-versioning-specification-semver#p2",
+      "backus-naur-form-grammar-for-valid-semver-versio#p1",
+      "backus-naur-form-grammar-for-valid-semver-versio#p2",
+      "what-should-i-do-if-i-update-my-own-dependencies",
+      "does-semver-have-a-size-limit-on-the-version-str#p0",
+      "is-there-a-suggested-regular-expression-regex-to#p0",
+      "is-there-a-suggested-regular-expression-regex-to#p1"
      ],
      [
-      "why-hachi#p0",
-      "other-commands#p0",
-      "the-og-format#p0",
-      "token-use#p0",
-      "safety#p0",
-      "documentation#p0"
+      "semantic-versioning-specification-semver#p1",
+      "semantic-versioning-specification-semver#p2",
+      "how-should-i-deal-with-revisions-in-the-0-y-z-in#p0",
+      "what-do-i-do-if-i-accidentally-release-a-backwar#p0",
+      "what-should-i-do-if-i-update-my-own-dependencies",
+      "what-if-i-inadvertently-alter-the-public-api-in#p0",
+      "how-should-i-handle-deprecating-functionality#p0"
      ]
     ]
    },
@@ -120,113 +124,117 @@
   },
   {
    "id": "s02",
-   "doc_id": "style-guide",
-   "tau_doc": 2553,
-   "tau_passages": 2498,
+   "doc_id": "conventional-commits-1.0.0",
+   "tau_doc": 2332,
+   "tau_passages": 2026,
    "dedup": {
     "content_by_turn": [
-     926,
-     533,
-     477,
-     239,
-     124
+     452,
+     501,
+     33,
+     342,
+     335
     ],
     "packed_by_turn": [
-     1084,
-     678,
-     596,
-     323,
-     184
+     772,
+     766,
+     125,
+     540,
+     565
     ],
-    "content_total": 2299,
-    "packed_total": 2865,
+    "content_total": 1663,
+    "packed_total": 2768,
     "units_by_turn": [
      [
-      "the-short-version#p0",
-      "voice#p0",
-      "punctuation#p0",
-      "markdown#p0",
-      "docstrings-and-comments#p0",
-      "the-check#p1"
+      "summary#p0",
+      "summary#p1",
+      "how-should-i-deal-with-commit-messages-in-the-in#p0",
+      "how-does-this-relate-to-semver#p0",
+      "how-should-i-version-my-extensions-to-the-conven#p0",
+      "when-you-used-a-type-that-s-of-the-spec-but-not#p0"
      ],
      [
-      "writing-style-guide#p0",
-      "where-it-applies#p0",
-      "commit-messages-and-pull-requests#p0",
-      "the-check#p0",
-      "the-check#p2"
+      "specification#p1",
+      "specification#p3",
+      "are-the-types-in-the-commit-title-uppercase-or-l#p0",
+      "might-conventional-commits-lead-developers-to-li#p0",
+      "when-you-used-a-type-not-of-the-spec-e-g-feet-in#p0"
      ],
      [
-      "voice#p1",
-      "words-and-patterns-to-avoid#p0",
-      "punctuation#p1",
-      "markdown#p1"
+      "what-do-i-do-if-the-commit-conforms-to-more-than#p0"
      ],
      [
-      "words-and-patterns-to-avoid#p1",
-      "the-check#p3"
+      "commit-message-with-description-and-breaking-cha#p0",
+      "commit-message-with-both-and-breaking-change-foo#p0",
+      "commit-message-with-multi-paragraph-body-and-mul#p0",
+      "specification#p2"
      ],
      [
-      "docstrings-and-comments#p1"
+      "summary#p2",
+      "commit-message-with-scope-and-to-draw-attention#p0",
+      "commit-message-with-no-body#p0",
+      "commit-message-with-scope#p0",
+      "how-does-conventional-commits-handle-revert-comm#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     926,
-     751,
-     627,
-     681,
-     690
+     452,
+     542,
+     409,
+     554,
+     376
     ],
     "packed_by_turn": [
-     1084,
-     916,
-     768,
-     843,
-     862
+     772,
+     881,
+     777,
+     848,
+     680
     ],
-    "content_total": 3675,
-    "packed_total": 4473,
+    "content_total": 2333,
+    "packed_total": 3958,
     "units_by_turn": [
      [
-      "the-short-version#p0",
-      "voice#p0",
-      "punctuation#p0",
-      "markdown#p0",
-      "docstrings-and-comments#p0",
-      "the-check#p1"
+      "summary#p0",
+      "summary#p1",
+      "how-should-i-deal-with-commit-messages-in-the-in#p0",
+      "how-does-this-relate-to-semver#p0",
+      "how-should-i-version-my-extensions-to-the-conven#p0",
+      "when-you-used-a-type-that-s-of-the-spec-but-not#p0"
      ],
      [
-      "writing-style-guide#p0",
-      "where-it-applies#p0",
-      "commit-messages-and-pull-requests#p0",
-      "the-check#p0",
-      "the-check#p1",
-      "the-check#p2"
+      "specification#p1",
+      "specification#p3",
+      "are-the-types-in-the-commit-title-uppercase-or-l#p0",
+      "might-conventional-commits-lead-developers-to-li#p0",
+      "when-you-used-a-type-that-s-of-the-spec-but-not#p0",
+      "when-you-used-a-type-not-of-the-spec-e-g-feet-in#p0"
      ],
      [
-      "the-short-version#p0",
-      "voice#p1",
-      "words-and-patterns-to-avoid#p0",
-      "punctuation#p1",
-      "markdown#p1"
+      "specification#p1",
+      "are-the-types-in-the-commit-title-uppercase-or-l#p0",
+      "what-do-i-do-if-the-commit-conforms-to-more-than#p0",
+      "might-conventional-commits-lead-developers-to-li#p0",
+      "when-you-used-a-type-that-s-of-the-spec-but-not#p0",
+      "when-you-used-a-type-not-of-the-spec-e-g-feet-in#p0"
      ],
      [
-      "writing-style-guide#p0",
-      "words-and-patterns-to-avoid#p1",
-      "the-check#p0",
-      "the-check#p1",
-      "the-check#p2",
-      "the-check#p3"
+      "commit-message-with-description-and-breaking-cha#p0",
+      "commit-message-with-both-and-breaking-change-foo#p0",
+      "commit-message-with-multi-paragraph-body-and-mul#p0",
+      "specification#p2",
+      "specification#p3",
+      "when-you-used-a-type-not-of-the-spec-e-g-feet-in#p0"
      ],
      [
-      "punctuation#p0",
-      "docstrings-and-comments#p0",
-      "docstrings-and-comments#p1",
-      "commit-messages-and-pull-requests#p0",
-      "the-check#p0",
-      "the-check#p2"
+      "summary#p2",
+      "commit-message-with-scope-and-to-draw-attention#p0",
+      "commit-message-with-no-body#p0",
+      "commit-message-with-scope#p0",
+      "when-you-used-a-type-that-s-of-the-spec-but-not#p0",
+      "how-does-conventional-commits-handle-revert-comm#p0"
      ]
     ]
    },
@@ -234,111 +242,122 @@
   },
   {
    "id": "s03",
-   "doc_id": "architecture-overview",
-   "tau_doc": 3049,
-   "tau_passages": 2890,
+   "doc_id": "govuk-running-a-limited-company",
+   "tau_doc": 2755,
+   "tau_passages": 2521,
    "dedup": {
     "content_by_turn": [
-     680,
-     448,
-     442,
-     316,
-     0
+     295,
+     481,
+     548,
+     482,
+     207
     ],
     "packed_by_turn": [
-     898,
-     578,
-     611,
-     419,
-     0
+     537,
+     702,
+     770,
+     676,
+     349
     ],
-    "content_total": 1886,
-    "packed_total": 2506,
+    "content_total": 2013,
+    "packed_total": 3034,
     "units_by_turn": [
      [
-      "key-entry-points#p0",
-      "memory-src-hachi-core#p0",
-      "memory-src-hachi-core#p1",
-      "permission-gating-src-hachi-core-security-permis#p0",
-      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
-      "runtime-events-src-hachi-core-events-taxonomy-py#p0"
+      "when-to-file-your-confirmation-statement#p0",
+      "when-to-file-your-confirmation-statement#p1",
+      "if-you-file-early#p0",
+      "file-your-confirmation-statement#p0",
+      "providing-an-email-address#p0",
+      "how-to-file-additional-statements#p0"
      ],
      [
-      "key-entry-points#p1",
-      "core-loop-src-hachi-core-agent-loop-py#p0",
-      "enforced-layering-import-linter#p1"
+      "salary-expenses-and-benefits#p0",
+      "dividends#p0",
+      "dividend-paperwork#p0",
+      "tax-on-dividends#p0",
+      "changes-that-shareholders-must-approve#p0",
+      "shareholder-voting#p0"
      ],
      [
-      "overview#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
-      "ci-pipeline-github-workflows-ci-yml#p2"
+      "directors-responsibilities#p0",
+      "directors-loans#p0",
+      "reporting-people-with-significant-control#p0",
+      "if-there-are-changes#p0",
+      "records-about-the-company#p0",
+      "check-your-company-s-details#p0"
      ],
      [
-      "overview#p1",
-      "frontend-contract#p0",
-      "ci-pipeline-github-workflows-ci-yml#p1"
+      "company-and-accounting-records#p0",
+      "accounting-records#p0",
+      "accounting-records#p1",
+      "how-long-to-keep-records#p0",
+      "if-your-records-are-lost-stolen-or-destroyed#p0"
      ],
-     []
+     [
+      "reporting-directors-and-company-secretaries#p0",
+      "other-changes-you-must-report#p0",
+      "if-you-need-to-report-changes#p0"
+     ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     680,
-     814,
-     745,
-     522,
-     847
+     295,
+     481,
+     548,
+     597,
+     442
     ],
     "packed_by_turn": [
-     898,
-     1038,
-     970,
-     744,
-     1074
+     537,
+     702,
+     770,
+     819,
+     677
     ],
-    "content_total": 3608,
-    "packed_total": 4724,
+    "content_total": 2363,
+    "packed_total": 3505,
     "units_by_turn": [
      [
-      "key-entry-points#p0",
-      "memory-src-hachi-core#p0",
-      "memory-src-hachi-core#p1",
-      "permission-gating-src-hachi-core-security-permis#p0",
-      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
-      "runtime-events-src-hachi-core-events-taxonomy-py#p0"
+      "when-to-file-your-confirmation-statement#p0",
+      "when-to-file-your-confirmation-statement#p1",
+      "if-you-file-early#p0",
+      "file-your-confirmation-statement#p0",
+      "providing-an-email-address#p0",
+      "how-to-file-additional-statements#p0"
      ],
      [
-      "key-entry-points#p0",
-      "key-entry-points#p1",
-      "core-loop-src-hachi-core-agent-loop-py#p0",
-      "permission-gating-src-hachi-core-security-permis#p0",
-      "runtime-events-src-hachi-core-events-taxonomy-py#p0",
-      "enforced-layering-import-linter#p1"
+      "salary-expenses-and-benefits#p0",
+      "dividends#p0",
+      "dividend-paperwork#p0",
+      "tax-on-dividends#p0",
+      "changes-that-shareholders-must-approve#p0",
+      "shareholder-voting#p0"
      ],
      [
-      "overview#p0",
-      "key-entry-points#p0",
-      "permission-gating-src-hachi-core-security-permis#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
-      "ci-pipeline-github-workflows-ci-yml#p2"
+      "directors-responsibilities#p0",
+      "directors-loans#p0",
+      "reporting-people-with-significant-control#p0",
+      "if-there-are-changes#p0",
+      "records-about-the-company#p0",
+      "check-your-company-s-details#p0"
      ],
      [
-      "overview#p1",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
-      "frontend-contract#p0",
-      "ci-pipeline-github-workflows-ci-yml#p1",
-      "ci-pipeline-github-workflows-ci-yml#p2"
+      "company-and-accounting-records#p0",
+      "records-about-the-company#p0",
+      "accounting-records#p0",
+      "accounting-records#p1",
+      "how-long-to-keep-records#p0",
+      "if-your-records-are-lost-stolen-or-destroyed#p0"
      ],
      [
-      "overview#p0",
-      "key-entry-points#p1",
-      "core-loop-src-hachi-core-agent-loop-py#p0",
-      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
-      "runtime-events-src-hachi-core-events-taxonomy-py#p0",
-      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0"
+      "directors-responsibilities#p0",
+      "directors-loans#p0",
+      "reporting-directors-and-company-secretaries#p0",
+      "if-there-are-changes#p0",
+      "other-changes-you-must-report#p0",
+      "if-you-need-to-report-changes#p0"
      ]
     ]
    },
@@ -346,116 +365,112 @@
   },
   {
    "id": "s04",
-   "doc_id": "engineering-structure",
-   "tau_doc": 3382,
-   "tau_passages": 3326,
+   "doc_id": "sqlite-when-to-use",
+   "tau_doc": 3322,
+   "tau_passages": 3280,
    "dedup": {
     "content_by_turn": [
-     801,
-     705,
-     236,
-     654,
-     481
+     1007,
+     884,
+     287,
+     76,
+     313
     ],
     "packed_by_turn": [
-     947,
-     853,
-     293,
-     778,
-     588
+     1251,
+     1113,
+     394,
+     149,
+     421
     ],
-    "content_total": 2877,
-    "packed_total": 3459,
+    "content_total": 2567,
+    "packed_total": 3328,
     "units_by_turn": [
      [
-      "layers#p0",
-      "layers#p1",
-      "packages-group-by-domain#p5",
-      "elsewhere#p1",
-      "elsewhere#p2",
-      "where-new-code-goes#p0"
+      "1-situations-where-sqlite-works-well#p0",
+      "1-situations-where-sqlite-works-well#p2",
+      "1-situations-where-sqlite-works-well#p6",
+      "1-situations-where-sqlite-works-well#p10",
+      "1-situations-where-sqlite-works-well#p11",
+      "1-situations-where-sqlite-works-well#p12"
      ],
      [
-      "the-repository-root#p0",
-      "the-repository-root#p2",
-      "packages-group-by-domain#p3",
-      "file-and-function-size#p0",
-      "file-and-function-size#p1"
+      "1-situations-where-sqlite-works-well#p1",
+      "1-situations-where-sqlite-works-well#p4",
+      "2-situations-where-a-client-server-rdbms-may-wor#p1",
+      "2-situations-where-a-client-server-rdbms-may-wor#p2",
+      "3-checklist-for-choosing-the-right-database-engi#p2"
      ],
      [
-      "the-repository-root#p1"
+      "1-situations-where-sqlite-works-well#p7",
+      "3-checklist-for-choosing-the-right-database-engi#p1"
      ],
      [
-      "packages-group-by-domain#p0",
-      "packages-group-by-domain#p1",
-      "packages-group-by-domain#p4",
-      "public-apis#p0"
+      "3-checklist-for-choosing-the-right-database-engi#p3"
      ],
      [
-      "naming#p0",
-      "naming#p1",
-      "extension-points#p0",
-      "extension-points#p1"
+      "1-situations-where-sqlite-works-well#p5",
+      "3-checklist-for-choosing-the-right-database-engi#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     801,
-     885,
-     1078,
-     1055,
-     890
+     1007,
+     1103,
+     1126,
+     873,
+     929
     ],
     "packed_by_turn": [
-     947,
-     1056,
-     1249,
-     1217,
-     1037
+     1251,
+     1366,
+     1381,
+     1128,
+     1175
     ],
-    "content_total": 4709,
-    "packed_total": 5506,
+    "content_total": 5038,
+    "packed_total": 6301,
     "units_by_turn": [
      [
-      "layers#p0",
-      "layers#p1",
-      "packages-group-by-domain#p5",
-      "elsewhere#p1",
-      "elsewhere#p2",
-      "where-new-code-goes#p0"
+      "1-situations-where-sqlite-works-well#p0",
+      "1-situations-where-sqlite-works-well#p2",
+      "1-situations-where-sqlite-works-well#p6",
+      "1-situations-where-sqlite-works-well#p10",
+      "1-situations-where-sqlite-works-well#p11",
+      "1-situations-where-sqlite-works-well#p12"
      ],
      [
-      "the-repository-root#p0",
-      "the-repository-root#p2",
-      "packages-group-by-domain#p3",
-      "packages-group-by-domain#p5",
-      "file-and-function-size#p0",
-      "file-and-function-size#p1"
+      "1-situations-where-sqlite-works-well#p1",
+      "1-situations-where-sqlite-works-well#p2",
+      "1-situations-where-sqlite-works-well#p4",
+      "2-situations-where-a-client-server-rdbms-may-wor#p1",
+      "2-situations-where-a-client-server-rdbms-may-wor#p2",
+      "3-checklist-for-choosing-the-right-database-engi#p2"
      ],
      [
-      "the-repository-root#p1",
-      "the-repository-root#p2",
-      "packages-group-by-domain#p3",
-      "packages-group-by-domain#p5",
-      "file-and-function-size#p0",
-      "file-and-function-size#p1"
+      "1-situations-where-sqlite-works-well#p2",
+      "1-situations-where-sqlite-works-well#p6",
+      "1-situations-where-sqlite-works-well#p7",
+      "2-situations-where-a-client-server-rdbms-may-wor#p1",
+      "3-checklist-for-choosing-the-right-database-engi#p1",
+      "3-checklist-for-choosing-the-right-database-engi#p2"
      ],
      [
-      "packages-group-by-domain#p0",
-      "packages-group-by-domain#p1",
-      "packages-group-by-domain#p4",
-      "packages-group-by-domain#p5",
-      "public-apis#p0",
-      "elsewhere#p1"
+      "1-situations-where-sqlite-works-well#p7",
+      "1-situations-where-sqlite-works-well#p11",
+      "2-situations-where-a-client-server-rdbms-may-wor#p2",
+      "3-checklist-for-choosing-the-right-database-engi#p1",
+      "3-checklist-for-choosing-the-right-database-engi#p2",
+      "3-checklist-for-choosing-the-right-database-engi#p3"
      ],
      [
-      "layers#p0",
-      "packages-group-by-domain#p1",
-      "naming#p0",
-      "naming#p1",
-      "extension-points#p0",
-      "extension-points#p1"
+      "1-situations-where-sqlite-works-well#p0",
+      "1-situations-where-sqlite-works-well#p4",
+      "1-situations-where-sqlite-works-well#p5",
+      "1-situations-where-sqlite-works-well#p7",
+      "3-checklist-for-choosing-the-right-database-engi#p0",
+      "3-checklist-for-choosing-the-right-database-engi#p1"
      ]
     ]
    },
@@ -463,111 +478,112 @@
   },
   {
    "id": "s05",
-   "doc_id": "benchmark-reference",
-   "tau_doc": 2360,
-   "tau_passages": 2271,
+   "doc_id": "pep-0257-docstrings",
+   "tau_doc": 2141,
+   "tau_passages": 2086,
    "dedup": {
     "content_by_turn": [
-     835,
-     418,
-     514,
-     0,
-     63
+     795,
+     538,
+     137,
+     307,
+     208
     ],
     "packed_by_turn": [
-     1033,
-     594,
-     659,
-     0,
-     144
+     1037,
+     743,
+     210,
+     418,
+     301
     ],
-    "content_total": 1830,
-    "packed_total": 2430,
+    "content_total": 1985,
+    "packed_total": 2709,
     "units_by_turn": [
      [
-      "the-3-pass-model#p0",
-      "the-3-pass-model#p1",
-      "token-efficiency-m0#p0",
-      "enforcement#p0",
-      "running-against-your-own-skill-pack#p0",
-      "sharing-results#p0"
+      "what-is-a-docstring#p0",
+      "multi-line-docstrings#p0",
+      "multi-line-docstrings#p1",
+      "multi-line-docstrings#p2",
+      "handling-docstring-indentation#p2",
+      "handling-docstring-indentation#p3"
      ],
      [
-      "retrieval-quality-m1#p0",
-      "pass-depth-distribution-m7#p0",
-      "token-cost-model-m2#p0",
-      "engine-latency-m4#p0"
+      "what-is-a-docstring#p1",
+      "one-line-docstrings#p0",
+      "one-line-docstrings#p1",
+      "one-line-docstrings#p2",
+      "multi-line-docstrings#p4"
      ],
      [
-      "preamble#p0",
-      "preamble#p1",
-      "token-estimator#p0",
-      "3-pass-measurement#p0"
+      "multi-line-docstrings#p3"
      ],
-     [],
      [
-      "baseline#p0",
-      "sharing-results#p1"
+      "handling-docstring-indentation#p0",
+      "handling-docstring-indentation#p1"
+     ],
+     [
+      "rationale#p0",
+      "acknowledgements#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     835,
-     646,
-     744,
-     843,
-     559
+     795,
+     698,
+     771,
+     768,
+     634
     ],
     "packed_by_turn": [
-     1033,
-     883,
-     958,
-     1046,
-     763
+     1037,
+     935,
+     1004,
+     1016,
+     861
     ],
-    "content_total": 3627,
-    "packed_total": 4683,
+    "content_total": 3666,
+    "packed_total": 4853,
     "units_by_turn": [
      [
-      "the-3-pass-model#p0",
-      "the-3-pass-model#p1",
-      "token-efficiency-m0#p0",
-      "enforcement#p0",
-      "running-against-your-own-skill-pack#p0",
-      "sharing-results#p0"
+      "what-is-a-docstring#p0",
+      "multi-line-docstrings#p0",
+      "multi-line-docstrings#p1",
+      "multi-line-docstrings#p2",
+      "handling-docstring-indentation#p2",
+      "handling-docstring-indentation#p3"
      ],
      [
-      "the-3-pass-model#p0",
-      "token-efficiency-m0#p0",
-      "retrieval-quality-m1#p0",
-      "pass-depth-distribution-m7#p0",
-      "token-cost-model-m2#p0",
-      "engine-latency-m4#p0"
+      "what-is-a-docstring#p1",
+      "one-line-docstrings#p0",
+      "one-line-docstrings#p1",
+      "one-line-docstrings#p2",
+      "multi-line-docstrings#p0",
+      "multi-line-docstrings#p4"
      ],
      [
-      "preamble#p0",
-      "preamble#p1",
-      "token-efficiency-m0#p0",
-      "token-cost-model-m2#p0",
-      "token-estimator#p0",
-      "3-pass-measurement#p0"
+      "one-line-docstrings#p2",
+      "multi-line-docstrings#p0",
+      "multi-line-docstrings#p1",
+      "multi-line-docstrings#p2",
+      "multi-line-docstrings#p3",
+      "multi-line-docstrings#p4"
      ],
      [
-      "preamble#p0",
-      "preamble#p1",
-      "token-efficiency-m0#p0",
-      "engine-latency-m4#p0",
-      "enforcement#p0",
-      "sharing-results#p0"
+      "what-is-a-docstring#p0",
+      "multi-line-docstrings#p0",
+      "handling-docstring-indentation#p0",
+      "handling-docstring-indentation#p1",
+      "handling-docstring-indentation#p2",
+      "handling-docstring-indentation#p3"
      ],
      [
-      "preamble#p1",
-      "the-3-pass-model#p0",
-      "token-efficiency-m0#p0",
-      "engine-latency-m4#p0",
-      "baseline#p0",
-      "sharing-results#p1"
+      "rationale#p0",
+      "what-is-a-docstring#p1",
+      "multi-line-docstrings#p2",
+      "multi-line-docstrings#p3",
+      "handling-docstring-indentation#p3",
+      "acknowledgements#p0"
      ]
     ]
    },
@@ -575,124 +591,116 @@
   },
   {
    "id": "s06",
-   "doc_id": "og-spec-reference",
-   "tau_doc": 17690,
-   "tau_passages": 17108,
+   "doc_id": "pep-0518-build-requirements",
+   "tau_doc": 3987,
+   "tau_passages": 3847,
    "dedup": {
     "content_by_turn": [
-     919,
-     983,
-     1075,
-     449,
-     660
+     612,
+     295,
+     346,
+     446,
+     564
     ],
     "packed_by_turn": [
-     1207,
-     1231,
-     1380,
-     692,
-     946
+     787,
+     408,
+     505,
+     606,
+     772
     ],
-    "content_total": 4086,
-    "packed_total": 5456,
+    "content_total": 2263,
+    "packed_total": 3078,
     "units_by_turn": [
      [
-      "executive-summary#p0",
-      "how-agents-use-files-today#p0",
-      "the-token-waste-problem-at-scale#p0",
-      "gap-1-no-query-aware-partial-loading#p0",
-      "the-3-pass-cost-model#p1",
-      "illustrative-cost-scenario#p0"
+      "abstract#p0",
+      "rationale#p5",
+      "file-format#p0",
+      "build-system-table#p0",
+      "build-system-table#p1",
+      "build-system-table#p2"
      ],
      [
-      "token-efficiency-analysis#p0",
-      "the-3-pass-cost-model#p0",
-      "stage-3-verification-pass#p1",
-      "stage-3-verification-pass#p2",
-      "stage-3-verification-pass#p3"
+      "rationale#p6",
+      "tool-table#p0",
+      "other-table-names#p0"
      ],
      [
-      "structural-limitations-of-markdown#p1",
-      "the-8-critical-gaps#p0",
-      "node-attribute-reference#p0",
-      "warning#p0",
-      "gap-3-no-confidence-or-staleness-signals#p0",
-      "full-transpiler-orchestrator#p1"
+      "rationale#p0",
+      "rationale#p3",
+      "sticking-with-setup-cfg#p0"
      ],
      [
-      "changelog-delta-loading-support#p0",
-      "changelog-delta-loading-support#p1",
-      "gap-5-no-diff-loading-for-updated-files#p0",
-      "gap-5-no-diff-loading-for-updated-files#p1"
+      "overview-of-file-formats-considered#p1",
+      "yaml#p0",
+      "yaml#p1",
+      "yaml#p2"
      ],
      [
-      "assertion-executable-validation#p0",
-      "solving-all-8-gaps#p0",
-      "gap-7-no-executable-assertions#p0",
-      "gap-7-no-executable-assertions#p1",
-      "the-og-reader",
-      "complete-og-file-example#p5"
+      "overview-of-file-formats-considered#p0",
+      "json#p0",
+      "python-literals#p0",
+      "other-file-names#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     919,
-     1048,
-     1075,
-     689,
-     878
+     612,
+     546,
+     716,
+     622,
+     955
     ],
     "packed_by_turn": [
-     1207,
-     1337,
-     1380,
-     1013,
-     1208
+     787,
+     731,
+     945,
+     828,
+     1211
     ],
-    "content_total": 4609,
-    "packed_total": 6145,
+    "content_total": 3451,
+    "packed_total": 4502,
     "units_by_turn": [
      [
-      "executive-summary#p0",
-      "how-agents-use-files-today#p0",
-      "the-token-waste-problem-at-scale#p0",
-      "gap-1-no-query-aware-partial-loading#p0",
-      "the-3-pass-cost-model#p1",
-      "illustrative-cost-scenario#p0"
+      "abstract#p0",
+      "rationale#p5",
+      "file-format#p0",
+      "build-system-table#p0",
+      "build-system-table#p1",
+      "build-system-table#p2"
      ],
      [
-      "token-efficiency-analysis#p0",
-      "the-3-pass-cost-model#p0",
-      "the-3-pass-cost-model#p1",
-      "stage-3-verification-pass#p1",
-      "stage-3-verification-pass#p2",
-      "stage-3-verification-pass#p3"
+      "rationale#p6",
+      "build-system-table#p0",
+      "build-system-table#p1",
+      "build-system-table#p2",
+      "tool-table#p0",
+      "other-table-names#p0"
      ],
      [
-      "structural-limitations-of-markdown#p1",
-      "the-8-critical-gaps#p0",
-      "node-attribute-reference#p0",
-      "warning#p0",
-      "gap-3-no-confidence-or-staleness-signals#p0",
-      "full-transpiler-orchestrator#p1"
+      "rationale#p0",
+      "rationale#p3",
+      "build-system-table#p0",
+      "build-system-table#p1",
+      "tool-table#p0",
+      "sticking-with-setup-cfg#p0"
      ],
      [
-      "changelog-delta-loading-support#p0",
-      "changelog-delta-loading-support#p1",
-      "gap-5-no-diff-loading-for-updated-files#p0",
-      "gap-5-no-diff-loading-for-updated-files#p1",
-      "the-3-pass-cost-model#p0",
-      "the-3-pass-cost-model#p1"
+      "file-format#p0",
+      "build-system-table#p2",
+      "overview-of-file-formats-considered#p1",
+      "yaml#p0",
+      "yaml#p1",
+      "yaml#p2"
      ],
      [
-      "the-8-critical-gaps#p0",
-      "assertion-executable-validation#p0",
-      "solving-all-8-gaps#p0",
-      "gap-7-no-executable-assertions#p0",
-      "gap-7-no-executable-assertions#p1",
-      "the-og-reader",
-      "complete-og-file-example#p5"
+      "file-format#p0",
+      "overview-of-file-formats-considered#p0",
+      "json#p0",
+      "yaml#p0",
+      "python-literals#p0",
+      "other-file-names#p0"
      ]
     ]
    },
@@ -700,117 +708,119 @@
   },
   {
    "id": "s07",
-   "doc_id": "og-spec-reference",
-   "tau_doc": 17690,
-   "tau_passages": 17108,
+   "doc_id": "pep-0008-style-guide",
+   "tau_doc": 10890,
+   "tau_passages": 10649,
    "dedup": {
     "content_by_turn": [
-     631,
-     261,
-     636,
+     887,
      629,
-     290
+     88,
+     535,
+     358
     ],
     "packed_by_turn": [
-     889,
-     379,
-     944,
-     894,
-     427
+     1129,
+     884,
+     174,
+     826,
+     510
     ],
-    "content_total": 2447,
-    "packed_total": 3533,
+    "content_total": 2497,
+    "packed_total": 3523,
     "units_by_turn": [
      [
-      "executive-summary#p0",
-      "executive-summary#p2",
-      "the-token-waste-problem-at-scale#p0",
-      "summary#p0",
-      "the-3-pass-cost-model#p1",
-      "engine-architecture#p0"
+      "indentation#p0",
+      "indentation#p1",
+      "indentation#p2",
+      "indentation#p4",
+      "tabs-or-spaces#p0",
+      "other-recommendations#p0"
      ],
      [
-      "table-of-contents#p0",
-      "the-token-waste-problem-at-scale#p1"
+      "maximum-line-length#p0",
+      "maximum-line-length#p1",
+      "maximum-line-length#p2",
+      "maximum-line-length#p3",
+      "should-a-line-break-before-or-after-a-binary-ope#p2",
+      "blank-lines#p0"
      ],
      [
-      "architecture-overview#p0",
-      "architecture-overview#p1",
-      "stage-1-rule-based-structural-extraction#p0",
-      "stage-2-llm-metadata-generation#p0",
-      "stage-3-verification-pass#p4",
-      "full-transpiler-orchestrator#p0"
+      "function-and-method-arguments#p0"
      ],
      [
-      "how-agents-use-files-today#p1",
-      "structural-limitations-of-markdown#p0",
-      "structural-limitations-of-markdown#p1",
-      "the-8-critical-gaps#p0",
-      "gap-3-no-confidence-or-staleness-signals#p0"
+      "source-file-encoding#p0",
+      "names-to-avoid#p0",
+      "type-variable-names#p0",
+      "function-and-variable-names#p0",
+      "method-names-and-instance-variables#p0",
+      "method-names-and-instance-variables#p1"
      ],
      [
-      "the-llm-native-routing-architecture#p1",
-      "stage-2-llm-metadata-generation#p1"
+      "comments#p0",
+      "comments#p1",
+      "block-comments#p0",
+      "inline-comments#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     631,
-     806,
-     636,
-     656,
-     886
+     887,
+     629,
+     752,
+     535,
+     654
     ],
     "packed_by_turn": [
-     889,
-     1067,
-     944,
-     967,
-     1194
+     1129,
+     884,
+     998,
+     826,
+     873
     ],
-    "content_total": 3615,
-    "packed_total": 5061,
+    "content_total": 3457,
+    "packed_total": 4710,
     "units_by_turn": [
      [
-      "executive-summary#p0",
-      "executive-summary#p2",
-      "the-token-waste-problem-at-scale#p0",
-      "summary#p0",
-      "the-3-pass-cost-model#p1",
-      "engine-architecture#p0"
+      "indentation#p0",
+      "indentation#p1",
+      "indentation#p2",
+      "indentation#p4",
+      "tabs-or-spaces#p0",
+      "other-recommendations#p0"
      ],
      [
-      "table-of-contents#p0",
-      "executive-summary#p0",
-      "executive-summary#p2",
-      "the-token-waste-problem-at-scale#p0",
-      "the-token-waste-problem-at-scale#p1",
-      "the-3-pass-cost-model#p1"
+      "maximum-line-length#p0",
+      "maximum-line-length#p1",
+      "maximum-line-length#p2",
+      "maximum-line-length#p3",
+      "should-a-line-break-before-or-after-a-binary-ope#p2",
+      "blank-lines#p0"
      ],
      [
-      "architecture-overview#p0",
-      "architecture-overview#p1",
-      "stage-1-rule-based-structural-extraction#p0",
-      "stage-2-llm-metadata-generation#p0",
-      "stage-3-verification-pass#p4",
-      "full-transpiler-orchestrator#p0"
+      "indentation#p0",
+      "indentation#p1",
+      "indentation#p4",
+      "maximum-line-length#p3",
+      "blank-lines#p0",
+      "function-and-method-arguments#p0"
      ],
      [
-      "how-agents-use-files-today#p1",
-      "the-token-waste-problem-at-scale#p1",
-      "structural-limitations-of-markdown#p0",
-      "structural-limitations-of-markdown#p1",
-      "the-8-critical-gaps#p0",
-      "gap-3-no-confidence-or-staleness-signals#p0"
+      "source-file-encoding#p0",
+      "names-to-avoid#p0",
+      "type-variable-names#p0",
+      "function-and-variable-names#p0",
+      "method-names-and-instance-variables#p0",
+      "method-names-and-instance-variables#p1"
      ],
      [
-      "the-llm-native-routing-architecture#p1",
-      "architecture-overview#p0",
-      "architecture-overview#p1",
-      "stage-2-llm-metadata-generation#p0",
-      "stage-2-llm-metadata-generation#p1",
-      "full-transpiler-orchestrator#p0"
+      "maximum-line-length#p1",
+      "source-file-encoding#p0",
+      "comments#p0",
+      "comments#p1",
+      "block-comments#p0",
+      "inline-comments#p0"
      ]
     ]
    },
@@ -818,124 +828,124 @@
   },
   {
    "id": "s08",
-   "doc_id": "tui-spec",
-   "tau_doc": 14322,
-   "tau_passages": 13736,
+   "doc_id": "sqlite-atomic-commit",
+   "tau_doc": 12841,
+   "tau_passages": 12270,
    "dedup": {
     "content_by_turn": [
-     761,
-     828,
-     773,
-     438,
-     747
+     919,
+     1039,
+     433,
+     594,
+     948
     ],
     "packed_by_turn": [
-     1012,
-     1130,
-     1049,
-     700,
-     1400
+     1181,
+     1305,
+     631,
+     809,
+     1232
     ],
-    "content_total": 3547,
-    "packed_total": 5291,
+    "content_total": 3933,
+    "packed_total": 5158,
     "units_by_turn": [
      [
-      "frame-anatomy#p1",
-      "approvals-gp-the-trust-crux#p3",
-      "information-hierarchy#p0",
-      "terminal-ux-pattern-library#p0",
-      "accessibility-responsiveness#p0",
-      "accessibility-responsiveness#p1"
+      "2-hardware-assumptions#p0",
+      "2-hardware-assumptions#p2",
+      "7-4-single-page-updates-and-atomic-sector-writes#p0",
+      "7-4-single-page-updates-and-atomic-sector-writes#p1",
+      "9-2-incomplete-disk-flushes#p0",
+      "9-2-incomplete-disk-flushes#p1"
      ],
      [
-      "the-trust-bar-specification#p1",
-      "tasks-gt-work-queue#p0",
-      "tasks-gt-work-queue#p1",
-      "tasks-gt-work-queue#p2",
-      "tasks-gt-work-queue#p3",
-      "flow-h-investigate-a-failure#p0"
+      "3-2-acquiring-a-read-lock#p0",
+      "3-4-obtaining-a-reserved-lock#p0",
+      "3-8-obtaining-an-exclusive-lock#p0",
+      "3-8-obtaining-an-exclusive-lock#p1",
+      "3-12-releasing-the-lock#p1",
+      "4-4-rolling-back-incomplete-changes#p0"
      ],
      [
-      "memory-gm-3-layer-explorer#p2",
-      "skills-gk-capabilities-og-inspector#p0",
-      "skills-gk-capabilities-og-inspector#p1",
-      "skills-gk-capabilities-og-inspector#p2",
-      "skills-gk-capabilities-og-inspector#p3"
+      "3-single-file-commit#p0",
+      "3-10-flushing-changes-to-mass-storage#p0",
+      "3-11-deleting-the-rollback-journal#p1",
+      "3-12-releasing-the-lock#p2",
+      "5-multi-file-commit#p0"
      ],
      [
-      "audit-gl-immutable-ledger-timeline#p3",
-      "notification-toasts-bottom-right-transient-stack#p0",
-      "flow-d-approve-a-request#p0",
-      "recommended-backend-changes#p1",
-      "phase-4-meters-connections-polish#p0"
+      "7-1-cache-retained-between-transactions#p1",
+      "7-2-exclusive-access-mode#p0",
+      "7-2-exclusive-access-mode#p1",
+      "7-2-exclusive-access-mode#p2",
+      "9-1-broken-locking-implementations#p1"
      ],
      [
-      "question-where-it-is-answered-always-1-what-is-r#p0",
-      "personas-what-they-need-the-tui-to-do#p0",
-      "the-altitude-model-the-core-idea#p0",
-      "frame-anatomy#p0",
-      "the-trust-bar-specification#p0",
-      "component-inventory-textual-mapping#p0"
+      "5-1-separate-rollback-journals-for-each-database#p0",
+      "5-2-the-super-journal-file#p0",
+      "5-2-the-super-journal-file#p1",
+      "5-3-updating-rollback-journal-headers#p0",
+      "5-5-delete-the-super-journal-file#p0",
+      "5-6-clean-up-the-rollback-journals#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     761,
-     828,
-     886,
-     580,
-     747
+     919,
+     1039,
+     658,
+     653,
+     948
     ],
     "packed_by_turn": [
-     1012,
-     1130,
-     1212,
-     871,
-     1400
+     1181,
+     1305,
+     895,
+     907,
+     1232
     ],
-    "content_total": 3802,
-    "packed_total": 5625,
+    "content_total": 4217,
+    "packed_total": 5520,
     "units_by_turn": [
      [
-      "frame-anatomy#p1",
-      "approvals-gp-the-trust-crux#p3",
-      "information-hierarchy#p0",
-      "terminal-ux-pattern-library#p0",
-      "accessibility-responsiveness#p0",
-      "accessibility-responsiveness#p1"
+      "2-hardware-assumptions#p0",
+      "2-hardware-assumptions#p2",
+      "7-4-single-page-updates-and-atomic-sector-writes#p0",
+      "7-4-single-page-updates-and-atomic-sector-writes#p1",
+      "9-2-incomplete-disk-flushes#p0",
+      "9-2-incomplete-disk-flushes#p1"
      ],
      [
-      "the-trust-bar-specification#p1",
-      "tasks-gt-work-queue#p0",
-      "tasks-gt-work-queue#p1",
-      "tasks-gt-work-queue#p2",
-      "tasks-gt-work-queue#p3",
-      "flow-h-investigate-a-failure#p0"
+      "3-2-acquiring-a-read-lock#p0",
+      "3-4-obtaining-a-reserved-lock#p0",
+      "3-8-obtaining-an-exclusive-lock#p0",
+      "3-8-obtaining-an-exclusive-lock#p1",
+      "3-12-releasing-the-lock#p1",
+      "4-4-rolling-back-incomplete-changes#p0"
      ],
      [
-      "the-trust-bar-specification#p1",
-      "memory-gm-3-layer-explorer#p2",
-      "skills-gk-capabilities-og-inspector#p0",
-      "skills-gk-capabilities-og-inspector#p1",
-      "skills-gk-capabilities-og-inspector#p2",
-      "skills-gk-capabilities-og-inspector#p3"
+      "3-single-file-commit#p0",
+      "3-8-obtaining-an-exclusive-lock#p1",
+      "3-10-flushing-changes-to-mass-storage#p0",
+      "3-11-deleting-the-rollback-journal#p1",
+      "3-12-releasing-the-lock#p2",
+      "5-multi-file-commit#p0"
      ],
      [
-      "audit-gl-immutable-ledger-timeline#p3",
-      "notification-toasts-bottom-right-transient-stack#p0",
-      "flow-d-approve-a-request#p0",
-      "information-hierarchy#p0",
-      "recommended-backend-changes#p1",
-      "phase-4-meters-connections-polish#p0"
+      "3-8-obtaining-an-exclusive-lock#p0",
+      "7-1-cache-retained-between-transactions#p1",
+      "7-2-exclusive-access-mode#p0",
+      "7-2-exclusive-access-mode#p1",
+      "7-2-exclusive-access-mode#p2",
+      "9-1-broken-locking-implementations#p1"
      ],
      [
-      "question-where-it-is-answered-always-1-what-is-r#p0",
-      "personas-what-they-need-the-tui-to-do#p0",
-      "the-altitude-model-the-core-idea#p0",
-      "frame-anatomy#p0",
-      "the-trust-bar-specification#p0",
-      "component-inventory-textual-mapping#p0"
+      "5-1-separate-rollback-journals-for-each-database#p0",
+      "5-2-the-super-journal-file#p0",
+      "5-2-the-super-journal-file#p1",
+      "5-3-updating-rollback-journal-headers#p0",
+      "5-5-delete-the-super-journal-file#p0",
+      "5-6-clean-up-the-rollback-journals#p0"
      ]
     ]
    },
@@ -943,126 +953,123 @@
   },
   {
    "id": "s09",
-   "doc_id": "decisions-log",
-   "tau_doc": 47378,
-   "tau_passages": 45369,
+   "doc_id": "hmrc-vat-notice-700-22",
+   "tau_doc": 12385,
+   "tau_passages": 11770,
    "dedup": {
     "content_by_turn": [
-     865,
-     1024,
-     715,
-     654,
-     627
+     652,
+     479,
+     917,
+     646,
+     408
     ],
     "packed_by_turn": [
-     1190,
-     1374,
-     1026,
-     1008,
-     991
+     973,
+     811,
+     1241,
+     980,
+     706
     ],
-    "content_total": 3885,
-    "packed_total": 5589,
+    "content_total": 3102,
+    "packed_total": 4711,
     "units_by_turn": [
      [
-      "scheduler-dedup-jobs-scheduler-py#p0",
-      "job-queue-dead-letter-re-drive#p0",
-      "job-queue-dead-letter-re-drive#p1",
-      "job-queue-dead-letter-re-drive#p3",
-      "job-queue-dead-letter-re-drive#p4",
-      "ci-test-matrix-benchmark-deferred-non-blocking-f#p0"
+      "vat-notice-700-22-making-tax-digital-for-vat#p0",
+      "1-2-making-tax-digital-explained#p1",
+      "3-1-digital-record-keeping#p0",
+      "3-3-records-that-must-be-kept-digitally-electron#p0",
+      "4-agents#p2",
+      "9-how-hmrc-uses-your-information#p0"
      ],
      [
-      "hot-path-model-tiering-core-llm-routing-classifi#p1",
-      "perf-latency-regression-guard-recall-compaction#p1",
-      "perf-latency-regression-guard-recall-compaction#p2",
-      "files-changed#p1",
-      "adopt-a-code-standard-and-apply-it-with-a-ratche#p0",
-      "format-the-web-ui-once-then-check-lint-with-the#p0"
+      "1-2-making-tax-digital-explained#p0",
+      "2-1-who-is-exempt-from-making-tax-digital#p0",
+      "2-4-ask-hmrc-for-an-exemption#p1",
+      "3-2-2-submission-of-information-to-hmrc#p0",
+      "3-2-3-1-api-enabled-spreadsheets#p0"
      ],
      [
-      "weekly-failure-report-automation-2026-06-24#p0",
-      "weekly-failure-report-automation-2026-06-24#p1",
-      "weekly-failure-report-automation-2026-06-24#p2",
-      "weekly-failure-report-automation-2026-06-24#p3",
-      "weekly-failure-report-automation-2026-06-24#p4",
-      "weekly-failure-report-automation-2026-06-24#p5"
+      "3-2-functional-compatible-software#p0",
+      "3-2-3-bridging-software#p0",
+      "example-2-4#p0",
+      "example-2-4#p2",
+      "example-2-4#p3",
+      "example-7#p1"
      ],
      [
-      "feature-tier-eventbus-knowledge-graph-query-cach#p0",
-      "eventbus-reactivity-73199b7-adr#p0",
-      "knowledge-graph-memory-0518255#p1",
-      "frontend-query-cache-1475a52#p0",
-      "gate-results#p0",
-      "observability-sink-demoted-from-span-emitter-to#p1"
+      "3-3-1-designatory-data#p0",
+      "3-5-retail-schemes#p0",
+      "3-6-flat-rate-scheme#p0",
+      "3-7-gold-special-accounting-scheme#p0",
+      "3-8-margin-schemes#p0",
+      "example-4-2#p1"
      ],
      [
-      "make-chromadb-optional-on-the-way-to-sqlite-memo#p0",
-      "make-chromadb-optional-on-the-way-to-sqlite-memo#p1",
-      "make-sqlite-the-default-memory-backend-and-copy#p0",
-      "make-sqlite-the-default-memory-backend-and-copy#p2",
-      "remove-chromadb-without-migrating-vaults-2026-12#p0",
-      "remove-chromadb-without-migrating-vaults-2026-12#p1"
+      "3-3-records-that-must-be-kept-digitally-electron#p1",
+      "3-3-2-1-supplies-made-by-third-party-agents#p0",
+      "3-3-3-3-supplies-received-by-third-party-agents#p0",
+      "3-3-3-3-supplies-received-by-third-party-agents#p1"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     865,
-     1024,
-     715,
-     654,
-     627
+     652,
+     663,
+     917,
+     646,
+     577
     ],
     "packed_by_turn": [
-     1190,
-     1374,
-     1026,
-     1008,
+     973,
+     1039,
+     1241,
+     980,
      991
     ],
-    "content_total": 3885,
-    "packed_total": 5589,
+    "content_total": 3455,
+    "packed_total": 5224,
     "units_by_turn": [
      [
-      "scheduler-dedup-jobs-scheduler-py#p0",
-      "job-queue-dead-letter-re-drive#p0",
-      "job-queue-dead-letter-re-drive#p1",
-      "job-queue-dead-letter-re-drive#p3",
-      "job-queue-dead-letter-re-drive#p4",
-      "ci-test-matrix-benchmark-deferred-non-blocking-f#p0"
+      "vat-notice-700-22-making-tax-digital-for-vat#p0",
+      "1-2-making-tax-digital-explained#p1",
+      "3-1-digital-record-keeping#p0",
+      "3-3-records-that-must-be-kept-digitally-electron#p0",
+      "4-agents#p2",
+      "9-how-hmrc-uses-your-information#p0"
      ],
      [
-      "hot-path-model-tiering-core-llm-routing-classifi#p1",
-      "perf-latency-regression-guard-recall-compaction#p1",
-      "perf-latency-regression-guard-recall-compaction#p2",
-      "files-changed#p1",
-      "adopt-a-code-standard-and-apply-it-with-a-ratche#p0",
-      "format-the-web-ui-once-then-check-lint-with-the#p0"
+      "1-2-making-tax-digital-explained#p0",
+      "2-1-who-is-exempt-from-making-tax-digital#p0",
+      "2-4-ask-hmrc-for-an-exemption#p1",
+      "3-2-2-submission-of-information-to-hmrc#p0",
+      "3-2-3-1-api-enabled-spreadsheets#p0",
+      "9-how-hmrc-uses-your-information#p0"
      ],
      [
-      "weekly-failure-report-automation-2026-06-24#p0",
-      "weekly-failure-report-automation-2026-06-24#p1",
-      "weekly-failure-report-automation-2026-06-24#p2",
-      "weekly-failure-report-automation-2026-06-24#p3",
-      "weekly-failure-report-automation-2026-06-24#p4",
-      "weekly-failure-report-automation-2026-06-24#p5"
+      "3-2-functional-compatible-software#p0",
+      "3-2-3-bridging-software#p0",
+      "example-2-4#p0",
+      "example-2-4#p2",
+      "example-2-4#p3",
+      "example-7#p1"
      ],
      [
-      "feature-tier-eventbus-knowledge-graph-query-cach#p0",
-      "eventbus-reactivity-73199b7-adr#p0",
-      "knowledge-graph-memory-0518255#p1",
-      "frontend-query-cache-1475a52#p0",
-      "gate-results#p0",
-      "observability-sink-demoted-from-span-emitter-to#p1"
+      "3-3-1-designatory-data#p0",
+      "3-5-retail-schemes#p0",
+      "3-6-flat-rate-scheme#p0",
+      "3-7-gold-special-accounting-scheme#p0",
+      "3-8-margin-schemes#p0",
+      "example-4-2#p1"
      ],
      [
-      "make-chromadb-optional-on-the-way-to-sqlite-memo#p0",
-      "make-chromadb-optional-on-the-way-to-sqlite-memo#p1",
-      "make-sqlite-the-default-memory-backend-and-copy#p0",
-      "make-sqlite-the-default-memory-backend-and-copy#p2",
-      "remove-chromadb-without-migrating-vaults-2026-12#p0",
-      "remove-chromadb-without-migrating-vaults-2026-12#p1"
+      "3-3-records-that-must-be-kept-digitally-electron#p0",
+      "3-3-records-that-must-be-kept-digitally-electron#p1",
+      "3-3-1-designatory-data#p0",
+      "3-3-2-1-supplies-made-by-third-party-agents#p0",
+      "3-3-3-3-supplies-received-by-third-party-agents#p0",
+      "3-3-3-3-supplies-received-by-third-party-agents#p1"
      ]
     ]
    },
@@ -1070,124 +1077,121 @@
   },
   {
    "id": "s10",
-   "doc_id": "og-paper-v2",
-   "tau_doc": 52836,
-   "tau_passages": 51852,
+   "doc_id": "pep-0572-assignment-expressions",
+   "tau_doc": 9406,
+   "tau_passages": 9053,
    "dedup": {
     "content_by_turn": [
-     900,
-     567,
-     754,
-     763,
-     753
+     625,
+     472,
+     553,
+     876,
+     271
     ],
     "packed_by_turn": [
-     1223,
-     836,
+     886,
+     867,
+     767,
      1082,
-     1091,
-     1028
+     440
     ],
-    "content_total": 3737,
-    "packed_total": 5260,
+    "content_total": 2797,
+    "packed_total": 4042,
     "units_by_turn": [
      [
-      "6-2-index-and-lookup-cost#p0",
-      "index-size#p0",
-      "cost-of-one-node#p0",
-      "cost-of-one-node#p1",
-      "oracle-selection#p0",
-      "collections#p5"
+      "pep-572-assignment-expressions#p0",
+      "abstract#p0",
+      "the-importance-of-real-code#p0",
+      "the-importance-of-real-code#p1",
+      "the-importance-of-real-code#p3",
+      "the-importance-of-real-code#p4"
      ],
      [
-      "1-introduction#p10",
-      "5-5-accuracy-and-evidence-recall#p2",
-      "6-3-accuracy-and-tokens-read#p7",
-      "model-written-keywords#p0",
-      "edges#p0"
+      "closest-equivalent-is-p-optional-int-as-a-separa#p0",
+      "specification-changes-during-implementation#p0",
+      "copy-py#p0",
+      "sysconfig-py#p1",
+      "simplifying-list-comprehensions#p0",
+      "capturing-condition-values#p0"
      ],
      [
-      "definition-3-read-share#p0",
-      "6-6-effect-of-document-length#p2",
-      "scaling#p1",
-      "passages-and-budgets#p3",
-      "whole-or-partial-reading#p0",
-      "appendix-c-additional-tables#p9"
+      "syntax-and-semantics#p0",
+      "exceptional-cases#p0",
+      "exceptional-cases#p1",
+      "allowing-commas-to-the-right#p0"
      ],
      [
-      "4-3-fidelity-check#p3",
-      "7-scaling-and-operation#p6",
-      "7-8-integrity-and-concurrent-writes#p0",
-      "proposition-11-conditional-writes#p0",
-      "proof-12#p0",
-      "proof-12#p1"
+      "alternative-spellings#p0",
+      "alternative-spellings#p1",
+      "alternative-spellings#p3",
+      "alternative-spellings#p4",
+      "expr#p0",
+      "expr#p1"
      ],
      [
-      "2-1-design-goals#p1",
-      "4-2-routing-metadata#p0",
-      "4-3-fidelity-check#p4",
-      "routing-method#p0",
-      "7-2-selection-metadata-that-is-never-delivered#p1"
+      "changing-the-scope-rules-for-comprehensions#p0",
+      "appendix-a-tim-peters-s-findings#p0",
+      "appendix-c-no-changes-to-scope-semantics#p0"
      ]
     ]
    },
    "nodedup": {
     "content_by_turn": [
-     900,
-     709,
-     754,
-     763,
-     876
+     625,
+     472,
+     574,
+     876,
+     525
     ],
     "packed_by_turn": [
-     1223,
-     1023,
+     886,
+     867,
+     883,
      1082,
-     1091,
-     1183
+     805
     ],
-    "content_total": 4002,
-    "packed_total": 5602,
+    "content_total": 3072,
+    "packed_total": 4523,
     "units_by_turn": [
      [
-      "6-2-index-and-lookup-cost#p0",
-      "index-size#p0",
-      "cost-of-one-node#p0",
-      "cost-of-one-node#p1",
-      "oracle-selection#p0",
-      "collections#p5"
+      "pep-572-assignment-expressions#p0",
+      "abstract#p0",
+      "the-importance-of-real-code#p0",
+      "the-importance-of-real-code#p1",
+      "the-importance-of-real-code#p3",
+      "the-importance-of-real-code#p4"
      ],
      [
-      "1-introduction#p10",
-      "5-5-accuracy-and-evidence-recall#p2",
-      "index-size#p0",
-      "6-3-accuracy-and-tokens-read#p7",
-      "model-written-keywords#p0",
-      "edges#p0"
+      "closest-equivalent-is-p-optional-int-as-a-separa#p0",
+      "specification-changes-during-implementation#p0",
+      "copy-py#p0",
+      "sysconfig-py#p1",
+      "simplifying-list-comprehensions#p0",
+      "capturing-condition-values#p0"
      ],
      [
-      "definition-3-read-share#p0",
-      "6-6-effect-of-document-length#p2",
-      "scaling#p1",
-      "passages-and-budgets#p3",
-      "whole-or-partial-reading#p0",
-      "appendix-c-additional-tables#p9"
+      "the-importance-of-real-code#p4",
+      "syntax-and-semantics#p0",
+      "exceptional-cases#p0",
+      "exceptional-cases#p1",
+      "capturing-condition-values#p0",
+      "allowing-commas-to-the-right#p0"
      ],
      [
-      "4-3-fidelity-check#p3",
-      "7-scaling-and-operation#p6",
-      "7-8-integrity-and-concurrent-writes#p0",
-      "proposition-11-conditional-writes#p0",
-      "proof-12#p0",
-      "proof-12#p1"
+      "alternative-spellings#p0",
+      "alternative-spellings#p1",
+      "alternative-spellings#p3",
+      "alternative-spellings#p4",
+      "expr#p0",
+      "expr#p1"
      ],
      [
-      "1-introduction#p10",
-      "2-1-design-goals#p1",
-      "4-2-routing-metadata#p0",
-      "4-3-fidelity-check#p4",
-      "routing-method#p0",
-      "7-2-selection-metadata-that-is-never-delivered#p1"
+      "pep-572-assignment-expressions#p0",
+      "the-importance-of-real-code#p1",
+      "the-importance-of-real-code#p4",
+      "changing-the-scope-rules-for-comprehensions#p0",
+      "appendix-a-tim-peters-s-findings#p0",
+      "appendix-c-no-changes-to-scope-semantics#p0"
      ]
     ]
    },
