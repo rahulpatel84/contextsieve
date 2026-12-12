@@ -1,0 +1,333 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><title>Architecture</title><style>
+@page { size: A4; margin: 22mm 20mm; }
+body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; line-height: 1.45; }
+pre, code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; white-space: pre-wrap; }
+table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: 2px 4px; }
+</style></head>
+<body>
+<h1>Architecture</h1>
+<p>Hachi is a local-first autonomous agent engine.
+This document describes the major components and how they interact.</p>
+<h2>Overview</h2>
+<pre><code>User input
+    │
+    ▼
+┌─────────────────────────────────────────────────┐
+│  Entry points (CLI / TUI / Gateway / Channels)  │
+│  src/hachi/cli/main.py                          │
+│  src/hachi/tui/cockpit/app.py                   │
+│  src/hachi/gateway/fastapi_app.py               │
+└──────────────────────┬──────────────────────────┘
+                       │ session.chat()
+                       ▼
+          ┌────────────────────────┐
+          │  Orchestrator          │  src/hachi/gateway/orchestrator.py
+          │  (session boot, wiring)│
+          └────────────┬───────────┘
+                       │ run()
+                       ▼
+          ┌────────────────────────┐
+          │  ExecutionLoop (ReAct) │  src/hachi/core/agent/_loop.py
+          │  tool calls ↔ LLM     │
+          └────────────┬───────────┘
+              ┌────────┴────────┐
+              ▼                 ▼
+    ┌──────────────┐   ┌─────────────────┐
+    │ ToolRegistry │   │ BaseLLMClient   │  src/hachi/core/llm/_client.py
+    │ (tools./)    │   │ (Anthropic API) │
+    └──────────────┘   └─────────────────┘
+</code></pre>
+<h2>Key entry points</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/hachi/cli/main.py</code></td>
+<td>Builds the Typer app and registers the command groups</td>
+</tr>
+<tr>
+<td><code>src/hachi/cli/commands/</code></td>
+<td>One module per command group, each with a <code>register(app)</code> or a Typer sub-app</td>
+</tr>
+<tr>
+<td><code>src/hachi/cli/launch.py</code></td>
+<td>Starts a session in the terminal: the Textual TUI, the Rich REPL, or one task</td>
+</tr>
+<tr>
+<td><code>src/hachi/cli/gateway_server.py</code></td>
+<td>Runs the gateway HTTP server for <code>hachi gateway</code>, <code>hachi serve</code>, and the TUI</td>
+</tr>
+<tr>
+<td><code>src/hachi/cli/gateway_runtime/</code></td>
+<td>In-process gateway runtime: one mixin per API area</td>
+</tr>
+<tr>
+<td><code>src/hachi/gateway/orchestrator.py</code></td>
+<td>Session boot: wires workspace, tools, LLM, memory</td>
+</tr>
+<tr>
+<td><code>src/hachi/core/agent/_loop.py</code></td>
+<td>ReAct execution loop; drives tool calling</td>
+</tr>
+<tr>
+<td><code>src/hachi/core/agent/_turn_context.py</code></td>
+<td>Frozen per-turn snapshot (no shared mutable state)</td>
+</tr>
+<tr>
+<td><code>src/hachi/og_engine/</code></td>
+<td>ObjectGraph (<code>.og</code>) parser and skill indexer</td>
+</tr>
+<tr>
+<td><code>src/hachi/tools/</code></td>
+<td>All LLM-callable tool implementations</td>
+</tr>
+<tr>
+<td><code>src/hachi/tui/cockpit/app.py</code></td>
+<td>Textual UI ("Hachi Cockpit")</td>
+</tr>
+<tr>
+<td><code>src/hachi/gateway/fastapi_app.py</code></td>
+<td>FastAPI control plane (REST + SSE)</td>
+</tr>
+<tr>
+<td><code>src/hachi/core/events/_taxonomy.py</code></td>
+<td>Typed event contract consumed by TUI and gateway</td>
+</tr>
+</tbody>
+</table>
+<h2>Core loop (<code>src/hachi/core/agent/_loop.py</code>)</h2>
+<p>The loop implements the ReAct (reason + act) pattern:</p>
+<ol>
+<li>Build a <code>TurnContext</code>, a frozen snapshot of the current turn state.</li>
+<li>Call the LLM with the full message history + tool specs.</li>
+<li>For each tool call in the response: validate via <code>PermissionGate</code>, dispatch to the matching <code>ToolSpec</code>, and append the result.</li>
+<li>If the response is a final text message, emit <code>session.chat.completed</code> and return.</li>
+<li>If the iteration limit is reached, return a partial summary with <code>status=incomplete</code>.</li>
+</ol>
+<p>There is no shared mutable state per turn.
+<code>TurnContext</code> is a frozen dataclass; all accumulation happens in local lists that are flushed to the shared history only on a clean turn exit.</p>
+<h2>ObjectGraph (.og) skill system (<code>src/hachi/og_engine/</code>)</h2>
+<p>Skills are <code>.og</code> files, not markdown.
+Each file is a graph of typed nodes.
+The agent reads skills in three ranked passes, stopping as soon as it has what it needs:</p>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Content</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pass 1: index</td>
+<td><code>::index</code> routing table (~30 tok / file)</td>
+<td>Very cheap</td>
+</tr>
+<tr>
+<td>Pass 2: dense</td>
+<td><code>::dense</code> summaries for matching candidates</td>
+<td>Cheap</td>
+</tr>
+<tr>
+<td>Pass 3: full</td>
+<td><code>::full</code> content for the single best node</td>
+<td>Exact skill size</td>
+</tr>
+</tbody>
+</table>
+<p>Key components:</p>
+<ul>
+<li><code>SkillEngine</code> (<code>engine.py</code>): indexes <code>.og</code> files; provides <code>search()</code> (BM25), <code>peek()</code> (Pass 2), <code>resolve_node()</code> (Pass 3), and persistent usage tracking (<code>state_dir/skill_usage.json</code> via <code>get_hachi_paths()</code>).</li>
+<li><code>parse_og_file()</code> (<code>parser.py</code>): pure-Python parser; <code>.og</code> is data, never code.</li>
+<li><code>lint_og_file()</code> (<code>engine.py</code>): structural linter; <code>missing-index</code> and <code>dense-over-budget</code> are errors for skill-role nodes, blocking in CI.</li>
+<li>Qualified node IDs: nodes are indexed as <code>&lt;file-stem&gt;:&lt;node&gt;</code> to prevent silent shadowing between user, community, and built-in skill files.</li>
+</ul>
+<p>Default skill library: <code>src/hachi/default_skills/**/*.og</code></p>
+<h2>Memory (<code>src/hachi/core/</code>)</h2>
+<p>Three-layer split:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active context</td>
+<td>In-memory message history</td>
+<td>Managed per-turn by <code>MemoryManager</code>; compacted asynchronously via the jobs queue</td>
+</tr>
+<tr>
+<td>SessionStore</td>
+<td><code>state_dir/sessions.db</code> (SQLite)</td>
+<td>Per-session transcript; every turn appended</td>
+</tr>
+<tr>
+<td>Long-term memory</td>
+<td><code>.og</code> files in <code>data_dir/memory/</code>, indexed in <code>state_dir/memory_index.db</code></td>
+<td>Long-lived facts: the user's profile, the agent's directives, workspace facts, and past-session episodes (<a href="../guides/memory.md">memory guide</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Memory writes go through the jobs queue (<code>src/hachi/jobs/queue/</code>), never inline during the turn.
+<code>MemoryGuard</code> quarantines writes from untrusted content.
+Failed writes surface in the <code>jobs/failed</code> read-model (visible in the TUI badge).</p>
+<h2>Permission gating (<code>src/hachi/core/security/_permissions.py</code>)</h2>
+<p><code>device-permissions.og</code> (in the platformdirs config dir) declares:</p>
+<ul>
+<li>Allowed filesystem roots (reads and writes)</li>
+<li>Allowed / blocked shell commands</li>
+<li>MCP server toggles</li>
+<li>Integration scopes</li>
+</ul>
+<p><code>PermissionGate</code> wraps every OS-touching tool call and checks the gate at call time, not as a prompt.
+Denials emit <code>tool.call.denied</code> runtime events.</p>
+<h2>Sub-agent delegation (<code>src/hachi/core/agent/_sub_agent.py</code>)</h2>
+<p><code>delegate_task(role="...", task="...")</code> creates a scoped <code>ToolRegistry</code>, loads the matching <code>brain-&lt;role&gt;.og</code> via <code>RoleResolver</code>, and runs a child <code>ExecutionLoop</code> in isolation.
+Results return via <code>delegation_log</code> in <code>MemoryVault</code>.</p>
+<p><code>RoleResolver</code> looks up role files in order:</p>
+<ol>
+<li><code>&lt;platformdirs data_dir&gt;/skills/roles/&lt;role&gt;.og</code> (user-defined overrides)</li>
+<li>Legacy <code>~/.hachi/skills/roles/&lt;role&gt;.og</code> (read shim, for migration)</li>
+<li><code>src/hachi/default_skills/roles/&lt;role&gt;.og</code> (built-in)</li>
+</ol>
+<h2>Runtime events (<code>src/hachi/core/events/_taxonomy.py</code>)</h2>
+<p>All significant lifecycle moments emit typed events following <code>&lt;domain&gt;.&lt;noun&gt;.&lt;verb&gt;</code> (for example <code>tool.call.started</code>, <code>session.chat.completed</code>, <code>jobs.write.failed</code>).
+The TUI and gateway consume these via <code>RuntimeReadModels</code>, so there is no direct coupling between the loop and the display layer.</p>
+<h2>Gateway / REST API (<code>src/hachi/gateway/fastapi_app.py</code>)</h2>
+<p><code>create_gateway_app</code> builds the app and includes one router per API area from <code>src/hachi/gateway/routes/</code>, with their models in <code>src/hachi/gateway/schemas/</code>.</p>
+<p>FastAPI control plane exposing:</p>
+<ul>
+<li><code>POST /sessions</code>: create a session (lazy-boots the agent)</li>
+<li><code>POST /sessions/{id}/messages</code>: send a message; returns JSON</li>
+<li><code>GET  /sessions/{id}/events</code>: JSON snapshot of past events (paginated via <code>after</code>/<code>limit</code>)</li>
+<li><code>GET  /sessions/{id}/stream</code>: SSE event stream (the real live-update channel; auto-reconnects)</li>
+<li><code>GET  /health</code>: liveness probe</li>
+<li><code>POST /v1/chat/completions</code>: OpenAI-compat facade</li>
+</ul>
+<p>Start standalone: <code>uv run hachi gateway --host 127.0.0.1 --port 8787 --runtime</code></p>
+<h2>Frontend contract</h2>
+<p>The <code>frontend/</code> app generates TypeScript API types into <code>frontend/src/lib/data/schema.d.ts</code> from <code>openapi/hachi-openapi.json</code> via <code>openapi-typescript</code>.
+After any gateway route change, regenerate both:</p>
+<pre><code class="language-bash">uv run hachi gateway-openapi --output openapi/hachi-openapi.json
+npm run --prefix frontend generate:api
+</code></pre>
+<p>CI enforces this via the <code>frontend-contract</code> job: <code>check:api</code> re-exports the schema and runs <code>git diff --exit-code</code> on <code>schema.d.ts</code>, then <code>typecheck</code>.
+The hand-authored UI types live in <code>frontend/src/lib/data/types.ts</code>; <code>schema.d.ts</code> is the generated transport contract (<code>paths</code> / <code>components["schemas"]</code>).
+See BB-4 in <code>docs/bug-bank.md</code>.</p>
+<h2>Platform paths</h2>
+<p>All user data goes through <code>get_hachi_paths()</code> (<code>src/hachi/core/config/_paths.py</code>), which returns platformdirs-based paths:</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_dir</code></td>
+<td><code>settings.toml</code>, <code>device-permissions.og</code>, <code>brain.og</code></td>
+</tr>
+<tr>
+<td><code>data_dir</code></td>
+<td><code>skills/</code> (user skill library)</td>
+</tr>
+<tr>
+<td><code>state_dir</code></td>
+<td><code>sessions.db</code>, <code>skill_usage.json</code>, <code>schedules.json</code>, <code>checkpoints/</code></td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td>Transient caches</td>
+</tr>
+</tbody>
+</table>
+<h2>Architecture decisions (ADRs)</h2>
+<p>Settled decisions live in <a href="../DECISIONS.md"><code>DECISIONS.md</code></a>, the running log, newest at the bottom.
+A major architectural choice that needs alternatives analysis and a long-lived reference is promoted to a numbered ADR under <a href="adr/"><code>docs/architecture/adr/</code></a> (<code>0001…</code>) and linked from its <code>DECISIONS.md</code> entry.
+The two-tier convention, the copy-me template, and the index are in the <a href="adr/README.md">ADR README</a>; <code>scripts/check_adrs.py</code> (advisory in the gate) keeps every ADR well-formed and indexed.</p>
+<h2>CI pipeline (<code>.github/workflows/ci.yml</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test</code></td>
+<td><code>pytest -q --cov</code>: the full suite on Linux, with the coverage floor from <code>pyproject.toml</code></td>
+</tr>
+<tr>
+<td><code>security</code></td>
+<td><code>hachi security-audit --fail-on-high</code> (PRs add <code>--fail-on-medium</code>); pip-audit; bandit</td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td><code>ruff check src tests</code> (blocking); full-tree <code>mypy</code> (advisory); <code>mypy-strict-gate.ini</code> (blocking on PRs); architecture checks: <code>import-linter</code> layering (blocking) + <code>deptry</code>/<code>vulture</code>/complexity totals (advisory); on PRs, the docstring check and the Python part of <code>scripts/check_standard.py</code> (blocking); the writing check (blocking)</td>
+</tr>
+<tr>
+<td><code>skill-lint</code></td>
+<td><code>python scripts/lint_skills.py</code>: 0 errors across shipped <code>.og</code> files</td>
+</tr>
+<tr>
+<td><code>eval</code></td>
+<td><code>hachi eval run</code>: replays the eval corpus through the real loop; blocks loop regressions</td>
+</tr>
+<tr>
+<td><code>frontend-contract</code></td>
+<td>re-export OpenAPI, <code>check:api</code> diff on <code>schema.d.ts</code>, frontend <code>typecheck</code>, Vitest, Biome formatting; on PRs, the frontend part of <code>scripts/check_standard.py</code></td>
+</tr>
+<tr>
+<td><code>docker-smoke</code></td>
+<td><code>docker compose config</code> + build the backend &amp; frontend images</td>
+</tr>
+</tbody>
+</table>
+<p><code>scripts/preflight.py</code> runs these same checks locally in one command.
+Get it green before proposing a push.</p>
+<h3>Enforced layering (import-linter)</h3>
+<p><code>import-linter</code> (config in <code>pyproject.toml</code> <code>[tool.importlinter]</code>) makes the layering below a mechanical contract, not a convention.
+A new import that crosses a forbidden boundary fails the gate:</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph edges[&quot;edges · entry adapters / transports&quot;]
+        direction LR
+        cli; tui; channels
+    end
+    subgraph service[&quot;service · the REST surface and its consumers&quot;]
+        direction LR
+        gateway; client; sdk
+    end
+    subgraph engine[&quot;engine · the pure foundation&quot;]
+        direction LR
+        core; og_engine; tools; jobs; integrations
+    end
+    edges --&gt; service --&gt; engine
+    edges --&gt; engine
+    engine -. &quot;forbidden by import-linter&quot; .-&gt; service
+    engine -. &quot;forbidden by import-linter&quot; .-&gt; edges
+    service -. &quot;forbidden by import-linter&quot; .-&gt; edges
+    linkStyle 3,4,5 stroke:#d9534f,stroke-width:2px,stroke-dasharray:6 4
+</code></pre>
+<p>Solid arrows are the allowed direction of dependency.
+The red dashed arrows are what <code>import-linter</code> blocks: the engine reaching back up into the service or the edges, and the service reaching up into the edges.</p>
+<ul>
+<li><code>og_engine</code> is pure: it may depend on <code>core</code> and nothing else in the tree.</li>
+<li>The engine must not import the edges (<code>cli</code>, <code>tui</code>, <code>channels</code>) or the service layer (<code>gateway</code>, <code>client</code>, <code>sdk</code>).</li>
+<li>The service layer must not import the edges.</li>
+</ul>
+<p>A handful of pre-existing inversion seams (for example <code>core.runtime.resume → cli.gateway_runtime</code>, <code>core.config._onboarding → gateway.workspace</code>) are frozen as commented <code>ignore_imports</code> entries.
+They are visible debt to retire behind a <code>core</code>-owned control-plane protocol, not new couplings to copy.
+Removing a seam makes its frozen entry error (so the allowlist self-cleans).</p>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><title>ADR-0009: Store memory in SQLite, with the .og files as the source of truth</title><style>
+@page { size: A4; margin: 22mm 20mm; }
+body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; line-height: 1.45; }
+pre, code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; white-space: pre-wrap; }
+table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: 2px 4px; }
+</style></head>
+<body>
+<h1>ADR-0009: Store memory in SQLite, with the .og files as the source of truth</h1>
+<ul>
+<li>Status: Accepted</li>
+<li>Date: 2026-12-05</li>
+<li>Deciders: Hachi maintainers</li>
+<li>Related: <a href="0006-lock-the-tech-stack.md">ADR-0006</a>, the <a href="../../guides/memory.md">memory guide</a>, #238, #275, and the 2026-12-05 entry in <a href="../../DECISIONS.md"><code>DECISIONS.md</code></a></li>
+</ul>
+<h2>Context</h2>
+<p>Hachi remembers in three layers: the active context of a session, the session transcripts in SQLite (<code>sessions.db</code>), and long-lived facts.
+Long-lived facts live in two places today.
+<code>MemoryWriter</code> writes typed nodes to <code>.og</code> files that people can read, edit, and sync with git, and <code>MemoryIndex</code> keeps an FTS5 keyword index over them.
+The <code>MemoryVault</code> keeps the same kind of facts in ChromaDB for semantic search, and recall merges both with reciprocal rank fusion.
+ChromaDB also backs skill ranking by embedding and attachment search, each with its own client.</p>
+<p>ChromaDB costs more than it gives a single-user, local-first product:</p>
+<ul>
+<li>It brings in 54 packages that Hachi doesn't otherwise need, among them the Kubernetes client, gRPC, ONNX Runtime, and OpenTelemetry.</li>
+<li>Version 1.5.9, the newest, has two critical and two high advisories with no fix (<code>SECURITY.md</code>).</li>
+<li>It has caused test failures that are hard to isolate (BB-3, #241).</li>
+<li>It adds 200 to 600 ms to the first turn while the client and the embedding model load.</li>
+</ul>
+<p>Nothing measures recall quality today; the memory guide's assessment is a design estimate.</p>
+<h2>Decision</h2>
+<p>We will make SQLite the memory store and keep the <code>.og</code> memory files as the source of truth.</p>
+<ol>
+<li>The <code>.og</code> files under the memory folder remain what Hachi writes and what people read, edit, back up, and sync.</li>
+<li>One SQLite index holds the search structures derived from them: FTS5 for keywords, which exists, and <code>sqlite-vec</code> for vectors.
+   Recall merges the two with the reciprocal rank fusion Hachi already uses.
+   The index can always be rebuilt from the files.</li>
+<li>Embeddings come from a small embedding protocol.
+   The default is a local model, the same <code>all-MiniLM-L6-v2</code> that ChromaDB uses today, so recall stays comparable; a provider's embedding API can be plugged in instead.</li>
+<li>Every backend implements the memory provider protocol in <code>src/hachi/core/memory/_provider.py</code>, so the agent doesn't change when the store does.</li>
+</ol>
+<p>The steps, each its own pull request:</p>
+<ol>
+<li>Make chromadb optional (#275).
+   Without the <code>memory</code> extra, the <code>chroma</code> backend falls back to keyword-only recall over the <code>.og</code> files.</li>
+<li>Add a recall benchmark with a fixed corpus and queries, so backends can be compared with numbers.</li>
+<li>Build the SQLite vector backend behind the provider protocol, and compare it with ChromaDB on the benchmark.</li>
+<li>Make it the default once it matches ChromaDB, with a migration for existing vaults (<code>memory/_exporter.py</code> already exports ChromaDB facts to <code>.og</code> files).</li>
+<li>Retire the ChromaDB backend in a later ADR.</li>
+</ol>
+<p><code>sqlite-vec</code> and the embedding runtime are new runtime dependencies, and their pull request names the exact packages for approval.</p>
+<h2>Alternatives considered</h2>
+<ol>
+<li>Keep ChromaDB as the semantic store, as an optional extra.
+   Rejected as the end state, because the base install would stay without semantic recall and the dependency, security, and test costs would remain for anyone who wants it.
+   It remains the interim backend until step 4.</li>
+<li>Another embedded vector database, such as LanceDB.
+   Rejected because it adds a second storage engine next to SQLite, against ADR-0006's one tool per job.</li>
+<li>A server vector database, such as Postgres with <code>pgvector</code> or Qdrant.
+   Rejected for the product as it is: Hachi is single-tenant and local-first, and a database server is too heavy for one person's memory of tens of thousands of facts, where brute-force vector search in SQLite is fast enough.
+   A hosted, multi-tenant Hachi would implement the same provider protocol on Postgres with <code>pgvector</code>; multi-tenancy is out of scope until an ADR changes that.</li>
+</ol>
+<h2>Consequences</h2>
+<p>Positive: one store for one person's memory, in files they can read and a single index file that rebuilds from them.
+The base install drops about half its dependencies and the open ChromaDB advisories.</p>
+<p>Negative / cost: until step 4, an install without the <code>memory</code> extra has keyword-only recall.
+Building and benchmarking the SQLite backend is new work, and <code>sqlite-vec</code> needs SQLite extension loading, which some Python builds turn off; step 3 checks the platforms Hachi supports.</p>
+<p>Reversibility: medium.
+The provider protocol is the seam: the ChromaDB backend keeps working until it is retired, and switching back is a configuration change.</p>
+</body></html>
