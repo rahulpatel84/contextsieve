@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -122,6 +123,18 @@ def fig4():
     plt.close(fig)
 
 
+def design_diagrams():
+    """fig0 (architecture and security pipeline) and fig5 (multi-turn dedup and cache packing) as bespoke SVG."""
+    import xml.dom.minidom
+
+    from diagrams import fig0, fig5
+
+    for name, build in (("fig0_architecture_design", fig0), ("fig5_multiturn_cache_flow", fig5)):
+        svg = build()
+        xml.dom.minidom.parseString(svg.encode("utf-8"))  # well-formedness check
+        (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4()
+    design_diagrams(); fig1(); fig2(); fig3(); fig4()
     print("figures:", sorted(p.name for p in OUT.iterdir() if p.suffix in {".png", ".svg"}))
