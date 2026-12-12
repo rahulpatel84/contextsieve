@@ -1,0 +1,1198 @@
+{
+ "schema_version": 1,
+ "kind": "contextsieve_bound_check",
+ "sessions": [
+  {
+   "id": "s01",
+   "doc_id": "hachi-readme",
+   "tau_doc": 2982,
+   "tau_passages": 2898,
+   "dedup": {
+    "content_by_turn": [
+     625,
+     955,
+     310,
+     383,
+     251
+    ],
+    "packed_by_turn": [
+     786,
+     1103,
+     379,
+     471,
+     326
+    ],
+    "content_total": 2524,
+    "packed_total": 3065,
+    "units_by_turn": [
+     [
+      "one-line-install#p0",
+      "from-source#p0",
+      "web-ui#p0",
+      "other-commands#p0",
+      "project-status#p0",
+      "contributing#p0"
+     ],
+     [
+      "hachi#p0",
+      "why-hachi#p0",
+      "the-og-format#p0",
+      "architecture#p1",
+      "safety#p0",
+      "security#p0"
+     ],
+     [
+      "architecture#p0",
+      "architecture#p2"
+     ],
+     [
+      "preamble#p0",
+      "the-og-format#p1",
+      "license#p0"
+     ],
+     [
+      "token-use#p0",
+      "documentation#p0"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     625,
+     955,
+     837,
+     827,
+     825
+    ],
+    "packed_by_turn": [
+     786,
+     1103,
+     981,
+     980,
+     987
+    ],
+    "content_total": 4069,
+    "packed_total": 4837,
+    "units_by_turn": [
+     [
+      "one-line-install#p0",
+      "from-source#p0",
+      "web-ui#p0",
+      "other-commands#p0",
+      "project-status#p0",
+      "contributing#p0"
+     ],
+     [
+      "hachi#p0",
+      "why-hachi#p0",
+      "the-og-format#p0",
+      "architecture#p1",
+      "safety#p0",
+      "security#p0"
+     ],
+     [
+      "web-ui#p0",
+      "architecture#p0",
+      "architecture#p1",
+      "architecture#p2",
+      "safety#p0",
+      "security#p0"
+     ],
+     [
+      "preamble#p0",
+      "web-ui#p0",
+      "the-og-format#p0",
+      "the-og-format#p1",
+      "project-status#p0",
+      "license#p0"
+     ],
+     [
+      "why-hachi#p0",
+      "other-commands#p0",
+      "the-og-format#p0",
+      "token-use#p0",
+      "safety#p0",
+      "documentation#p0"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s02",
+   "doc_id": "style-guide",
+   "tau_doc": 2553,
+   "tau_passages": 2498,
+   "dedup": {
+    "content_by_turn": [
+     926,
+     533,
+     477,
+     239,
+     124
+    ],
+    "packed_by_turn": [
+     1084,
+     678,
+     596,
+     323,
+     184
+    ],
+    "content_total": 2299,
+    "packed_total": 2865,
+    "units_by_turn": [
+     [
+      "the-short-version#p0",
+      "voice#p0",
+      "punctuation#p0",
+      "markdown#p0",
+      "docstrings-and-comments#p0",
+      "the-check#p1"
+     ],
+     [
+      "writing-style-guide#p0",
+      "where-it-applies#p0",
+      "commit-messages-and-pull-requests#p0",
+      "the-check#p0",
+      "the-check#p2"
+     ],
+     [
+      "voice#p1",
+      "words-and-patterns-to-avoid#p0",
+      "punctuation#p1",
+      "markdown#p1"
+     ],
+     [
+      "words-and-patterns-to-avoid#p1",
+      "the-check#p3"
+     ],
+     [
+      "docstrings-and-comments#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     926,
+     751,
+     627,
+     681,
+     690
+    ],
+    "packed_by_turn": [
+     1084,
+     916,
+     768,
+     843,
+     862
+    ],
+    "content_total": 3675,
+    "packed_total": 4473,
+    "units_by_turn": [
+     [
+      "the-short-version#p0",
+      "voice#p0",
+      "punctuation#p0",
+      "markdown#p0",
+      "docstrings-and-comments#p0",
+      "the-check#p1"
+     ],
+     [
+      "writing-style-guide#p0",
+      "where-it-applies#p0",
+      "commit-messages-and-pull-requests#p0",
+      "the-check#p0",
+      "the-check#p1",
+      "the-check#p2"
+     ],
+     [
+      "the-short-version#p0",
+      "voice#p1",
+      "words-and-patterns-to-avoid#p0",
+      "punctuation#p1",
+      "markdown#p1"
+     ],
+     [
+      "writing-style-guide#p0",
+      "words-and-patterns-to-avoid#p1",
+      "the-check#p0",
+      "the-check#p1",
+      "the-check#p2",
+      "the-check#p3"
+     ],
+     [
+      "punctuation#p0",
+      "docstrings-and-comments#p0",
+      "docstrings-and-comments#p1",
+      "commit-messages-and-pull-requests#p0",
+      "the-check#p0",
+      "the-check#p2"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s03",
+   "doc_id": "architecture-overview",
+   "tau_doc": 3049,
+   "tau_passages": 2890,
+   "dedup": {
+    "content_by_turn": [
+     680,
+     448,
+     442,
+     316,
+     0
+    ],
+    "packed_by_turn": [
+     898,
+     578,
+     611,
+     419,
+     0
+    ],
+    "content_total": 1886,
+    "packed_total": 2506,
+    "units_by_turn": [
+     [
+      "key-entry-points#p0",
+      "memory-src-hachi-core#p0",
+      "memory-src-hachi-core#p1",
+      "permission-gating-src-hachi-core-security-permis#p0",
+      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
+      "runtime-events-src-hachi-core-events-taxonomy-py#p0"
+     ],
+     [
+      "key-entry-points#p1",
+      "core-loop-src-hachi-core-agent-loop-py#p0",
+      "enforced-layering-import-linter#p1"
+     ],
+     [
+      "overview#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
+      "ci-pipeline-github-workflows-ci-yml#p2"
+     ],
+     [
+      "overview#p1",
+      "frontend-contract#p0",
+      "ci-pipeline-github-workflows-ci-yml#p1"
+     ],
+     []
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     680,
+     814,
+     745,
+     522,
+     847
+    ],
+    "packed_by_turn": [
+     898,
+     1038,
+     970,
+     744,
+     1074
+    ],
+    "content_total": 3608,
+    "packed_total": 4724,
+    "units_by_turn": [
+     [
+      "key-entry-points#p0",
+      "memory-src-hachi-core#p0",
+      "memory-src-hachi-core#p1",
+      "permission-gating-src-hachi-core-security-permis#p0",
+      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
+      "runtime-events-src-hachi-core-events-taxonomy-py#p0"
+     ],
+     [
+      "key-entry-points#p0",
+      "key-entry-points#p1",
+      "core-loop-src-hachi-core-agent-loop-py#p0",
+      "permission-gating-src-hachi-core-security-permis#p0",
+      "runtime-events-src-hachi-core-events-taxonomy-py#p0",
+      "enforced-layering-import-linter#p1"
+     ],
+     [
+      "overview#p0",
+      "key-entry-points#p0",
+      "permission-gating-src-hachi-core-security-permis#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
+      "ci-pipeline-github-workflows-ci-yml#p2"
+     ],
+     [
+      "overview#p1",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p1",
+      "frontend-contract#p0",
+      "ci-pipeline-github-workflows-ci-yml#p1",
+      "ci-pipeline-github-workflows-ci-yml#p2"
+     ],
+     [
+      "overview#p0",
+      "key-entry-points#p1",
+      "core-loop-src-hachi-core-agent-loop-py#p0",
+      "sub-agent-delegation-src-hachi-core-agent-subage#p0",
+      "runtime-events-src-hachi-core-events-taxonomy-py#p0",
+      "gateway-rest-api-src-hachi-gateway-fastapiapp-py#p0"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s04",
+   "doc_id": "engineering-structure",
+   "tau_doc": 3382,
+   "tau_passages": 3326,
+   "dedup": {
+    "content_by_turn": [
+     801,
+     705,
+     236,
+     654,
+     481
+    ],
+    "packed_by_turn": [
+     947,
+     853,
+     293,
+     778,
+     588
+    ],
+    "content_total": 2877,
+    "packed_total": 3459,
+    "units_by_turn": [
+     [
+      "layers#p0",
+      "layers#p1",
+      "packages-group-by-domain#p5",
+      "elsewhere#p1",
+      "elsewhere#p2",
+      "where-new-code-goes#p0"
+     ],
+     [
+      "the-repository-root#p0",
+      "the-repository-root#p2",
+      "packages-group-by-domain#p3",
+      "file-and-function-size#p0",
+      "file-and-function-size#p1"
+     ],
+     [
+      "the-repository-root#p1"
+     ],
+     [
+      "packages-group-by-domain#p0",
+      "packages-group-by-domain#p1",
+      "packages-group-by-domain#p4",
+      "public-apis#p0"
+     ],
+     [
+      "naming#p0",
+      "naming#p1",
+      "extension-points#p0",
+      "extension-points#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     801,
+     885,
+     1078,
+     1055,
+     890
+    ],
+    "packed_by_turn": [
+     947,
+     1056,
+     1249,
+     1217,
+     1037
+    ],
+    "content_total": 4709,
+    "packed_total": 5506,
+    "units_by_turn": [
+     [
+      "layers#p0",
+      "layers#p1",
+      "packages-group-by-domain#p5",
+      "elsewhere#p1",
+      "elsewhere#p2",
+      "where-new-code-goes#p0"
+     ],
+     [
+      "the-repository-root#p0",
+      "the-repository-root#p2",
+      "packages-group-by-domain#p3",
+      "packages-group-by-domain#p5",
+      "file-and-function-size#p0",
+      "file-and-function-size#p1"
+     ],
+     [
+      "the-repository-root#p1",
+      "the-repository-root#p2",
+      "packages-group-by-domain#p3",
+      "packages-group-by-domain#p5",
+      "file-and-function-size#p0",
+      "file-and-function-size#p1"
+     ],
+     [
+      "packages-group-by-domain#p0",
+      "packages-group-by-domain#p1",
+      "packages-group-by-domain#p4",
+      "packages-group-by-domain#p5",
+      "public-apis#p0",
+      "elsewhere#p1"
+     ],
+     [
+      "layers#p0",
+      "packages-group-by-domain#p1",
+      "naming#p0",
+      "naming#p1",
+      "extension-points#p0",
+      "extension-points#p1"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s05",
+   "doc_id": "benchmark-reference",
+   "tau_doc": 2360,
+   "tau_passages": 2271,
+   "dedup": {
+    "content_by_turn": [
+     835,
+     418,
+     514,
+     0,
+     63
+    ],
+    "packed_by_turn": [
+     1033,
+     594,
+     659,
+     0,
+     144
+    ],
+    "content_total": 1830,
+    "packed_total": 2430,
+    "units_by_turn": [
+     [
+      "the-3-pass-model#p0",
+      "the-3-pass-model#p1",
+      "token-efficiency-m0#p0",
+      "enforcement#p0",
+      "running-against-your-own-skill-pack#p0",
+      "sharing-results#p0"
+     ],
+     [
+      "retrieval-quality-m1#p0",
+      "pass-depth-distribution-m7#p0",
+      "token-cost-model-m2#p0",
+      "engine-latency-m4#p0"
+     ],
+     [
+      "preamble#p0",
+      "preamble#p1",
+      "token-estimator#p0",
+      "3-pass-measurement#p0"
+     ],
+     [],
+     [
+      "baseline#p0",
+      "sharing-results#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     835,
+     646,
+     744,
+     843,
+     559
+    ],
+    "packed_by_turn": [
+     1033,
+     883,
+     958,
+     1046,
+     763
+    ],
+    "content_total": 3627,
+    "packed_total": 4683,
+    "units_by_turn": [
+     [
+      "the-3-pass-model#p0",
+      "the-3-pass-model#p1",
+      "token-efficiency-m0#p0",
+      "enforcement#p0",
+      "running-against-your-own-skill-pack#p0",
+      "sharing-results#p0"
+     ],
+     [
+      "the-3-pass-model#p0",
+      "token-efficiency-m0#p0",
+      "retrieval-quality-m1#p0",
+      "pass-depth-distribution-m7#p0",
+      "token-cost-model-m2#p0",
+      "engine-latency-m4#p0"
+     ],
+     [
+      "preamble#p0",
+      "preamble#p1",
+      "token-efficiency-m0#p0",
+      "token-cost-model-m2#p0",
+      "token-estimator#p0",
+      "3-pass-measurement#p0"
+     ],
+     [
+      "preamble#p0",
+      "preamble#p1",
+      "token-efficiency-m0#p0",
+      "engine-latency-m4#p0",
+      "enforcement#p0",
+      "sharing-results#p0"
+     ],
+     [
+      "preamble#p1",
+      "the-3-pass-model#p0",
+      "token-efficiency-m0#p0",
+      "engine-latency-m4#p0",
+      "baseline#p0",
+      "sharing-results#p1"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s06",
+   "doc_id": "og-spec-reference",
+   "tau_doc": 17690,
+   "tau_passages": 17108,
+   "dedup": {
+    "content_by_turn": [
+     919,
+     983,
+     1075,
+     449,
+     660
+    ],
+    "packed_by_turn": [
+     1207,
+     1231,
+     1380,
+     692,
+     946
+    ],
+    "content_total": 4086,
+    "packed_total": 5456,
+    "units_by_turn": [
+     [
+      "executive-summary#p0",
+      "how-agents-use-files-today#p0",
+      "the-token-waste-problem-at-scale#p0",
+      "gap-1-no-query-aware-partial-loading#p0",
+      "the-3-pass-cost-model#p1",
+      "illustrative-cost-scenario#p0"
+     ],
+     [
+      "token-efficiency-analysis#p0",
+      "the-3-pass-cost-model#p0",
+      "stage-3-verification-pass#p1",
+      "stage-3-verification-pass#p2",
+      "stage-3-verification-pass#p3"
+     ],
+     [
+      "structural-limitations-of-markdown#p1",
+      "the-8-critical-gaps#p0",
+      "node-attribute-reference#p0",
+      "warning#p0",
+      "gap-3-no-confidence-or-staleness-signals#p0",
+      "full-transpiler-orchestrator#p1"
+     ],
+     [
+      "changelog-delta-loading-support#p0",
+      "changelog-delta-loading-support#p1",
+      "gap-5-no-diff-loading-for-updated-files#p0",
+      "gap-5-no-diff-loading-for-updated-files#p1"
+     ],
+     [
+      "assertion-executable-validation#p0",
+      "solving-all-8-gaps#p0",
+      "gap-7-no-executable-assertions#p0",
+      "gap-7-no-executable-assertions#p1",
+      "the-og-reader",
+      "complete-og-file-example#p5"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     919,
+     1048,
+     1075,
+     689,
+     878
+    ],
+    "packed_by_turn": [
+     1207,
+     1337,
+     1380,
+     1013,
+     1208
+    ],
+    "content_total": 4609,
+    "packed_total": 6145,
+    "units_by_turn": [
+     [
+      "executive-summary#p0",
+      "how-agents-use-files-today#p0",
+      "the-token-waste-problem-at-scale#p0",
+      "gap-1-no-query-aware-partial-loading#p0",
+      "the-3-pass-cost-model#p1",
+      "illustrative-cost-scenario#p0"
+     ],
+     [
+      "token-efficiency-analysis#p0",
+      "the-3-pass-cost-model#p0",
+      "the-3-pass-cost-model#p1",
+      "stage-3-verification-pass#p1",
+      "stage-3-verification-pass#p2",
+      "stage-3-verification-pass#p3"
+     ],
+     [
+      "structural-limitations-of-markdown#p1",
+      "the-8-critical-gaps#p0",
+      "node-attribute-reference#p0",
+      "warning#p0",
+      "gap-3-no-confidence-or-staleness-signals#p0",
+      "full-transpiler-orchestrator#p1"
+     ],
+     [
+      "changelog-delta-loading-support#p0",
+      "changelog-delta-loading-support#p1",
+      "gap-5-no-diff-loading-for-updated-files#p0",
+      "gap-5-no-diff-loading-for-updated-files#p1",
+      "the-3-pass-cost-model#p0",
+      "the-3-pass-cost-model#p1"
+     ],
+     [
+      "the-8-critical-gaps#p0",
+      "assertion-executable-validation#p0",
+      "solving-all-8-gaps#p0",
+      "gap-7-no-executable-assertions#p0",
+      "gap-7-no-executable-assertions#p1",
+      "the-og-reader",
+      "complete-og-file-example#p5"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s07",
+   "doc_id": "og-spec-reference",
+   "tau_doc": 17690,
+   "tau_passages": 17108,
+   "dedup": {
+    "content_by_turn": [
+     631,
+     261,
+     636,
+     629,
+     290
+    ],
+    "packed_by_turn": [
+     889,
+     379,
+     944,
+     894,
+     427
+    ],
+    "content_total": 2447,
+    "packed_total": 3533,
+    "units_by_turn": [
+     [
+      "executive-summary#p0",
+      "executive-summary#p2",
+      "the-token-waste-problem-at-scale#p0",
+      "summary#p0",
+      "the-3-pass-cost-model#p1",
+      "engine-architecture#p0"
+     ],
+     [
+      "table-of-contents#p0",
+      "the-token-waste-problem-at-scale#p1"
+     ],
+     [
+      "architecture-overview#p0",
+      "architecture-overview#p1",
+      "stage-1-rule-based-structural-extraction#p0",
+      "stage-2-llm-metadata-generation#p0",
+      "stage-3-verification-pass#p4",
+      "full-transpiler-orchestrator#p0"
+     ],
+     [
+      "how-agents-use-files-today#p1",
+      "structural-limitations-of-markdown#p0",
+      "structural-limitations-of-markdown#p1",
+      "the-8-critical-gaps#p0",
+      "gap-3-no-confidence-or-staleness-signals#p0"
+     ],
+     [
+      "the-llm-native-routing-architecture#p1",
+      "stage-2-llm-metadata-generation#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     631,
+     806,
+     636,
+     656,
+     886
+    ],
+    "packed_by_turn": [
+     889,
+     1067,
+     944,
+     967,
+     1194
+    ],
+    "content_total": 3615,
+    "packed_total": 5061,
+    "units_by_turn": [
+     [
+      "executive-summary#p0",
+      "executive-summary#p2",
+      "the-token-waste-problem-at-scale#p0",
+      "summary#p0",
+      "the-3-pass-cost-model#p1",
+      "engine-architecture#p0"
+     ],
+     [
+      "table-of-contents#p0",
+      "executive-summary#p0",
+      "executive-summary#p2",
+      "the-token-waste-problem-at-scale#p0",
+      "the-token-waste-problem-at-scale#p1",
+      "the-3-pass-cost-model#p1"
+     ],
+     [
+      "architecture-overview#p0",
+      "architecture-overview#p1",
+      "stage-1-rule-based-structural-extraction#p0",
+      "stage-2-llm-metadata-generation#p0",
+      "stage-3-verification-pass#p4",
+      "full-transpiler-orchestrator#p0"
+     ],
+     [
+      "how-agents-use-files-today#p1",
+      "the-token-waste-problem-at-scale#p1",
+      "structural-limitations-of-markdown#p0",
+      "structural-limitations-of-markdown#p1",
+      "the-8-critical-gaps#p0",
+      "gap-3-no-confidence-or-staleness-signals#p0"
+     ],
+     [
+      "the-llm-native-routing-architecture#p1",
+      "architecture-overview#p0",
+      "architecture-overview#p1",
+      "stage-2-llm-metadata-generation#p0",
+      "stage-2-llm-metadata-generation#p1",
+      "full-transpiler-orchestrator#p0"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s08",
+   "doc_id": "tui-spec",
+   "tau_doc": 14322,
+   "tau_passages": 13736,
+   "dedup": {
+    "content_by_turn": [
+     761,
+     828,
+     773,
+     438,
+     747
+    ],
+    "packed_by_turn": [
+     1012,
+     1130,
+     1049,
+     700,
+     1400
+    ],
+    "content_total": 3547,
+    "packed_total": 5291,
+    "units_by_turn": [
+     [
+      "frame-anatomy#p1",
+      "approvals-gp-the-trust-crux#p3",
+      "information-hierarchy#p0",
+      "terminal-ux-pattern-library#p0",
+      "accessibility-responsiveness#p0",
+      "accessibility-responsiveness#p1"
+     ],
+     [
+      "the-trust-bar-specification#p1",
+      "tasks-gt-work-queue#p0",
+      "tasks-gt-work-queue#p1",
+      "tasks-gt-work-queue#p2",
+      "tasks-gt-work-queue#p3",
+      "flow-h-investigate-a-failure#p0"
+     ],
+     [
+      "memory-gm-3-layer-explorer#p2",
+      "skills-gk-capabilities-og-inspector#p0",
+      "skills-gk-capabilities-og-inspector#p1",
+      "skills-gk-capabilities-og-inspector#p2",
+      "skills-gk-capabilities-og-inspector#p3"
+     ],
+     [
+      "audit-gl-immutable-ledger-timeline#p3",
+      "notification-toasts-bottom-right-transient-stack#p0",
+      "flow-d-approve-a-request#p0",
+      "recommended-backend-changes#p1",
+      "phase-4-meters-connections-polish#p0"
+     ],
+     [
+      "question-where-it-is-answered-always-1-what-is-r#p0",
+      "personas-what-they-need-the-tui-to-do#p0",
+      "the-altitude-model-the-core-idea#p0",
+      "frame-anatomy#p0",
+      "the-trust-bar-specification#p0",
+      "component-inventory-textual-mapping#p0"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     761,
+     828,
+     886,
+     580,
+     747
+    ],
+    "packed_by_turn": [
+     1012,
+     1130,
+     1212,
+     871,
+     1400
+    ],
+    "content_total": 3802,
+    "packed_total": 5625,
+    "units_by_turn": [
+     [
+      "frame-anatomy#p1",
+      "approvals-gp-the-trust-crux#p3",
+      "information-hierarchy#p0",
+      "terminal-ux-pattern-library#p0",
+      "accessibility-responsiveness#p0",
+      "accessibility-responsiveness#p1"
+     ],
+     [
+      "the-trust-bar-specification#p1",
+      "tasks-gt-work-queue#p0",
+      "tasks-gt-work-queue#p1",
+      "tasks-gt-work-queue#p2",
+      "tasks-gt-work-queue#p3",
+      "flow-h-investigate-a-failure#p0"
+     ],
+     [
+      "the-trust-bar-specification#p1",
+      "memory-gm-3-layer-explorer#p2",
+      "skills-gk-capabilities-og-inspector#p0",
+      "skills-gk-capabilities-og-inspector#p1",
+      "skills-gk-capabilities-og-inspector#p2",
+      "skills-gk-capabilities-og-inspector#p3"
+     ],
+     [
+      "audit-gl-immutable-ledger-timeline#p3",
+      "notification-toasts-bottom-right-transient-stack#p0",
+      "flow-d-approve-a-request#p0",
+      "information-hierarchy#p0",
+      "recommended-backend-changes#p1",
+      "phase-4-meters-connections-polish#p0"
+     ],
+     [
+      "question-where-it-is-answered-always-1-what-is-r#p0",
+      "personas-what-they-need-the-tui-to-do#p0",
+      "the-altitude-model-the-core-idea#p0",
+      "frame-anatomy#p0",
+      "the-trust-bar-specification#p0",
+      "component-inventory-textual-mapping#p0"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s09",
+   "doc_id": "decisions-log",
+   "tau_doc": 47378,
+   "tau_passages": 45369,
+   "dedup": {
+    "content_by_turn": [
+     865,
+     1024,
+     715,
+     654,
+     627
+    ],
+    "packed_by_turn": [
+     1190,
+     1374,
+     1026,
+     1008,
+     991
+    ],
+    "content_total": 3885,
+    "packed_total": 5589,
+    "units_by_turn": [
+     [
+      "scheduler-dedup-jobs-scheduler-py#p0",
+      "job-queue-dead-letter-re-drive#p0",
+      "job-queue-dead-letter-re-drive#p1",
+      "job-queue-dead-letter-re-drive#p3",
+      "job-queue-dead-letter-re-drive#p4",
+      "ci-test-matrix-benchmark-deferred-non-blocking-f#p0"
+     ],
+     [
+      "hot-path-model-tiering-core-llm-routing-classifi#p1",
+      "perf-latency-regression-guard-recall-compaction#p1",
+      "perf-latency-regression-guard-recall-compaction#p2",
+      "files-changed#p1",
+      "adopt-a-code-standard-and-apply-it-with-a-ratche#p0",
+      "format-the-web-ui-once-then-check-lint-with-the#p0"
+     ],
+     [
+      "weekly-failure-report-automation-2026-06-24#p0",
+      "weekly-failure-report-automation-2026-06-24#p1",
+      "weekly-failure-report-automation-2026-06-24#p2",
+      "weekly-failure-report-automation-2026-06-24#p3",
+      "weekly-failure-report-automation-2026-06-24#p4",
+      "weekly-failure-report-automation-2026-06-24#p5"
+     ],
+     [
+      "feature-tier-eventbus-knowledge-graph-query-cach#p0",
+      "eventbus-reactivity-73199b7-adr#p0",
+      "knowledge-graph-memory-0518255#p1",
+      "frontend-query-cache-1475a52#p0",
+      "gate-results#p0",
+      "observability-sink-demoted-from-span-emitter-to#p1"
+     ],
+     [
+      "make-chromadb-optional-on-the-way-to-sqlite-memo#p0",
+      "make-chromadb-optional-on-the-way-to-sqlite-memo#p1",
+      "make-sqlite-the-default-memory-backend-and-copy#p0",
+      "make-sqlite-the-default-memory-backend-and-copy#p2",
+      "remove-chromadb-without-migrating-vaults-2026-12#p0",
+      "remove-chromadb-without-migrating-vaults-2026-12#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     865,
+     1024,
+     715,
+     654,
+     627
+    ],
+    "packed_by_turn": [
+     1190,
+     1374,
+     1026,
+     1008,
+     991
+    ],
+    "content_total": 3885,
+    "packed_total": 5589,
+    "units_by_turn": [
+     [
+      "scheduler-dedup-jobs-scheduler-py#p0",
+      "job-queue-dead-letter-re-drive#p0",
+      "job-queue-dead-letter-re-drive#p1",
+      "job-queue-dead-letter-re-drive#p3",
+      "job-queue-dead-letter-re-drive#p4",
+      "ci-test-matrix-benchmark-deferred-non-blocking-f#p0"
+     ],
+     [
+      "hot-path-model-tiering-core-llm-routing-classifi#p1",
+      "perf-latency-regression-guard-recall-compaction#p1",
+      "perf-latency-regression-guard-recall-compaction#p2",
+      "files-changed#p1",
+      "adopt-a-code-standard-and-apply-it-with-a-ratche#p0",
+      "format-the-web-ui-once-then-check-lint-with-the#p0"
+     ],
+     [
+      "weekly-failure-report-automation-2026-06-24#p0",
+      "weekly-failure-report-automation-2026-06-24#p1",
+      "weekly-failure-report-automation-2026-06-24#p2",
+      "weekly-failure-report-automation-2026-06-24#p3",
+      "weekly-failure-report-automation-2026-06-24#p4",
+      "weekly-failure-report-automation-2026-06-24#p5"
+     ],
+     [
+      "feature-tier-eventbus-knowledge-graph-query-cach#p0",
+      "eventbus-reactivity-73199b7-adr#p0",
+      "knowledge-graph-memory-0518255#p1",
+      "frontend-query-cache-1475a52#p0",
+      "gate-results#p0",
+      "observability-sink-demoted-from-span-emitter-to#p1"
+     ],
+     [
+      "make-chromadb-optional-on-the-way-to-sqlite-memo#p0",
+      "make-chromadb-optional-on-the-way-to-sqlite-memo#p1",
+      "make-sqlite-the-default-memory-backend-and-copy#p0",
+      "make-sqlite-the-default-memory-backend-and-copy#p2",
+      "remove-chromadb-without-migrating-vaults-2026-12#p0",
+      "remove-chromadb-without-migrating-vaults-2026-12#p1"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  },
+  {
+   "id": "s10",
+   "doc_id": "og-paper-v2",
+   "tau_doc": 52836,
+   "tau_passages": 51852,
+   "dedup": {
+    "content_by_turn": [
+     900,
+     567,
+     754,
+     763,
+     753
+    ],
+    "packed_by_turn": [
+     1223,
+     836,
+     1082,
+     1091,
+     1028
+    ],
+    "content_total": 3737,
+    "packed_total": 5260,
+    "units_by_turn": [
+     [
+      "6-2-index-and-lookup-cost#p0",
+      "index-size#p0",
+      "cost-of-one-node#p0",
+      "cost-of-one-node#p1",
+      "oracle-selection#p0",
+      "collections#p5"
+     ],
+     [
+      "1-introduction#p10",
+      "5-5-accuracy-and-evidence-recall#p2",
+      "6-3-accuracy-and-tokens-read#p7",
+      "model-written-keywords#p0",
+      "edges#p0"
+     ],
+     [
+      "definition-3-read-share#p0",
+      "6-6-effect-of-document-length#p2",
+      "scaling#p1",
+      "passages-and-budgets#p3",
+      "whole-or-partial-reading#p0",
+      "appendix-c-additional-tables#p9"
+     ],
+     [
+      "4-3-fidelity-check#p3",
+      "7-scaling-and-operation#p6",
+      "7-8-integrity-and-concurrent-writes#p0",
+      "proposition-11-conditional-writes#p0",
+      "proof-12#p0",
+      "proof-12#p1"
+     ],
+     [
+      "2-1-design-goals#p1",
+      "4-2-routing-metadata#p0",
+      "4-3-fidelity-check#p4",
+      "routing-method#p0",
+      "7-2-selection-metadata-that-is-never-delivered#p1"
+     ]
+    ]
+   },
+   "nodedup": {
+    "content_by_turn": [
+     900,
+     709,
+     754,
+     763,
+     876
+    ],
+    "packed_by_turn": [
+     1223,
+     1023,
+     1082,
+     1091,
+     1183
+    ],
+    "content_total": 4002,
+    "packed_total": 5602,
+    "units_by_turn": [
+     [
+      "6-2-index-and-lookup-cost#p0",
+      "index-size#p0",
+      "cost-of-one-node#p0",
+      "cost-of-one-node#p1",
+      "oracle-selection#p0",
+      "collections#p5"
+     ],
+     [
+      "1-introduction#p10",
+      "5-5-accuracy-and-evidence-recall#p2",
+      "index-size#p0",
+      "6-3-accuracy-and-tokens-read#p7",
+      "model-written-keywords#p0",
+      "edges#p0"
+     ],
+     [
+      "definition-3-read-share#p0",
+      "6-6-effect-of-document-length#p2",
+      "scaling#p1",
+      "passages-and-budgets#p3",
+      "whole-or-partial-reading#p0",
+      "appendix-c-additional-tables#p9"
+     ],
+     [
+      "4-3-fidelity-check#p3",
+      "7-scaling-and-operation#p6",
+      "7-8-integrity-and-concurrent-writes#p0",
+      "proposition-11-conditional-writes#p0",
+      "proof-12#p0",
+      "proof-12#p1"
+     ],
+     [
+      "1-introduction#p10",
+      "2-1-design-goals#p1",
+      "4-2-routing-metadata#p0",
+      "4-3-fidelity-check#p4",
+      "routing-method#p0",
+      "7-2-selection-metadata-that-is-never-delivered#p1"
+     ]
+    ]
+   },
+   "dedup_units_pairwise_distinct": true
+  }
+ ],
+ "note": "content = sum of delivered units' token counts; packed = tiktoken cl100k_base of the packed context."
+}
