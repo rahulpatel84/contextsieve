@@ -54,7 +54,7 @@ def fig1():
     for i, m in enumerate(ms):
         ax.scatter(m["mean_tokens"], 100 * m["evidence_accuracy"], s=46, color=color(m["method"], i), zorder=3,
                    marker="D" if m["method"].startswith("cs_") else "o")
-        off = {"cs_section": (6, -11), "hachi_top1": (7, 3), "pageindex_structural": (-10, -13), "bm25_section": (-62, 4),
+        off = {"cs_full": (-64, 4), "cs_section": (7, 1), "hachi_top1": (7, 3), "pageindex_structural": (-10, -13), "bm25_section": (7, -9),
                "full_file": (-22, -13)}.get(m["method"], (7, -3))
         ax.annotate(SHORT[m["method"]], (m["mean_tokens"], 100 * m["evidence_accuracy"]), textcoords="offset points",
                     xytext=off, fontsize=8, color=INK)
